@@ -107,7 +107,9 @@ export default function RegionChooser({
 }
 
 // The map: one path per region. Pointer hover and keyboard focus fill the region and show its name;
-// clicking (or Enter/Space) chooses it. Hidden below 640px, where the dropdown is the control.
+// clicking (or Enter/Space) chooses it. Countries in no region are a paler grey and can't be chosen.
+// Markers give small regions a bigger target (Dubai is labelled). Hidden below 640px, where the
+// dropdown is the control.
 function WorldMap({
   map,
   selected,
@@ -141,6 +143,8 @@ function WorldMap({
         role="group"
         aria-label={regionChooser.mapLabel}
       >
+        {/* Countries in no region: paler, not choosable (moving onto them clears the label). */}
+        <path d={map.unassigned} className="fill-ink/[0.06]" aria-hidden="true" onPointerMove={() => setTip(null)} />
         {map.regions.map((shape) => {
           const region = regionById(shape.id) as ParentRegion;
           const active = tip?.id === shape.id || selected === shape.id;
@@ -153,7 +157,7 @@ function WorldMap({
               aria-label={region.label}
               aria-pressed={selected === shape.id}
               className={`cursor-pointer outline-none transition-[fill] duration-150 motion-reduce:transition-none ${
-                active ? activeFill(region) : "fill-ink/[0.13]"
+                active ? activeFill(region) : "fill-ink/[0.17]"
               } ${selected === shape.id ? "stroke-ink stroke-[0.6]" : ""}`}
               onPointerMove={(event) => atPointer(shape.id, event)}
               onFocus={() => atAnchor(shape.id)}
@@ -170,26 +174,32 @@ function WorldMap({
         })}
         {/* Country borders, over the regions. */}
         <path d={map.borders} className="pointer-events-none fill-none stroke-paper stroke-[0.5]" aria-hidden="true" />
-        {/* Dubai: the UAE is only a few pixels wide here, so the marker is a larger target for it. */}
-        <g
-          aria-hidden="true"
-          className="cursor-pointer"
-          onPointerMove={(event) => atPointer(map.city.region, event)}
-          onClick={() => onChoose(map.city.region)}
-        >
-          <circle cx={map.city.point[0]} cy={map.city.point[1]} r={11} className="fill-transparent" />
-          <circle cx={map.city.point[0]} cy={map.city.point[1]} r={3.5} className="fill-ink stroke-paper stroke-[1.5]" />
-          <text
-            x={map.city.point[0] + 7}
-            y={map.city.point[1] + 4}
-            className="fill-ink text-[12px] font-medium"
-            style={{ paintOrder: "stroke" }}
-            stroke="var(--color-paper)"
-            strokeWidth={3}
+        {map.markers.map((marker) => (
+          <g
+            key={marker.region}
+            aria-hidden="true"
+            className="cursor-pointer"
+            onPointerMove={(event) => atPointer(marker.region, event)}
+            onClick={() => onChoose(marker.region)}
           >
-            {map.city.label}
-          </text>
-        </g>
+            <circle cx={marker.point[0]} cy={marker.point[1]} r={marker.hitRadius} className="fill-transparent" />
+            {marker.label && (
+              <>
+                <circle cx={marker.point[0]} cy={marker.point[1]} r={3.5} className="fill-ink stroke-paper stroke-[1.5]" />
+                <text
+                  x={marker.point[0] + 7}
+                  y={marker.point[1] + 4}
+                  className="fill-ink text-[12px] font-medium"
+                  style={{ paintOrder: "stroke" }}
+                  stroke="var(--color-paper)"
+                  strokeWidth={3}
+                >
+                  {marker.label}
+                </text>
+              </>
+            )}
+          </g>
+        ))}
       </svg>
       {tipRegion && tip && (
         <div

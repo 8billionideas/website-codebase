@@ -1,11 +1,13 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { PARENT_REGION_STORAGE_KEY, regionById, type ParentRegion, type RegionId } from "@/content/parents";
+import { PARENT_REGION_STORAGE_KEY, regionById, regionFromStored, type ParentRegion, type RegionId } from "@/content/parents";
 
 // The parent's chosen region, kept in localStorage ("8bi-parent-region") so /parents and
 // /parents/online-academy agree. Storage can be unavailable (private windows, blocked site data), so
-// every read and write is wrapped; the choice then lasts only for the visit.
+// every read and write is wrapped; the choice then lasts only for the visit. Values stored by the first
+// version of the page are read through legacyRegionIds (src/content/parents.ts); anything else unknown
+// counts as no choice.
 
 const CHANGE_EVENT = "8bi-parent-region-change";
 let memoryFallback: RegionId | null = null;
@@ -13,7 +15,7 @@ let memoryFallback: RegionId | null = null;
 function read(): RegionId | null {
   try {
     const stored = window.localStorage.getItem(PARENT_REGION_STORAGE_KEY);
-    return regionById(stored)?.id ?? null;
+    return regionFromStored(stored)?.id ?? null;
   } catch {
     return memoryFallback;
   }

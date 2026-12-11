@@ -6,17 +6,23 @@ import RegionChooser from "@/components/parents/RegionChooser";
 import { parentsHero, regionChooser } from "@/content/parents";
 import { useParentRegion } from "@/lib/parent-region";
 
-// /parents/online-academy: the Online Academy for the parent's stored region – the /minerva content
-// for Minerva Virtual Academy regions, the /gec-academy content for GEC Academy (China). With no
-// region yet (or after "Change location"), the dropdown chooser comes first. Both contents are
-// rendered on the server and passed in; only the chosen one is shown.
-export default function OnlineAcademySwitch({ mva, gec }: { mva: ReactNode; gec: ReactNode }) {
+// /parents/online-academy: the hero, the "You’re in" bar, then the Online Academy for the parent's
+// stored region – the /minerva content for Minerva Virtual Academy regions, the /gec-academy content
+// for GEC Academy (China). With no region yet (or after "Change location"), the dropdown chooser comes
+// first instead. The hero and both contents are rendered on the server and passed in.
+export default function OnlineAcademySwitch({ hero, mva, gec }: { hero: ReactNode; mva: ReactNode; gec: ReactNode }) {
   const region = useParentRegion();
   const [changing, setChanging] = useState(false);
 
-  // Not known until the page hydrates (it's in localStorage): hold the space rather than flash the
-  // chooser.
-  if (region === undefined) return <div className="min-h-[70vh] bg-paper" aria-busy="true" />;
+  // Not known until the page hydrates (it's in localStorage): show the hero and hold the space below,
+  // rather than flash the chooser.
+  if (region === undefined)
+    return (
+      <>
+        {hero}
+        <div className="min-h-[50vh] bg-paper" aria-busy="true" />
+      </>
+    );
 
   if (region === null || changing) {
     return (
@@ -37,6 +43,7 @@ export default function OnlineAcademySwitch({ mva, gec }: { mva: ReactNode; gec:
 
   return (
     <>
+      {hero}
       <div className="border-b border-surface bg-paper">
         <Container className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3 text-[14px] text-ink/70">
           <p>
@@ -54,7 +61,9 @@ export default function OnlineAcademySwitch({ mva, gec }: { mva: ReactNode; gec:
           </button>
         </Container>
       </div>
-      {region.programme === "gec" ? gec : mva}
+      <div id="programme" className="scroll-mt-4">
+        {region.programme === "gec" ? gec : mva}
+      </div>
     </>
   );
 }

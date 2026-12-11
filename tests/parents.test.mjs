@@ -6,33 +6,35 @@ import { readFileSync } from "node:fs";
 import * as parents from "../src/content/parents.ts";
 import * as nav from "../src/content/nav.ts";
 
-const { parentRegions, programmes, regionById, PARENT_REGION_STORAGE_KEY, REST_OF_WORLD } = parents;
+const { parentRegions, programmes, regionById, regionFromStored, legacyRegionIds, mapMarkers, PARENT_REGION_STORAGE_KEY } = parents;
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const atlas = JSON.parse(read("node_modules/world-atlas/countries-110m.json"));
 const atlasCountries = atlas.objects.countries.geometries;
 
 test("regions: the dropdown order, China to GEC Academy, everything else to Minerva Virtual Academy", () => {
   assert.deepEqual(
-    parentRegions.map((region) => [region.id, region.label, region.programme]),
+    parentRegions.map((region) => [region.id, region.label, region.programme, region.onMap]),
     [
-      ["uae", "UAE", "mva"],
-      ["uk", "UK", "mva"],
-      ["europe", "Europe", "mva"],
-      ["north-america", "North America", "mva"],
-      ["anz", "Australia & New Zealand", "mva"],
-      ["rest-of-world", "Rest of the world", "mva"],
-      ["china", "China", "gec"],
+      ["africa", "Africa", "mva", true],
+      ["middle-east", "Middle East", "mva", true],
+      ["europe", "Europe", "mva", true],
+      ["uk", "UK", "mva", true],
+      ["china", "China", "gec", true],
+      ["australia", "Australia", "mva", true],
+      ["new-zealand", "New Zealand", "mva", true],
+      ["north-america", "North America", "mva", true],
+      ["central-america", "Central America", "mva", true],
+      ["south-america", "South America", "mva", true],
+      ["other", "Other country", "mva", false],
     ]
   );
   assert.deepEqual(Object.keys(programmes), ["mva", "gec"]);
-  assert.equal(regionById("china").programme, "gec");
   assert.equal(regionById("nowhere"), null);
   assert.equal(regionById(null), null);
-  assert.equal(REST_OF_WORLD, "rest-of-world");
   assert.equal(PARENT_REGION_STORAGE_KEY, "8bi-parent-region");
 });
 
-test("every listed country is on the map, and no country is in two regions", () => {
+test("every listed country is on the map, no country is in two regions, and the key ones are where expected", () => {
   const ids = new Set(atlasCountries.map((country) => country.id));
   const names = new Set(atlasCountries.map((country) => country.properties.name));
   const seen = new Map();
@@ -44,14 +46,52 @@ test("every listed country is on the map, and no country is in two regions", () 
     }
     for (const name of region.countryNames ?? []) assert.ok(names.has(name), `${region.id}: ${name}`);
   }
-  const byId = (id) => parentRegions.find((region) => region.countries.includes(id))?.id;
-  assert.equal(byId("784"), "uae");
-  assert.equal(byId("826"), "uk");
-  assert.equal(byId("156"), "china");
-  assert.equal(byId("372"), "europe");
-  assert.equal(byId("643"), undefined, "Russia is in Rest of the world");
-  assert.equal(byId("158"), undefined, "Taiwan is in Rest of the world");
-  assert.equal(regionById("rest-of-world").countries.length, 0);
+  const regionOf = (id) => seen.get(id) ?? null;
+  const expected = {
+    "784": "middle-east", // UAE
+    "792": "middle-east", // Turkey
+    "818": "africa", // Egypt
+    "710": "africa", // South Africa
+    "826": "uk",
+    "372": "europe", // Ireland
+    "804": "europe", // Ukraine
+    "156": "china",
+    "036": "australia",
+    "554": "new-zealand",
+    "484": "north-america", // Mexico
+    "192": "central-america", // Cuba
+    "591": "central-america", // Panama
+    "076": "south-america", // Brazil
+    "643": null, // Russia: not choosable on the map
+    "356": null, // India
+    "392": null, // Japan
+    "158": null, // Taiwan
+    "304": null, // Greenland
+  };
+  for (const [id, region] of Object.entries(expected)) assert.equal(regionOf(id), region, id);
+  assert.deepEqual(regionById("other").countries, []);
+});
+
+test("old stored choices map to the new regions or count as no choice", () => {
+  assert.equal(regionFromStored("uae")?.id, "middle-east");
+  assert.equal(regionFromStored("rest-of-world")?.id, "other");
+  assert.equal(regionFromStored("china")?.id, "china");
+  assert.equal(regionFromStored("uk")?.id, "uk");
+  assert.equal(regionFromStored("anz"), null);
+  assert.equal(regionFromStored("constructor"), null);
+  assert.equal(regionFromStored(null), null);
+  for (const target of Object.values(legacyRegionIds)) assert.ok(regionById(target), target);
+});
+
+test("small regions have a bigger target on the map; Dubai is labelled", () => {
+  assert.deepEqual(
+    mapMarkers.map((marker) => [marker.region, marker.label]),
+    [
+      ["middle-east", "Dubai"],
+      ["uk", null],
+      ["new-zealand", null],
+    ]
+  );
 });
 
 test("parent navigation and the For schools | For parents switch", () => {
@@ -69,6 +109,10 @@ test("parent navigation and the For schools | For parents switch", () => {
   for (const path of ["/parents", "/parents/online-academy", "/parents/camps"]) assert.ok(nav.isParentsPath(path), path);
   for (const path of ["/", "/parentsx", "/about", "/minerva"]) assert.ok(!nav.isParentsPath(path), path);
   const navbar = read("src/components/layout/Navbar.tsx");
+  assert.match(navbar, /<div className="bg-ink">\s*<div className="mx-auto flex h-10 max-w-\[75rem\] items-center justify-center px-6 md:justify-end md:px-12">\s*<AudienceSwitch parents=\{parents\} \/>/);
+  const pills = read("src/components/layout/AudienceSwitch.tsx");
+  assert.match(pills, /bg-accent font-medium text-ink/);
+  assert.match(pills, /text-white hover:bg-accent\/20/);
   assert.match(navbar, /const items = parents \? parentNavItems : navItems;/);
   assert.match(navbar, /href=\{parents \? "\/parents" : "\/"\}/);
 });
@@ -82,12 +126,26 @@ test("/parents pages are noindex, out of the sitemap and without the schools dem
   assert.match(read("src/app/layout.tsx"), /prefixes=\{\["\/parents"\]\}/);
 });
 
+test("the Online Academy hero: the homepage hero's frame, the draft copy, a button to the programme", () => {
+  assert.equal(parents.onlineAcademyHero.headingStart + " " + parents.onlineAcademyHero.headingEnd, "Online Academy");
+  assert.equal(
+    parents.onlineAcademyHero.lead,
+    "Live, online learning that helps young people build confidence, creativity and real-world skills – including a pathway to an International GCSE."
+  );
+  assert.match(read("src/content/parents.ts"), /\/\/ DRAFT copy/);
+  assert.match(read("src/components/sections/Hero.tsx"), /<HeroFrame>/);
+  const hero = read("src/components/parents/OnlineAcademyHero.tsx");
+  assert.match(hero, /<HeroFrame>/);
+  assert.match(hero, /href="#programme"/);
+  assert.match(read("src/components/parents/OnlineAcademySwitch.tsx"), /<div id="programme"/);
+});
+
 test("the Online Academy reuses the /minerva and /gec-academy content", () => {
   assert.match(read("src/app/minerva/page.tsx"), /return <MinervaContent \/>;/);
   assert.match(read("src/app/gec-academy/page.tsx"), /return <GecContent \/>;/);
   assert.match(
     read("src/app/parents/online-academy/page.tsx"),
-    /<OnlineAcademySwitch mva=\{<MinervaContent \/>\} gec=\{<GecContent \/>\} \/>/
+    /<OnlineAcademySwitch hero=\{<OnlineAcademyHero \/>\} mva=\{<MinervaContent \/>\} gec=\{<GecContent \/>\} \/>/
   );
 });
 
@@ -108,6 +166,8 @@ test("copy: typographic apostrophes, no em dashes", () => {
     "src/components/parents/RegionChooser.tsx",
     "src/components/parents/OnlineAcademySwitch.tsx",
     "src/components/layout/AudienceSwitch.tsx",
+    "src/components/parents/OnlineAcademyHero.tsx",
+    "src/components/sections/HeroFrame.tsx",
   ];
   for (const file of files) assert.doesNotMatch(read(file), /—/, file);
   assert.equal(parents.parentsHero.lead, "Tell us where you’re based and we’ll show you the programmes available for your child.");

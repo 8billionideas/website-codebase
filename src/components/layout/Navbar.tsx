@@ -258,13 +258,15 @@ export default function Navbar() {
   return (
     // Own stacking context above page content (hero layers use z-10), below modals (z-50).
     <header className="relative z-40 border-b border-surface bg-paper">
-      {/* "For schools | For parents" on desktop: its own slim row at the top right, since the schools
-          nav row has no room for it beside Login and Request a demo. (In the mobile menu it's at the
-          top.) */}
-      <div className="mx-auto hidden max-w-[75rem] justify-end px-6 pt-2 md:px-12 xl:flex">
-        <AudienceSwitch parents={parents} />
+      {/* "For schools | For parents": a 40px ink bar across the top of every page, the switch on the
+          right of the content width from md and centred below. It's always visible, so the mobile
+          menu doesn't repeat it. */}
+      <div className="bg-ink">
+        <div className="mx-auto flex h-10 max-w-[75rem] items-center justify-center px-6 md:justify-end md:px-12">
+          <AudienceSwitch parents={parents} />
+        </div>
       </div>
-      <nav className="mx-auto flex max-w-[75rem] items-center justify-between px-6 py-5 md:px-12 xl:pt-0">
+      <nav className="mx-auto flex max-w-[75rem] items-center justify-between px-6 py-5 md:px-12">
         {/* The nav is always solid paper, so it always uses the light-background logo. The link
             keeps the old logo's box height (36px, 52px from md) so the nav height is unchanged;
             the SVG inside matches the old logo's visible size. */}
@@ -342,7 +344,6 @@ export default function Navbar() {
       {/* Mobile menu panel */}
       {mobileOpen && (
         <div className="border-t border-surface bg-paper px-6 py-6 xl:hidden">
-          <AudienceSwitch parents={parents} onNavigate={closeMobile} className="mb-3 w-full max-w-[320px]" />
           <ul className="flex flex-col text-body">
             {items.map((item) => {
               if (item.items) {
