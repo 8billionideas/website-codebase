@@ -52,8 +52,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Navbar />
           <main className="flex-1">{children}</main>
           {/* /resources and /contact have their own closing sections instead; /money-masters, /minerva,
-              /roar, /cv-workshop, /gec-academy and /careers end with the footer. */}
-          <HideOnRoutes routes={["/resources", "/contact", "/money-masters", "/minerva", "/roar", "/cv-workshop", "/gec-academy", "/careers"]}>
+              /roar, /cv-workshop, /gec-academy, /careers and the parent pages (/parents/…) end with
+              the footer. */}
+          <HideOnRoutes
+            routes={["/resources", "/contact", "/money-masters", "/minerva", "/roar", "/cv-workshop", "/gec-academy", "/careers"]}
+            prefixes={["/parents"]}
+          >
             <BookDemoSection />
           </HideOnRoutes>
           <Footer />

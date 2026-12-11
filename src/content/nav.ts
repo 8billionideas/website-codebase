@@ -29,3 +29,20 @@ export const navItems: NavItem[] = [
     activeOn: ["/about", "/resources", "/careers", "/contact"],
   },
 ];
+
+// The header on /parents and every page under it (the logo links to /parents there).
+export const parentNavItems: NavItem[] = [
+  { label: "Online Academy", href: "/parents/online-academy" },
+  { label: "Camps", href: "/parents/camps" },
+  { label: "About us", href: "/about" },
+  { label: "Contact us", href: "/contact" },
+];
+
+// The "For schools | For parents" switch in the header.
+export const audienceSwitch = {
+  label: "Choose a site",
+  schools: { label: "For schools", href: "/" },
+  parents: { label: "For parents", href: "/parents" },
+};
+
+export const isParentsPath = (pathname: string) => pathname === "/parents" || pathname.startsWith("/parents/");

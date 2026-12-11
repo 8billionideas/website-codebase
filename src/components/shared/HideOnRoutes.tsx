@@ -3,8 +3,19 @@
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
-// Lets a layout-level section opt out on specific pages.
-export default function HideOnRoutes({ routes, children }: { routes: string[]; children: ReactNode }) {
+// Lets a layout-level section opt out on specific pages (routes: exact paths; prefixes: a path and
+// everything under it, e.g. "/parents").
+export default function HideOnRoutes({
+  routes,
+  prefixes = [],
+  children,
+}: {
+  routes: string[];
+  prefixes?: string[];
+  children: ReactNode;
+}) {
   const pathname = usePathname();
-  return routes.includes(pathname) ? null : <>{children}</>;
+  const hidden =
+    routes.includes(pathname) || prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+  return hidden ? null : <>{children}</>;
 }

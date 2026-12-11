@@ -4,10 +4,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { navItems, type NavItem } from "@/content/nav";
+import { isParentsPath, navItems, parentNavItems, type NavItem } from "@/content/nav";
 import LoginModal from "@/components/layout/LoginModal";
 import DemoTrigger from "@/components/demo/DemoTrigger";
 import Logo from "@/components/layout/Logo";
+import AudienceSwitch from "@/components/layout/AudienceSwitch";
 
 function ChevronIcon({ open }: { open: boolean }) {
   return (
@@ -220,6 +221,9 @@ function DemoButton({
 
 export default function Navbar() {
   const pathname = usePathname();
+  // Any /parents route shows the parent navigation (logo to /parents, no Login or Request a demo).
+  const parents = isParentsPath(pathname);
+  const items = parents ? parentNavItems : navItems;
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
@@ -254,18 +258,24 @@ export default function Navbar() {
   return (
     // Own stacking context above page content (hero layers use z-10), below modals (z-50).
     <header className="relative z-40 border-b border-surface bg-paper">
-      <nav className="mx-auto flex max-w-[75rem] items-center justify-between px-6 py-5 md:px-12">
+      {/* "For schools | For parents" on desktop: its own slim row at the top right, since the schools
+          nav row has no room for it beside Login and Request a demo. (In the mobile menu it's at the
+          top.) */}
+      <div className="mx-auto hidden max-w-[75rem] justify-end px-6 pt-2 md:px-12 xl:flex">
+        <AudienceSwitch parents={parents} />
+      </div>
+      <nav className="mx-auto flex max-w-[75rem] items-center justify-between px-6 py-5 md:px-12 xl:pt-0">
         {/* The nav is always solid paper, so it always uses the light-background logo. The link
             keeps the old logo's box height (36px, 52px from md) so the nav height is unchanged;
             the SVG inside matches the old logo's visible size. */}
-        <Link href="/" className="flex h-9 shrink-0 items-center md:h-[52px]" onClick={closeMobile}>
+        <Link href={parents ? "/parents" : "/"} className="flex h-9 shrink-0 items-center md:h-[52px]" onClick={closeMobile}>
           <Logo className="h-5 w-auto md:h-[30px]" />
         </Link>
 
         {/* Desktop nav — hidden below xl, where it's replaced by the mobile menu. */}
         <div ref={desktopNavRef} className="hidden xl:flex xl:items-center xl:gap-8">
           <ul className="flex items-center gap-6 text-body">
-            {navItems.map((item) => {
+            {items.map((item) => {
               if (item.items) {
                 return (
                   <DesktopDropdown
@@ -293,21 +303,23 @@ export default function Navbar() {
             })}
           </ul>
 
-          <div className="flex items-center gap-6 text-body">
-            <button
-              ref={desktopLoginRef}
-              type="button"
-              aria-haspopup="dialog"
-              onClick={() => {
-                loginOpenedFrom.current = "desktop";
-                setLoginOpen(true);
-              }}
-              className="font-normal text-muted transition-colors hover:text-brand"
-            >
-              Login
-            </button>
-            <DemoButton trackingLocation="nav" />
-          </div>
+          {!parents && (
+            <div className="flex items-center gap-6 text-body">
+              <button
+                ref={desktopLoginRef}
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => {
+                  loginOpenedFrom.current = "desktop";
+                  setLoginOpen(true);
+                }}
+                className="font-normal text-muted transition-colors hover:text-brand"
+              >
+                Login
+              </button>
+              <DemoButton trackingLocation="nav" />
+            </div>
+          )}
         </div>
 
         {/* Mobile menu toggle — hidden at xl and above. */}
@@ -330,8 +342,9 @@ export default function Navbar() {
       {/* Mobile menu panel */}
       {mobileOpen && (
         <div className="border-t border-surface bg-paper px-6 py-6 xl:hidden">
+          <AudienceSwitch parents={parents} onNavigate={closeMobile} className="mb-3 w-full max-w-[320px]" />
           <ul className="flex flex-col text-body">
-            {navItems.map((item) => {
+            {items.map((item) => {
               if (item.items) {
                 const expanded = mobileExpanded === item.label;
                 const active = isItemActive(item, pathname);
@@ -386,27 +399,29 @@ export default function Navbar() {
             })}
           </ul>
 
-          <div className="mt-4 flex flex-col gap-4 border-t border-surface pt-4">
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              onClick={() => {
-                closeMobile();
-                loginOpenedFrom.current = "mobile";
-                setLoginOpen(true);
-              }}
-              className="text-left font-normal text-muted transition-colors hover:text-brand"
-            >
-              Login
-            </button>
-            {/* The mobile menu (and this button) closes first, so focus returns to the menu toggle. */}
-            <DemoButton
-              className="w-full"
-              onBeforeOpen={closeMobile}
-              returnFocusTo={() => menuToggleRef.current}
-              trackingLocation="nav_mobile"
-            />
-          </div>
+          {!parents && (
+            <div className="mt-4 flex flex-col gap-4 border-t border-surface pt-4">
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => {
+                  closeMobile();
+                  loginOpenedFrom.current = "mobile";
+                  setLoginOpen(true);
+                }}
+                className="text-left font-normal text-muted transition-colors hover:text-brand"
+              >
+                Login
+              </button>
+              {/* The mobile menu (and this button) closes first, so focus returns to the menu toggle. */}
+              <DemoButton
+                className="w-full"
+                onBeforeOpen={closeMobile}
+                returnFocusTo={() => menuToggleRef.current}
+                trackingLocation="nav_mobile"
+              />
+            </div>
+          )}
         </div>
       )}
 
