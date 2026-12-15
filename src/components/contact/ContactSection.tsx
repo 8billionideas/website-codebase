@@ -84,7 +84,9 @@ function Label({ htmlFor, children }: { htmlFor?: string; children: ReactNode })
   );
 }
 
-export default function ContactSection() {
+// pageName: the page name HubSpot records with the enquiry (defaults to the page title); the parent
+// side sends "Parents – Contact us" so parents' enquiries can be told apart.
+export default function ContactSection({ pageName }: { pageName?: string } = {}) {
   const uid = useId();
   const id = (name: string) => `${uid}-${name}`;
   const [values, setValues] = useState<Values>(EMPTY);
@@ -164,7 +166,7 @@ export default function ContactSection() {
               communications: [{ value: true, subscriptionTypeId: UPDATES_SUBSCRIPTION_TYPE_ID, text: UPDATES_LABEL }],
             },
           }
-        : undefined);
+        : undefined, pageName ? { pageName } : undefined);
       if (!ok) throw new Error("HubSpot rejected the submission");
       trackEvent("generate_lead", { form_name: "contact" });
       setSubmittedName(firstName);

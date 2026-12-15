@@ -34,8 +34,8 @@ export const navItems: NavItem[] = [
 export const parentNavItems: NavItem[] = [
   { label: "Online Academy", href: "/parents/online-academy" },
   { label: "Camps", href: "/parents/camps" },
-  { label: "About us", href: "/about" },
-  { label: "Contact us", href: "/contact" },
+  { label: "About us", href: "/parents/about" },
+  { label: "Contact us", href: "/parents/contact" },
 ];
 
 // The "For schools | For parents" switch in the header.

@@ -27,7 +27,7 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf
 const atlas = JSON.parse(read("node_modules/world-atlas/countries-110m.json"));
 const atlasCountries = atlas.objects.countries.geometries;
 
-test("15 regions in pill and dropdown order, China to GEC Academy, everything else to Minerva Virtual Academy", () => {
+test("14 regions in pill and dropdown order, China to GEC Academy, everything else to Minerva Virtual Academy", () => {
   assert.deepEqual(
     parentRegions.map((region) => [region.id, region.label, region.programme]),
     [
@@ -40,9 +40,8 @@ test("15 regions in pill and dropdown order, China to GEC Academy, everything el
       ["pakistan", "Pakistan", "mva"],
       ["china", "China", "gec"],
       ["southeast-asia", "Southeast Asia", "mva"],
-      ["rest-of-asia", "Rest of Asia", "mva"],
-      ["australia", "Australia", "mva"],
-      ["new-zealand", "New Zealand", "mva"],
+      ["asia", "Asia", "mva"],
+      ["oceania", "Oceania", "mva"],
       ["north-america", "North America", "mva"],
       ["central-america", "Central America", "mva"],
       ["south-america", "South America", "mva"],
@@ -87,15 +86,16 @@ test("every listed country is on the map, no country is in two regions, and the 
     "764": "southeast-asia", // Thailand
     "360": "southeast-asia", // Indonesia
     "626": "southeast-asia", // Timor-Leste
-    "392": "rest-of-asia", // Japan
-    "158": "rest-of-asia", // Taiwan
-    "050": "rest-of-asia", // Bangladesh
-    "398": "rest-of-asia", // Kazakhstan
-    "004": "rest-of-asia", // Afghanistan
-    "036": "australia",
-    "598": "australia", // Papua New Guinea
-    "242": "australia", // Fiji
-    "554": "new-zealand",
+    "392": "asia", // Japan
+    "158": "asia", // Taiwan
+    "050": "asia", // Bangladesh
+    "398": "asia", // Kazakhstan
+    "004": "asia", // Afghanistan
+    "036": "oceania", // Australia
+    "554": "oceania", // New Zealand
+    "598": "oceania", // Papua New Guinea
+    "242": "oceania", // Fiji
+    "548": "oceania", // Vanuatu
     "484": "north-america", // Mexico
     "304": "north-america", // Greenland
     "192": "central-america", // Cuba
@@ -129,7 +129,7 @@ test("territories go to the region they're in: French Guiana to South America, n
   for (const id of ["840", "124", "578", "036", "156", "360", "032", "152"]) assert.equal(regionsOf(id).length, 1, id);
 });
 
-test("the map: the whole world but Antarctica, every region drawn, Natural Earth projection", () => {
+test("the map: the whole world but Antarctica, every region one merged shape, Natural Earth projection", () => {
   const map = buildWorldMap();
   assert.equal(map.width, 960);
   assert.ok(map.height > 380 && map.height < 520, `height ${map.height}`);
@@ -143,6 +143,9 @@ test("the map: the whole world but Antarctica, every region drawn, Natural Earth
   }
   assert.ok(map.unassigned.length > 0 && map.unassigned.length < 400);
   assert.ok(map.regionBorders.length > 0);
+  // Countries within a region are dissolved: no country borders are drawn.
+  assert.equal(map.borders, undefined);
+  assert.match(read("src/lib/parent-map.ts"), /merge\(topology, pieces\.filter\(\(piece\) => piece\.region === region\.id\)\)/);
   assert.match(read("src/lib/parent-map.ts"), /geoNaturalEarth1\(\)\.fitWidth\(MAP_WIDTH/);
 });
 
@@ -152,6 +155,9 @@ test("old stored choices map to the new regions or count as no choice", () => {
   assert.equal(regionFromStored("uk")?.id, "uk");
   assert.equal(regionFromStored("europe")?.id, "europe");
   assert.equal(regionFromStored("north-america")?.id, "north-america");
+  assert.equal(regionFromStored("rest-of-asia")?.id, "asia");
+  assert.equal(regionFromStored("australia")?.id, "oceania");
+  assert.equal(regionFromStored("new-zealand")?.id, "oceania");
   assert.equal(regionFromStored("rest-of-world"), null);
   assert.equal(regionFromStored("other"), null);
   assert.equal(regionFromStored("anz"), null);
@@ -160,15 +166,29 @@ test("old stored choices map to the new regions or count as no choice", () => {
   for (const target of Object.values(legacyRegionIds)) assert.ok(regionById(target), target);
 });
 
-test("small regions have a bigger target on the map; Dubai is labelled", () => {
+test("small places have a bigger target on the map; Dubai is labelled", () => {
   assert.deepEqual(
     mapMarkers.map((marker) => [marker.region, marker.label]),
     [
       ["middle-east", "Dubai"],
       ["uk", null],
-      ["new-zealand", null],
+      ["oceania", null], // New Zealand
+      ["oceania", null], // Solomon Islands
+      ["oceania", null], // Vanuatu
+      ["oceania", null], // New Caledonia
+      ["oceania", null], // Fiji
     ]
   );
+});
+
+test("choosing: the chosen region again (or the empty dropdown option) clears it; China looks like every region", () => {
+  const chooser = read("src/components/parents/RegionChooser.tsx");
+  assert.match(chooser, /if \(id === selected\) \{\s*storeParentRegion\(null\);/);
+  assert.match(chooser, /<option value="">\{regionChooser\.placeholder\}<\/option>/);
+  assert.match(chooser, /else storeParentRegion\(null\);/);
+  assert.equal(parents.regionChooser.placeholder, "Select your location");
+  assert.doesNotMatch(chooser, /fill-brand|bg-brand|border-brand|programme === "gec"/);
+  assert.match(read("src/lib/parent-region.ts"), /else window\.localStorage\.removeItem\(PARENT_REGION_STORAGE_KEY\)/);
 });
 
 test("parent navigation and the For schools | For parents switch", () => {
@@ -177,8 +197,8 @@ test("parent navigation and the For schools | For parents switch", () => {
     [
       ["Online Academy", "/parents/online-academy"],
       ["Camps", "/parents/camps"],
-      ["About us", "/about"],
-      ["Contact us", "/contact"],
+      ["About us", "/parents/about"],
+      ["Contact us", "/parents/contact"],
     ]
   );
   assert.deepEqual(nav.audienceSwitch.schools, { label: "For schools", href: "/" });
@@ -196,32 +216,46 @@ test("parent navigation and the For schools | For parents switch", () => {
 
 test("/parents pages are noindex, out of the sitemap and without the schools demo band", () => {
   assert.match(read("src/app/parents/layout.tsx"), /robots: \{ index: false, follow: false \}/);
-  for (const page of ["src/app/parents/page.tsx", "src/app/parents/online-academy/page.tsx", "src/app/parents/camps/page.tsx"]) {
+  for (const page of [
+    "src/app/parents/page.tsx",
+    "src/app/parents/online-academy/page.tsx",
+    "src/app/parents/camps/page.tsx",
+    "src/app/parents/about/page.tsx",
+    "src/app/parents/contact/page.tsx",
+  ]) {
     assert.match(read(page), /robots: \{ index: false, follow: false \}/, page);
   }
+  assert.match(read("src/app/parents/about/page.tsx"), /alternates: \{ canonical: "\/about" \}/);
+  assert.match(read("src/app/parents/contact/page.tsx"), /alternates: \{ canonical: "\/contact" \}/);
   assert.doesNotMatch(read("src/app/sitemap.ts"), /parents/);
   assert.match(read("src/app/layout.tsx"), /prefixes=\{\["\/parents"\]\}/);
 });
 
-test("the Online Academy hero: the homepage hero's frame, the draft copy, a button to the programme", () => {
-  assert.equal(parents.onlineAcademyHero.headingStart + " " + parents.onlineAcademyHero.headingEnd, "Online Academy");
-  assert.equal(
-    parents.onlineAcademyHero.lead,
-    "Live, online learning that helps young people build confidence, creativity and real-world skills – including a pathway to an International GCSE."
-  );
-  assert.match(read("src/content/parents.ts"), /\/\/ DRAFT copy/);
+test("the Online Academy goes straight into the programme: no hero, a slim You’re in bar", () => {
+  assert.equal(parents.onlineAcademyHero, undefined);
+  assert.throws(() => read("src/components/parents/OnlineAcademyHero.tsx"));
   assert.match(read("src/components/sections/Hero.tsx"), /<HeroFrame>/);
-  const hero = read("src/components/parents/OnlineAcademyHero.tsx");
-  assert.match(hero, /<HeroFrame>/);
-  assert.match(hero, /href="#programme"/);
-  assert.match(read("src/components/parents/OnlineAcademySwitch.tsx"), /<div id="programme"/);
+  const page = read("src/app/parents/online-academy/page.tsx");
+  assert.doesNotMatch(page, /hero=/);
+  const sw = read("src/components/parents/OnlineAcademySwitch.tsx");
+  assert.match(sw, /py-2 text-\[13px\]/);
+  assert.match(sw, /\{region\.programme === "gec" \? gec : mva\}/);
 });
 
 test("the Online Academy reuses the /minerva and /gec-academy content", () => {
   assert.match(read("src/app/minerva/page.tsx"), /return <MinervaContent \/>;/);
   assert.match(read("src/app/gec-academy/page.tsx"), /return <GecContent \/>;/);
   const page = read("src/app/parents/online-academy/page.tsx");
-  assert.match(page, /<OnlineAcademySwitch\s+hero=\{<OnlineAcademyHero \/>\}\s+mva=\{<MinervaContent \/>\}\s+gec=\{<GecContent \/>\}\s+map=\{buildWorldMap\(\)\}/);
+  assert.match(page, /<OnlineAcademySwitch mva=\{<MinervaContent \/>\} gec=\{<GecContent \/>\} map=\{buildWorldMap\(\)\} \/>/);
+});
+
+test("/parents/about and /parents/contact reuse the /about and /contact content", () => {
+  assert.match(read("src/app/about/page.tsx"), /return <AboutContent \/>;/);
+  assert.match(read("src/app/parents/about/page.tsx"), /return <AboutContent \/>;/);
+  assert.match(read("src/app/contact/page.tsx"), /return <ContactContent \/>;/);
+  assert.match(read("src/app/parents/contact/page.tsx"), /return <ContactContent pageName="Parents – Contact us" \/>;/);
+  assert.match(read("src/components/contact/ContactContent.tsx"), /<ContactSection pageName=\{pageName\} \/>/);
+  assert.match(read("src/components/contact/ContactSection.tsx"), /pageName \? \{ pageName \} : undefined\)/);
 });
 
 test("/parents: the centred location section with its background image, and pills under the map", () => {
@@ -265,7 +299,9 @@ test("copy: typographic apostrophes, no em dashes", () => {
     "src/components/parents/OnlineAcademySwitch.tsx",
     "src/components/parents/LocationSection.tsx",
     "src/components/layout/AudienceSwitch.tsx",
-    "src/components/parents/OnlineAcademyHero.tsx",
+    "src/app/parents/about/page.tsx",
+    "src/app/parents/contact/page.tsx",
+    "src/components/contact/ContactContent.tsx",
     "src/components/sections/HeroFrame.tsx",
   ];
   for (const file of files) assert.doesNotMatch(read(file), /—/, file);

@@ -1,0 +1,15 @@
+import ContactHero from "@/components/contact/ContactHero";
+import ContactSection from "@/components/contact/ContactSection";
+import OfficesSection from "@/components/contact/OfficesSection";
+
+// The body of the Contact us page, shared by /contact and /parents/contact (the parent side shows the
+// same page inside its own header and nav, and tags its enquiries via pageName). One source of truth.
+export default function ContactContent({ pageName }: { pageName?: string }) {
+  return (
+    <>
+      <ContactHero />
+      <ContactSection pageName={pageName} />
+      <OfficesSection />
+    </>
+  );
+}

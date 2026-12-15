@@ -11,27 +11,21 @@ import { storeParentRegion, useParentRegion } from "@/lib/parent-region";
 const CONTROL =
   "h-[52px] w-full cursor-pointer appearance-none rounded-lg border border-ink/15 bg-white px-4 pr-11 text-[16px] text-ink outline-none transition-[border-color,box-shadow] focus:border-accent focus:ring-[3px] focus:ring-accent/20";
 
-// The fill for a region that's hovered, focused or chosen: accent green for Minerva Virtual Academy
-// regions, violet for GEC Academy (China).
-const isGec = (region: ParentRegion) => region.programme === "gec";
-const activeFill = (region: ParentRegion) => (isGec(region) ? "fill-brand" : "fill-accent");
-
-// Pills in the site's tag style; hover and chosen states use the map's colours.
-const pillClass = (region: ParentRegion, chosen: boolean) =>
+// Every region looks and behaves the same, China included (only its programme differs, in
+// src/content/parents.ts): accent green when hovered, focused or chosen. The pills are in the site's
+// tag style, with the map's colours.
+const pillClass = (chosen: boolean) =>
   `cursor-pointer rounded-full border px-4 py-2 text-[14px] leading-[1.3] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent/40 motion-reduce:transition-none ${
     chosen
-      ? isGec(region)
-        ? "border-brand bg-brand font-medium text-white"
-        : "border-accent bg-accent font-medium text-ink"
-      : isGec(region)
-        ? "border-ink/15 bg-white text-ink/80 hover:border-brand hover:bg-brand/10 hover:text-ink"
-        : "border-ink/15 bg-white text-ink/80 hover:border-accent hover:bg-accent/15 hover:text-ink"
+      ? "border-accent bg-accent font-medium text-ink"
+      : "border-ink/15 bg-white text-ink/80 hover:border-accent hover:bg-accent/15 hover:text-ink"
   }`;
 
 // "Where are you based?": the world map (from 640px, when map data is passed), a centred row of pills
 // under it (from 640px) and the dropdown – the main control below 640px and an accessible fallback
 // above. The map and the pills share one highlight, so hovering a pill lights its region. Choosing a
-// region stores it (src/lib/parent-region.ts). With confirm, a centred panel then says "You’re in: UK"
+// region stores it (src/lib/parent-region.ts); choosing the chosen region again (on the map or its
+// pill), or the dropdown's empty "Select your location", clears it – no choice is fine. With confirm, a centred panel then says "You’re in: UK"
 // with the way on to the Online Academy and Camps; onChosen lets a page react instead
 // (e.g. /parents/online-academy).
 export default function RegionChooser({
@@ -51,7 +45,12 @@ export default function RegionChooser({
   const selectId = useId();
   const unhighlight = (id: RegionId) => setHighlight((current) => (current === id ? null : current));
 
+  // Choosing the chosen region again clears the choice.
   function choose(id: RegionId) {
+    if (id === selected) {
+      storeParentRegion(null);
+      return;
+    }
     storeParentRegion(id);
     onChosen?.(id);
   }
@@ -80,7 +79,7 @@ export default function RegionChooser({
             onPointerLeave={() => unhighlight(region.id)}
             onFocus={() => setHighlight(region.id)}
             onBlur={() => unhighlight(region.id)}
-            className={pillClass(region, selected === region.id)}
+            className={pillClass(selected === region.id)}
           >
             {region.label}
           </button>
@@ -100,12 +99,11 @@ export default function RegionChooser({
             onChange={(event) => {
               const region = regionById(event.target.value);
               if (region) choose(region.id);
+              else storeParentRegion(null);
             }}
             className={`${CONTROL} ${stored ? "" : "text-ink/45"}`}
           >
-            <option value="" disabled>
-              {regionChooser.placeholder}
-            </option>
+            <option value="">{regionChooser.placeholder}</option>
             {parentRegions.map((region) => (
               <option key={region.id} value={region.id} className="text-ink">
                 {region.label}
@@ -207,7 +205,7 @@ function WorldMap({
               aria-label={region.label}
               aria-pressed={selected === shape.id}
               className={`cursor-pointer outline-none transition-[fill] duration-150 motion-reduce:transition-none ${
-                active ? activeFill(region) : "fill-ink/[0.15]"
+                active ? "fill-accent" : "fill-ink/[0.15]"
               } ${selected === shape.id ? "stroke-ink stroke-[0.6]" : ""}`}
               onPointerMove={(event) => atPointer(shape.id, event)}
               onFocus={() => atAnchor(shape.id)}
@@ -222,12 +220,11 @@ function WorldMap({
             />
           );
         })}
-        {/* Country borders (thin) and region borders (stronger), over the fills. */}
-        <path d={map.borders} className="pointer-events-none fill-none stroke-paper stroke-[0.4]" aria-hidden="true" />
-        <path d={map.regionBorders} className="pointer-events-none fill-none stroke-paper stroke-[1.2]" aria-hidden="true" />
+        {/* A subtle outline between regions (the countries within a region are one shape). */}
+        <path d={map.regionBorders} className="pointer-events-none fill-none stroke-paper stroke-[1]" aria-hidden="true" />
         {map.markers.map((marker) => (
           <g
-            key={marker.region}
+            key={`${marker.region}-${marker.point.join(",")}`}
             aria-hidden="true"
             className="cursor-pointer"
             onPointerMove={(event) => atPointer(marker.region, event)}

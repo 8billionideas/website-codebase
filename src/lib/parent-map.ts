@@ -6,9 +6,10 @@ import countries110m from "world-atlas/countries-110m.json";
 import { mapMarkers, mapTerritories, parentRegions, type RegionId } from "@/content/parents";
 
 // Builds the /parents world map on the server (at build time for the static page): the whole world
-// but Antarctica in a Natural Earth projection, fitted to the map's width; one SVG path per region;
-// one pale path for anything in no region (not choosable); thin country borders and stronger region
-// borders; and the projected tooltip anchors and markers. Only these strings reach the browser;
+// but Antarctica in a Natural Earth projection, fitted to the map's width; one SVG path per region,
+// with the countries in it dissolved into one shape (topojson merge), so there are no borders inside a
+// region; one pale path for anything in no region (not choosable); the outline between regions; and
+// the projected tooltip anchors and markers. Only these strings reach the browser;
 // d3-geo, topojson-client and world-atlas don't. No map service is used.
 //
 // Countries are split into their separate pieces (islands, exclaves), so a piece that lies in another
@@ -35,8 +36,7 @@ export interface WorldMapData {
   regions: MapRegionShape[];
   // Pieces in no region: drawn, not choosable.
   unassigned: string;
-  // Country borders, and the (stronger) borders between regions.
-  borders: string;
+  // The borders between regions (not between countries in the same region).
   regionBorders: string;
   markers: MapMarker[];
 }
@@ -101,7 +101,6 @@ export function buildWorldMap(): WorldMapData {
   const unassigned = path(merge(topology, pieces.filter((piece) => piece.region === null))) ?? "";
 
   const regionOf = (geometry: unknown) => (geometry as Piece).region;
-  const borders = path(mesh(topology, collection, (a, b) => a !== b && regionOf(a) === regionOf(b))) ?? "";
   const regionBorders = path(mesh(topology, collection, (a, b) => a !== b && regionOf(a) !== regionOf(b))) ?? "";
 
   return {
@@ -109,7 +108,6 @@ export function buildWorldMap(): WorldMapData {
     height,
     regions,
     unassigned,
-    borders,
     regionBorders,
     markers: mapMarkers.map((marker) => ({ ...marker, point: point(marker.coordinates) })),
   };

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import ContactHero from "@/components/contact/ContactHero";
-import ContactSection from "@/components/contact/ContactSection";
-import OfficesSection from "@/components/contact/OfficesSection";
+import ContactContent from "@/components/contact/ContactContent";
 
 export const metadata: Metadata = {
   title: "Contact us | 8billionideas",
@@ -10,11 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  return (
-    <>
-      <ContactHero />
-      <ContactSection />
-      <OfficesSection />
-    </>
-  );
+  return <ContactContent />;
 }

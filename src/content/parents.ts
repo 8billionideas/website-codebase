@@ -26,9 +26,8 @@ export type RegionId =
   | "pakistan"
   | "china"
   | "southeast-asia"
-  | "rest-of-asia"
-  | "australia"
-  | "new-zealand"
+  | "asia"
+  | "oceania"
   | "north-america"
   | "central-america"
   | "south-america";
@@ -97,8 +96,8 @@ export const parentRegions: ParentRegion[] = [
     anchor: [110, 5],
   },
   {
-    id: "rest-of-asia",
-    label: "Rest of Asia",
+    id: "asia",
+    label: "Asia",
     programme: "mva",
     // Japan, South Korea, North Korea, Mongolia, Taiwan, Bangladesh, Sri Lanka, Nepal, Bhutan,
     // Afghanistan, Kazakhstan, Uzbekistan, Turkmenistan, Kyrgyzstan and Tajikistan (the Maldives are too
@@ -107,15 +106,14 @@ export const parentRegions: ParentRegion[] = [
     anchor: [68, 45],
   },
   {
-    id: "australia",
-    label: "Australia",
+    id: "oceania",
+    label: "Oceania",
     programme: "mva",
-    // Australia and the Pacific islands this map shows: Papua New Guinea, the Solomon Islands,
-    // Vanuatu, Fiji and New Caledonia.
-    countries: ["036", "598", "090", "548", "242", "540"],
+    // Australia, New Zealand, Papua New Guinea and the Pacific islands this map shows: the Solomon
+    // Islands, Vanuatu, Fiji and New Caledonia.
+    countries: ["036", "554", "598", "090", "548", "242", "540"],
     anchor: [134, -25],
   },
-  { id: "new-zealand", label: "New Zealand", programme: "mva", countries: ["554"], anchor: [172, -41] },
   {
     id: "north-america",
     label: "North America",
@@ -158,6 +156,9 @@ export const mapTerritories: { name: string; country: string; near: [number, num
 // shows again.
 export const legacyRegionIds: Record<string, RegionId> = {
   uae: "middle-east",
+  "rest-of-asia": "asia",
+  australia: "oceania",
+  "new-zealand": "oceania",
 };
 
 // localStorage key for the parent's choice (src/lib/parent-region.ts).
@@ -169,12 +170,16 @@ export const regionById = (id: string | null | undefined) => parentRegions.find(
 export const regionFromStored = (value: string | null | undefined) =>
   regionById(value) ?? (value && Object.hasOwn(legacyRegionIds, value) ? regionById(legacyRegionIds[value]) : null);
 
-// Map markers. Dubai is labelled (the UAE is only a few pixels wide); the UK and New Zealand get a
-// larger invisible click target. hitRadius is in map units (the map is 960 wide).
+// Map markers. Dubai is labelled (the UAE is only a few pixels wide); the UK, New Zealand and the
+// Pacific islands get a larger invisible click target. hitRadius is in map units (the map is 960 wide).
 export const mapMarkers: { region: RegionId; coordinates: [number, number]; label: string | null; hitRadius: number }[] = [
   { region: "middle-east", coordinates: [55.27, 25.2], label: "Dubai", hitRadius: 10 },
   { region: "uk", coordinates: [-2, 53.5], label: null, hitRadius: 8 },
-  { region: "new-zealand", coordinates: [173, -41], label: null, hitRadius: 13 },
+  { region: "oceania", coordinates: [173, -41], label: null, hitRadius: 13 }, // New Zealand
+  { region: "oceania", coordinates: [160, -9.5], label: null, hitRadius: 9 }, // Solomon Islands
+  { region: "oceania", coordinates: [167.5, -16], label: null, hitRadius: 9 }, // Vanuatu
+  { region: "oceania", coordinates: [165.5, -21.3], label: null, hitRadius: 9 }, // New Caledonia
+  { region: "oceania", coordinates: [178, -17.8], label: null, hitRadius: 9 }, // Fiji
 ];
 
 // The /parents location section (and the chooser on /parents/online-academy before a region is chosen).
@@ -193,21 +198,9 @@ export const parentsHero = {
   metaTitle: "The Online Academy, wherever you are | 8billionideas",
 };
 
-// The hero at the top of /parents/online-academy, in the homepage hero's layout and photo.
-export const onlineAcademyHero = {
-  // Rendered as "Online" + italic accent-green "Academy".
-  headingStart: "Online",
-  headingEnd: "Academy",
-  // DRAFT copy (Cam, December 2026), to be confirmed. Note: CLAUDE.md asks for OxfordAQA to be named
-  // whenever the GCSE is mentioned; this draft doesn't yet.
-  lead: "Live, online learning that helps young people build confidence, creativity and real-world skills – including a pathway to an International GCSE.",
-  // Scrolls to the Minerva Virtual Academy or GEC Academy content below.
-  cta: "Explore the programme",
-};
-
 export const regionChooser = {
   label: "Where are you based?",
-  placeholder: "Choose your location",
+  placeholder: "Select your location",
   mapLabel: "World map: choose where you’re based",
   // "You’re in: UAE"
   confirmation: "You’re in:",
