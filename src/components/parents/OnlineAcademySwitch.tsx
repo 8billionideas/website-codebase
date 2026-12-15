@@ -2,15 +2,27 @@
 
 import { useState, type ReactNode } from "react";
 import Container from "@/components/layout/Container";
+import LocationSection from "@/components/parents/LocationSection";
 import RegionChooser from "@/components/parents/RegionChooser";
-import { parentsHero, regionChooser } from "@/content/parents";
+import { regionChooser } from "@/content/parents";
+import type { WorldMapData } from "@/lib/parent-map";
 import { useParentRegion } from "@/lib/parent-region";
 
 // /parents/online-academy: the hero, the "You’re in" bar, then the Online Academy for the parent's
 // stored region – the /minerva content for Minerva Virtual Academy regions, the /gec-academy content
-// for GEC Academy (China). With no region yet (or after "Change location"), the dropdown chooser comes
-// first instead. The hero and both contents are rendered on the server and passed in.
-export default function OnlineAcademySwitch({ hero, mva, gec }: { hero: ReactNode; mva: ReactNode; gec: ReactNode }) {
+// for GEC Academy (China). With no region yet (or after "Change location"), the /parents location
+// section (map, pills, dropdown) comes first instead. The hero and both contents are rendered on the server and passed in.
+export default function OnlineAcademySwitch({
+  hero,
+  mva,
+  gec,
+  map,
+}: {
+  hero: ReactNode;
+  mva: ReactNode;
+  gec: ReactNode;
+  map: WorldMapData;
+}) {
   const region = useParentRegion();
   const [changing, setChanging] = useState(false);
 
@@ -26,18 +38,9 @@ export default function OnlineAcademySwitch({ hero, mva, gec }: { hero: ReactNod
 
   if (region === null || changing) {
     return (
-      <section className="bg-paper py-section">
-        <Container>
-          <p className="text-[12px] uppercase tracking-[0.25em] text-accent">{parentsHero.eyebrow}</p>
-          <h1 className="mt-eyebrow max-w-[760px] text-balance text-[40px] font-light leading-[1.1] tracking-[-0.01em] text-ink md:text-[56px]">
-            {parentsHero.headingStart} <em className="text-accent">{parentsHero.headingEnd}</em>
-          </h1>
-          <p className="mt-lead max-w-[640px] text-[20px] leading-[1.5] text-ink">{parentsHero.lead}</p>
-          <div className="mt-content">
-            <RegionChooser confirm={false} onChosen={() => setChanging(false)} />
-          </div>
-        </Container>
-      </section>
+      <LocationSection>
+        <RegionChooser map={map} confirm={false} onChosen={() => setChanging(false)} />
+      </LocationSection>
     );
   }
 

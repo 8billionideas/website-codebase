@@ -13,12 +13,27 @@ const CONTROL =
 
 // The fill for a region that's hovered, focused or chosen: accent green for Minerva Virtual Academy
 // regions, violet for GEC Academy (China).
-const activeFill = (region: ParentRegion) => (region.programme === "gec" ? "fill-brand" : "fill-accent");
+const isGec = (region: ParentRegion) => region.programme === "gec";
+const activeFill = (region: ParentRegion) => (isGec(region) ? "fill-brand" : "fill-accent");
 
-// "Where are you based?": the world map (from 640px, when map data is passed) and the dropdown, which
-// is the main control on mobile and for keyboard users. Choosing a region stores it
-// (src/lib/parent-region.ts). With confirm, a panel then says "You’re in: UAE" with the way on to the
-// Online Academy and Camps; onChosen lets a page react instead (e.g. /parents/online-academy).
+// Pills in the site's tag style; hover and chosen states use the map's colours.
+const pillClass = (region: ParentRegion, chosen: boolean) =>
+  `cursor-pointer rounded-full border px-4 py-2 text-[14px] leading-[1.3] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent/40 motion-reduce:transition-none ${
+    chosen
+      ? isGec(region)
+        ? "border-brand bg-brand font-medium text-white"
+        : "border-accent bg-accent font-medium text-ink"
+      : isGec(region)
+        ? "border-ink/15 bg-white text-ink/80 hover:border-brand hover:bg-brand/10 hover:text-ink"
+        : "border-ink/15 bg-white text-ink/80 hover:border-accent hover:bg-accent/15 hover:text-ink"
+  }`;
+
+// "Where are you based?": the world map (from 640px, when map data is passed), a centred row of pills
+// under it (from 640px) and the dropdown – the main control below 640px and an accessible fallback
+// above. The map and the pills share one highlight, so hovering a pill lights its region. Choosing a
+// region stores it (src/lib/parent-region.ts). With confirm, a centred panel then says "You’re in: UK"
+// with the way on to the Online Academy and Camps; onChosen lets a page react instead
+// (e.g. /parents/online-academy).
 export default function RegionChooser({
   map,
   confirm = true,
@@ -29,8 +44,12 @@ export default function RegionChooser({
   onChosen?: (id: RegionId) => void;
 }) {
   const stored = useParentRegion();
+  const selected = stored?.id ?? null;
+  const [highlight, setHighlight] = useState<RegionId | null>(null);
   const selectRef = useRef<HTMLSelectElement>(null);
+  const labelId = useId();
   const selectId = useId();
+  const unhighlight = (id: RegionId) => setHighlight((current) => (current === id ? null : current));
 
   function choose(id: RegionId) {
     storeParentRegion(id);
@@ -39,13 +58,41 @@ export default function RegionChooser({
 
   return (
     <div>
-      {map && <WorldMap map={map} selected={stored?.id ?? null} onChoose={choose} />}
+      {map && <WorldMap map={map} selected={selected} highlight={highlight} onChoose={choose} />}
 
-      <div className={`max-w-[420px] ${map ? "sm:mt-8" : ""}`}>
-        <label htmlFor={selectId} className="block text-[15px] font-medium text-ink">
+      <p id={labelId} className={`text-center text-[15px] font-medium text-ink ${map ? "sm:mt-12" : ""}`}>
+        {regionChooser.label}
+      </p>
+
+      {/* Pills, from 640px. */}
+      <div
+        role="group"
+        aria-labelledby={labelId}
+        className="mx-auto mt-5 hidden max-w-[980px] flex-wrap justify-center gap-2.5 sm:flex"
+      >
+        {parentRegions.map((region) => (
+          <button
+            key={region.id}
+            type="button"
+            aria-pressed={selected === region.id}
+            onClick={() => choose(region.id)}
+            onPointerEnter={() => setHighlight(region.id)}
+            onPointerLeave={() => unhighlight(region.id)}
+            onFocus={() => setHighlight(region.id)}
+            onBlur={() => unhighlight(region.id)}
+            className={pillClass(region, selected === region.id)}
+          >
+            {region.label}
+          </button>
+        ))}
+      </div>
+
+      {/* The dropdown: the control below 640px, a fallback above. */}
+      <div className="mx-auto mt-3 max-w-[420px] sm:mt-6 sm:max-w-[300px]">
+        <label htmlFor={selectId} className="sr-only">
           {regionChooser.label}
         </label>
-        <div className="relative mt-2">
+        <div className="relative">
           <select
             ref={selectRef}
             id={selectId}
@@ -76,11 +123,11 @@ export default function RegionChooser({
       {confirm && (
         <div aria-live="polite">
           {stored && (
-            <div className="mt-8 max-w-[640px] rounded-xl border border-ink/10 bg-white p-6 md:p-8">
+            <div className="mx-auto mt-10 max-w-[640px] rounded-xl border border-ink/10 bg-white p-6 text-center md:p-8">
               <p className="text-[20px] font-light leading-[1.3] text-ink md:text-[24px]">
                 {regionChooser.confirmation} <span className="font-normal">{stored.label}</span>
               </p>
-              <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+              <div className="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-6">
                 <Button href="/parents/online-academy" arrow className="w-full sm:w-auto">
                   {regionChooser.onlineAcademyCta}
                 </Button>
@@ -106,17 +153,20 @@ export default function RegionChooser({
   );
 }
 
-// The map: one path per region. Pointer hover and keyboard focus fill the region and show its name;
-// clicking (or Enter/Space) chooses it. Countries in no region are a paler grey and can't be chosen.
+// The map: one path per region. Pointer hover and keyboard focus fill the region and show its name
+// (hovering or focusing its pill fills it too); clicking (or Enter/Space) chooses it. Anything in no
+// region is a paler grey and can't be chosen.
 // Markers give small regions a bigger target (Dubai is labelled). Hidden below 640px, where the
 // dropdown is the control.
 function WorldMap({
   map,
   selected,
+  highlight,
   onChoose,
 }: {
   map: WorldMapData;
   selected: RegionId | null;
+  highlight: RegionId | null;
   onChoose: (id: RegionId) => void;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -136,18 +186,18 @@ function WorldMap({
   const tipRegion = tip ? regionById(tip.id) : null;
 
   return (
-    <div ref={boxRef} className="relative mb-2 hidden max-w-[860px] sm:block" onPointerLeave={() => setTip(null)}>
+    <div ref={boxRef} className="relative hidden sm:block" onPointerLeave={() => setTip(null)}>
       <svg
         viewBox={`0 0 ${map.width} ${map.height}`}
         className="block h-auto w-full"
         role="group"
         aria-label={regionChooser.mapLabel}
       >
-        {/* Countries in no region: paler, not choosable (moving onto them clears the label). */}
+        {/* Anything in no region: paler, not choosable (moving onto them clears the label). */}
         <path d={map.unassigned} className="fill-ink/[0.06]" aria-hidden="true" onPointerMove={() => setTip(null)} />
         {map.regions.map((shape) => {
           const region = regionById(shape.id) as ParentRegion;
-          const active = tip?.id === shape.id || selected === shape.id;
+          const active = tip?.id === shape.id || highlight === shape.id || selected === shape.id;
           return (
             <path
               key={shape.id}
@@ -157,7 +207,7 @@ function WorldMap({
               aria-label={region.label}
               aria-pressed={selected === shape.id}
               className={`cursor-pointer outline-none transition-[fill] duration-150 motion-reduce:transition-none ${
-                active ? activeFill(region) : "fill-ink/[0.17]"
+                active ? activeFill(region) : "fill-ink/[0.15]"
               } ${selected === shape.id ? "stroke-ink stroke-[0.6]" : ""}`}
               onPointerMove={(event) => atPointer(shape.id, event)}
               onFocus={() => atAnchor(shape.id)}
@@ -172,8 +222,9 @@ function WorldMap({
             />
           );
         })}
-        {/* Country borders, over the regions. */}
-        <path d={map.borders} className="pointer-events-none fill-none stroke-paper stroke-[0.5]" aria-hidden="true" />
+        {/* Country borders (thin) and region borders (stronger), over the fills. */}
+        <path d={map.borders} className="pointer-events-none fill-none stroke-paper stroke-[0.4]" aria-hidden="true" />
+        <path d={map.regionBorders} className="pointer-events-none fill-none stroke-paper stroke-[1.2]" aria-hidden="true" />
         {map.markers.map((marker) => (
           <g
             key={marker.region}
@@ -185,11 +236,11 @@ function WorldMap({
             <circle cx={marker.point[0]} cy={marker.point[1]} r={marker.hitRadius} className="fill-transparent" />
             {marker.label && (
               <>
-                <circle cx={marker.point[0]} cy={marker.point[1]} r={3.5} className="fill-ink stroke-paper stroke-[1.5]" />
+                <circle cx={marker.point[0]} cy={marker.point[1]} r={3} className="fill-ink stroke-paper stroke-[1.5]" />
                 <text
-                  x={marker.point[0] + 7}
-                  y={marker.point[1] + 4}
-                  className="fill-ink text-[12px] font-medium"
+                  x={marker.point[0] + 6}
+                  y={marker.point[1] + 3.5}
+                  className="fill-ink text-[10px] font-medium"
                   style={{ paintOrder: "stroke" }}
                   stroke="var(--color-paper)"
                   strokeWidth={3}
