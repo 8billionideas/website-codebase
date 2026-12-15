@@ -305,8 +305,5 @@ test("copy: typographic apostrophes, no em dashes", () => {
     "src/components/sections/HeroFrame.tsx",
   ];
   for (const file of files) assert.doesNotMatch(read(file), /—/, file);
-  assert.equal(
-    parents.campsComingSoon.textBefore + parents.campsComingSoon.linkText + parents.campsComingSoon.textAfter,
-    "We’re putting the finishing touches to our camps. Check back soon, or get in touch to find out more."
-  );
+  assert.equal(parents.campsComingSoon, undefined);
 });

@@ -208,12 +208,3 @@ export const regionChooser = {
   campsLink: "Camps",
   changeLocation: "Change location",
 };
-
-export const campsComingSoon = {
-  eyebrow: "CAMPS",
-  heading: "Camps are coming soon",
-  // "get in touch" links to /contact.
-  textBefore: "We’re putting the finishing touches to our camps. Check back soon, or ",
-  linkText: "get in touch",
-  textAfter: " to find out more.",
-};
