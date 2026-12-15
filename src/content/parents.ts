@@ -185,14 +185,12 @@ export const mapMarkers: { region: RegionId; coordinates: [number, number]; labe
 // The /parents location section (and the chooser on /parents/online-academy before a region is chosen).
 export const parentsHero = {
   eyebrow: "ONLINE ACADEMY",
-  // "The Online Academy, wherever you are.": "Online Academy" in violet, "wherever you are" in italic
-  // accent green; "The", the comma and the full stop in ink.
+  // The eyebrow is violet. "The Online Academy, wherever you are.": "wherever you are" in italic accent
+  // green, the rest ("The Online Academy," and the full stop) in ink.
   heading: {
-    before: "The",
-    highlight: "Online Academy",
-    middle: ",",
+    start: "The Online Academy,",
     italic: "wherever you are",
-    after: ".",
+    end: ".",
   },
   lead: "Discover our online learning programmes, available to families around the world. Select your location to find out more.",
   // Behind the heading, fading to paper towards the map. An approved site photo (adults only; also the

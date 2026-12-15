@@ -7,8 +7,8 @@ import { parentsHero } from "@/content/parents";
 // chosen): a soft photo behind the centred heading that fades to paper, so the map below sits on a
 // clean background, then the chooser (map, pills, dropdown) in a wider frame than the normal container
 // (up to 1280px of map). Centred by request (Cam, December 2026) – an exception to the site's
-// left-aligned section text, for the parent-facing side only. In the heading, "Online Academy" is
-// violet and "wherever you are" italic accent green (Cam, December 2026).
+// left-aligned section text, for the parent-facing side only. The eyebrow is violet and the heading
+// ink with "wherever you are" in italic accent green (Cam, December 2026).
 export default function LocationSection({ children }: { children: ReactNode }) {
   return (
     <section className="bg-paper pb-section">
@@ -25,11 +25,10 @@ export default function LocationSection({ children }: { children: ReactNode }) {
         <div className="absolute inset-0 bg-paper/70" aria-hidden="true" />
         <div className="absolute inset-0 bg-gradient-to-b from-paper/10 via-paper/55 to-paper" aria-hidden="true" />
         <Container className="relative pt-section pb-content text-center md:pb-section">
-          <p className="text-[12px] uppercase tracking-[0.25em] text-accent">{parentsHero.eyebrow}</p>
+          <p className="text-[12px] uppercase tracking-[0.25em] text-brand">{parentsHero.eyebrow}</p>
           <h1 className="mx-auto mt-eyebrow max-w-[760px] text-balance text-[44px] font-light leading-[1.1] tracking-[-0.01em] text-ink md:text-[64px]">
-            {parentsHero.heading.before} <span className="text-brand">{parentsHero.heading.highlight}</span>
-            {parentsHero.heading.middle} <em className="text-accent">{parentsHero.heading.italic}</em>
-            {parentsHero.heading.after}
+            {parentsHero.heading.start} <em className="text-accent">{parentsHero.heading.italic}</em>
+            {parentsHero.heading.end}
           </h1>
           <p className="mx-auto mt-lead max-w-[620px] text-pretty text-[18px] leading-[1.6] text-ink md:text-[20px]">
             {parentsHero.lead}

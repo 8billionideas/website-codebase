@@ -286,8 +286,7 @@ test("/parents/about reuses the /about content; /parents/contact is blank for no
 test("/parents: the centred location section with its background image, and pills under the map", () => {
   assert.equal(parents.parentsHero.eyebrow, "ONLINE ACADEMY");
   const h = parents.parentsHero.heading;
-  assert.equal(`${h.before} ${h.highlight}${h.middle} ${h.italic}${h.after}`, "The Online Academy, wherever you are.");
-  assert.equal(h.highlight, "Online Academy");
+  assert.equal(`${h.start} ${h.italic}${h.end}`, "The Online Academy, wherever you are.");
   assert.equal(h.italic, "wherever you are");
   assert.equal(
     parents.parentsHero.lead,
@@ -297,11 +296,11 @@ test("/parents: the centred location section with its background image, and pill
   assert.ok(readFileSync(new URL("../public/images/contact/hero-v2.webp", import.meta.url)).length > 0);
   const section = read("src/components/parents/LocationSection.tsx");
   assert.match(section, /text-center/);
-  // Only "Online Academy" is violet; "wherever you are" italic accent green; green eyebrow; a step up in size.
-  assert.match(section, /<span className="text-brand">\{parentsHero\.heading\.highlight\}<\/span>/);
-  assert.match(section, /<em className="text-accent">\{parentsHero\.heading\.italic\}<\/em>/);
+  // Violet eyebrow; the heading ink with "wherever you are" italic accent green (no violet in it); a step up in size.
+  assert.match(section, /tracking-\[0\.25em\] text-brand">\{parentsHero\.eyebrow\}/);
   assert.equal(section.match(/text-brand/g).length, 1);
-  assert.match(section, /tracking-\[0\.25em\] text-accent">\{parentsHero\.eyebrow\}/);
+  assert.match(section, /\{parentsHero\.heading\.start\} <em className="text-accent">\{parentsHero\.heading\.italic\}<\/em>\s*\{parentsHero\.heading\.end\}/);
+  assert.doesNotMatch(section.slice(section.indexOf("<h1"), section.indexOf("</h1>")), /text-brand|<span/);
   assert.match(section, /text-\[44px\] font-light leading-\[1\.1\][^"]*md:text-\[64px\]/);
   assert.match(section, /bg-paper\/70/);
   assert.match(section, /from-paper\/10 via-paper\/55 to-paper/);
