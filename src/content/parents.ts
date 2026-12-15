@@ -162,10 +162,6 @@ export const legacyRegionIds: Record<string, RegionId> = {
 };
 
 // localStorage key for the parent's choice (src/lib/parent-region.ts).
-// Where a region leads, for the map's tooltip and the regions' accessible names on /parents:
-// "Middle East – Minerva Virtual Academy", "China – GEC Academy".
-export const regionDestination = (region: ParentRegion) => `${region.label} – ${programmes[region.programme].name}`;
-
 export const PARENT_REGION_STORAGE_KEY = "8bi-parent-region";
 
 export const regionById = (id: string | null | undefined) => parentRegions.find((region) => region.id === id) ?? null;
@@ -189,9 +185,15 @@ export const mapMarkers: { region: RegionId; coordinates: [number, number]; labe
 // The /parents location section (and the chooser on /parents/online-academy before a region is chosen).
 export const parentsHero = {
   eyebrow: "ONLINE ACADEMY",
-  // Rendered as "The Online Academy," + italic violet "wherever you are." (the eyebrow is violet too).
-  headingStart: "The Online Academy,",
-  headingEnd: "wherever you are.",
+  // "The Online Academy, wherever you are.": "Online Academy" in violet, "wherever you are" in italic
+  // accent green; "The", the comma and the full stop in ink.
+  heading: {
+    before: "The",
+    highlight: "Online Academy",
+    middle: ",",
+    italic: "wherever you are",
+    after: ".",
+  },
   lead: "Discover our online learning programmes, available to families around the world. Select your location to find out more.",
   // Behind the heading, fading to paper towards the map. An approved site photo (adults only; also the
   // /contact hero). Swap here.

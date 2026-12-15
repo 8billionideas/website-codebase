@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import ContactContent from "@/components/contact/ContactContent";
 
-// /parents/contact: the Contact us page (the same content and HubSpot form as /contact) inside the
-// parent header and nav. Enquiries are recorded in HubSpot with the page name "Parents – Contact us".
-// Not indexed; the canonical is /contact.
+// /parents/contact: kept (with its "Contact us" link in the parent nav) but blank for now – the parent
+// header, switch bar and footer around an empty, normally spaced page (Cam, December 2026). The shared
+// contact content (src/components/contact/ContactContent.tsx, with its pageName prop for HubSpot) stays
+// for later; /contact is unchanged. Not indexed; the canonical is /contact.
 export const metadata: Metadata = {
   title: "Contact us | 8billionideas",
   description: "Get in touch with the 8billionideas team about bringing future-focused learning to your school.",
@@ -12,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function ParentsContactPage() {
-  return <ContactContent pageName="Parents – Contact us" />;
+  return <div className="min-h-[50vh] bg-paper py-section" />;
 }

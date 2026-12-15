@@ -9,7 +9,6 @@ import {
   programmes,
   regionById,
   regionChooser,
-  regionDestination,
   type ParentRegion,
   type RegionId,
 } from "@/content/parents";
@@ -79,7 +78,6 @@ export default function RegionChooser({ map, onChosen }: { map?: WorldMapData; o
           <li key={region.id} className="flex">
             <Link
               href={programmes[region.programme].onlineAcademyHref}
-              aria-label={regionDestination(region)}
               onClick={(event) => onLinkClick(region.id, event)}
               onPointerEnter={() => setHighlight(region.id)}
               onPointerLeave={() => unhighlight(region.id)}
@@ -130,9 +128,9 @@ export default function RegionChooser({ map, onChosen }: { map?: WorldMapData; o
 }
 
 // The map: one shape per region, each a link to the region's Online Academy (an SVG <a>, so it's in the
-// tab order and Enter follows it). Pointer hover and keyboard focus fill the region and show where it
-// leads ("Middle East – Minerva Virtual Academy"); hovering or focusing its pill fills it too. Anything
-// in no region is a paler grey and can't be chosen. Markers give small regions a bigger target (Dubai
+// tab order and Enter follows it). Pointer hover and keyboard focus fill the region and show its name
+// ("Middle East" – region names only, no programme names); hovering or focusing its pill fills it
+// too. Anything in no region is a paler grey and can't be chosen. Markers give small regions a bigger target (Dubai
 // is labelled). Hidden below 640px, where the dropdown is the control.
 function WorldMap({
   map,
@@ -178,7 +176,7 @@ function WorldMap({
             <a
               key={shape.id}
               href={programmes[region.programme].onlineAcademyHref}
-              aria-label={regionDestination(region)}
+              aria-label={region.label}
               className="group cursor-pointer outline-none"
               onPointerMove={(event) => atPointer(shape.id, event)}
               onFocus={() => atAnchor(shape.id)}
@@ -224,7 +222,7 @@ function WorldMap({
         ))}
       </svg>
       {/* Shifted by its own position (left-aligned at the map's left edge, centred in the middle,
-          right-aligned at the right edge), so the longer "Region – Programme" text never spills out. */}
+          right-aligned at the right edge), so it never spills out of the map. */}
       {tipRegion && tip && (
         <div
           className="pointer-events-none absolute z-10 rounded-md bg-ink px-2.5 py-1 text-[13px] whitespace-nowrap text-white shadow-[0_4px_12px_rgba(22,33,61,0.18)]"
@@ -235,7 +233,7 @@ function WorldMap({
           }}
           aria-hidden="true"
         >
-          {regionDestination(tipRegion)}
+          {tipRegion.label}
         </div>
       )}
     </div>

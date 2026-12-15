@@ -194,13 +194,15 @@ test("choosing a region goes straight to the Online Academy: no confirmation pan
   assert.match(chooser, /value=""/);
   assert.match(chooser, /<option value="" disabled>\s*\{regionChooser\.placeholder\}\s*<\/option>/);
   assert.equal(parents.regionChooser.placeholder, "Select your location");
-  // Map regions (SVG <a>) and pills are links with "Region – Programme" names; the tooltip says the same.
-  assert.match(chooser, /<a\s+key=\{shape\.id\}\s+href=\{programmes\[region\.programme\]\.onlineAcademyHref\}\s+aria-label=\{regionDestination\(region\)\}/);
-  assert.match(chooser, /<Link\s+href=\{programmes\[region\.programme\]\.onlineAcademyHref\}\s+aria-label=\{regionDestination\(region\)\}/);
-  assert.match(chooser, /\{regionDestination\(tipRegion\)\}/);
-  assert.equal(parents.regionDestination(regionById("middle-east")), "Middle East – Minerva Virtual Academy");
-  assert.equal(parents.regionDestination(regionById("china")), "China – GEC Academy");
-  assert.equal(parents.regionDestination(regionById("uk")), "UK – Minerva Virtual Academy");
+  // Map regions (SVG <a>) and pills are links named by the region only; the tooltip shows the name only.
+  assert.match(chooser, /<a\s+key=\{shape\.id\}\s+href=\{programmes\[region\.programme\]\.onlineAcademyHref\}\s+aria-label=\{region\.label\}/);
+  assert.match(chooser, /<Link\s+href=\{programmes\[region\.programme\]\.onlineAcademyHref\}\s+onClick/);
+  assert.match(chooser, /\{tipRegion\.label\}/);
+  // No programme or provider names anywhere in the chooser.
+  const chooserCode = chooser.split("\n").filter((line) => !line.trim().startsWith("//")).join("\n");
+  assert.doesNotMatch(chooserCode, /regionDestination|\.name\b|Minerva|GEC Academy|Virtual Academy/);
+  assert.equal(parents.regionDestination, undefined);
+  for (const region of parentRegions) assert.doesNotMatch(region.label, /Minerva|GEC|Academy/);
   // China looks like every region.
   assert.doesNotMatch(chooser, /fill-brand|bg-brand|border-brand|programme === "gec"/);
   // "Change location" on the Online Academy brings the map back.
@@ -268,18 +270,25 @@ test("the Online Academy reuses the /minerva and /gec-academy content", () => {
   assert.match(page, /<OnlineAcademySwitch mva=\{<MinervaContent \/>\} gec=\{<GecContent \/>\} map=\{buildWorldMap\(\)\} \/>/);
 });
 
-test("/parents/about and /parents/contact reuse the /about and /contact content", () => {
+test("/parents/about reuses the /about content; /parents/contact is blank for now, the contact content kept", () => {
   assert.match(read("src/app/about/page.tsx"), /return <AboutContent \/>;/);
   assert.match(read("src/app/parents/about/page.tsx"), /return <AboutContent \/>;/);
   assert.match(read("src/app/contact/page.tsx"), /return <ContactContent \/>;/);
-  assert.match(read("src/app/parents/contact/page.tsx"), /return <ContactContent pageName="Parents – Contact us" \/>;/);
+  const parentContact = read("src/app/parents/contact/page.tsx");
+  assert.doesNotMatch(parentContact, /import .*Contact(Content|Section|Hero)|<Contact/);
+  assert.match(parentContact, /return <div className="min-h-\[50vh\] bg-paper py-section" \/>;/);
+  assert.match(parentContact, /canonical: "\/contact"/);
+  assert.ok(nav.parentNavItems.some((item) => item.label === "Contact us" && item.href === "/parents/contact"));
   assert.match(read("src/components/contact/ContactContent.tsx"), /<ContactSection pageName=\{pageName\} \/>/);
   assert.match(read("src/components/contact/ContactSection.tsx"), /pageName \? \{ pageName \} : undefined\)/);
 });
 
 test("/parents: the centred location section with its background image, and pills under the map", () => {
   assert.equal(parents.parentsHero.eyebrow, "ONLINE ACADEMY");
-  assert.equal(parents.parentsHero.headingStart + " " + parents.parentsHero.headingEnd, "The Online Academy, wherever you are.");
+  const h = parents.parentsHero.heading;
+  assert.equal(`${h.before} ${h.highlight}${h.middle} ${h.italic}${h.after}`, "The Online Academy, wherever you are.");
+  assert.equal(h.highlight, "Online Academy");
+  assert.equal(h.italic, "wherever you are");
   assert.equal(
     parents.parentsHero.lead,
     "Discover our online learning programmes, available to families around the world. Select your location to find out more."
@@ -288,10 +297,14 @@ test("/parents: the centred location section with its background image, and pill
   assert.ok(readFileSync(new URL("../public/images/contact/hero-v2.webp", import.meta.url)).length > 0);
   const section = read("src/components/parents/LocationSection.tsx");
   assert.match(section, /text-center/);
-  // Violet eyebrow and italic phrase in this section only (the map stays green).
-  assert.match(section, /<em className="text-brand">\{parentsHero\.headingEnd\}<\/em>/);
-  assert.match(section, /tracking-\[0\.25em\] text-brand">\{parentsHero\.eyebrow\}/);
-  assert.doesNotMatch(section, /text-accent/);
+  // Only "Online Academy" is violet; "wherever you are" italic accent green; green eyebrow; a step up in size.
+  assert.match(section, /<span className="text-brand">\{parentsHero\.heading\.highlight\}<\/span>/);
+  assert.match(section, /<em className="text-accent">\{parentsHero\.heading\.italic\}<\/em>/);
+  assert.equal(section.match(/text-brand/g).length, 1);
+  assert.match(section, /tracking-\[0\.25em\] text-accent">\{parentsHero\.eyebrow\}/);
+  assert.match(section, /text-\[44px\] font-light leading-\[1\.1\][^"]*md:text-\[64px\]/);
+  assert.match(section, /bg-paper\/70/);
+  assert.match(section, /from-paper\/10 via-paper\/55 to-paper/);
   assert.match(section, /to-paper/);
   assert.match(section, /max-w-\[1344px\]/);
   const page = read("src/app/parents/page.tsx");
