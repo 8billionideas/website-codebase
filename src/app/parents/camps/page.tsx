@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { Clock, Heart, Lightbulb, Mail, MonitorOff, Phone, Presentation, Trophy, Users, type LucideIcon } from "lucide-react";
+import { Clock, Heart, Lightbulb, Mail, MonitorOff, Presentation, Trophy, Users, type LucideIcon } from "lucide-react";
 import Container from "@/components/layout/Container";
 import Button from "@/components/ui/Button";
 import CampImageSlot from "@/components/camps/CampImageSlot";
 import CampThemes from "@/components/camps/CampThemes";
 import {
   CAMPS_EMAIL,
-  CAMPS_PHONE,
   campIncludes,
   campsContact,
   campsHero,
@@ -17,8 +16,7 @@ import {
 } from "@/content/camps";
 
 // /parents/camps: holiday camps for children aged 5–11 – hero, what every camp includes, the camp
-// themes (cards; Little Architects opens a pop-out, /parents/camps#little-architects), a typical week,
-// and upcoming camps with the camps team's contact details. All copy and the image slots are in
+// themes (cards, not clickable), a typical week, and upcoming camps with the camps team's email. All copy and the image slots are in
 // src/content/camps.ts.
 export const metadata: Metadata = {
   title: "Camps | 8billionideas",
@@ -112,8 +110,8 @@ export default function CampsPage() {
         </Container>
       </section>
 
-      {/* 5. Upcoming camps and the camps team's contact details. The email is plain selectable text
-          (no mailto), as on /careers; the phone number is a tel: link that looks like text from 768px. */}
+      {/* 5. Upcoming camps and the camps team's email, the only contact option: plain selectable text
+          (no mailto), as on /careers. */}
       <section id="camps-contact" className="scroll-mt-24 py-section">
         <Container className="grid grid-cols-1 gap-content lg:grid-cols-2 lg:items-start lg:gap-16">
           <div>
@@ -123,23 +121,11 @@ export default function CampsPage() {
           <div className="rounded-xl border border-ink/10 bg-white p-7 md:p-8">
             <h3 className="text-[24px] font-light leading-[1.2] text-ink">{campsContact.panelHeading}</h3>
             <p className="mt-3 text-[16px] leading-[1.6] text-ink/75">{campsContact.panelLead}</p>
-            <ul className="mt-6 list-none space-y-4 p-0">
-              <li className="flex items-center gap-3">
-                <Mail className="h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} aria-hidden="true" />
-                <span className="sr-only">{campsContact.emailLabel}: </span>
-                <span className="text-[17px] font-medium break-words text-ink">{CAMPS_EMAIL}</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} aria-hidden="true" />
-                <span className="sr-only">{campsContact.phoneLabel}: </span>
-                <a
-                  href={`tel:${CAMPS_PHONE.tel}`}
-                  className="text-[17px] font-medium text-ink underline decoration-accent decoration-2 underline-offset-4 md:cursor-text md:no-underline"
-                >
-                  {CAMPS_PHONE.display}
-                </a>
-              </li>
-            </ul>
+            <p className="mt-6 flex items-center gap-3">
+              <Mail className="h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} aria-hidden="true" />
+              <span className="sr-only">{campsContact.emailLabel}: </span>
+              <span className="text-[17px] font-medium break-words text-ink">{CAMPS_EMAIL}</span>
+            </p>
           </div>
         </Container>
       </section>

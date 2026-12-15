@@ -1,5 +1,5 @@
-// /parents/camps (parents branch): the copy in src/content/camps.ts, the DRAFT markers, the pop-out
-// wiring and the contact details.
+// /parents/camps (parents branch): the copy in src/content/camps.ts, the DRAFT markers, the theme
+// cards (not clickable) and the contact email.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -46,13 +46,14 @@ test("every camp includes", () => {
   );
 });
 
-test("four camp themes, ages 5–11, only Little Architects has a pop-out", () => {
+test("four camp themes, ages 5–11, none clickable", () => {
   assert.equal(camps.campThemesSection.heading, "Our camp themes");
   assert.equal(camps.campThemesSection.lead, "Each week has its own theme, packed with hands-on challenges.");
+  assert.equal(camps.campThemesSection.findOutMore, undefined);
   assert.deepEqual(
-    camps.campThemes.map((theme) => [theme.id, theme.title, theme.ageTag, theme.details !== null]),
+    camps.campThemes.map((theme) => [theme.id, theme.title, theme.ageTag, "details" in theme]),
     [
-      ["little-architects", "Little Architects", "Ages 5–11", true],
+      ["little-architects", "Little Architects", "Ages 5–11", false],
       ["invention-week", "Invention Week", "Ages 5–11", false],
       ["into-the-future", "Into the Future", "Ages 5–11", false],
       ["life-in-the-future", "Life in the Future", "Ages 5–11", false],
@@ -62,12 +63,18 @@ test("four camp themes, ages 5–11, only Little Architects has a pop-out", () =
     assert.ok(theme.image.src.startsWith("/images/camps/"), theme.id);
     assert.equal(theme.image.ready, false, theme.id);
   }
-  // Only an exact hash opens the pop-out.
-  assert.match(read("src/components/camps/CampThemes.tsx"), /if \(ids\.includes\(hash\)\) open\(hash\);/);
+  // No pop-out, hash, button, hover lift/outline or "Find out more" on the cards.
+  const cards = read("src/components/camps/CampThemes.tsx");
+  assert.doesNotMatch(cards, /use client|ModalShell|location\.hash|<button|onClick|hover:|translate|cursor-pointer|findOutMore|id=\{/);
 });
 
-test("the Little Architects pop-out, word for word", () => {
-  const d = camps.campThemes[0].details;
+test("the Little Architects pop-out content is kept, word for word, but not shown", () => {
+  const source = read("src/content/camps.ts");
+  assert.match(source, /\/\/ Pop-out content – not currently shown\n(\/\/.*\n)*export const littleArchitectsDetails: CampDetails = \{/);
+  // Not used anywhere (comments aside).
+  const code = (file) => read(file).split("\n").filter((line) => !line.trim().startsWith("//")).join("\n");
+  for (const file of FILES.slice(1)) assert.doesNotMatch(code(file), /littleArchitectsDetails/, file);
+  const d = camps.littleArchitectsDetails;
   assert.equal(d.intro, "We are delighted to welcome your child to Little Architects!");
   assert.equal(d.paragraphs.length, 2);
   assert.match(d.paragraphs[0], /^Throughout this exciting programme, students will step into the shoes of architects/);
@@ -109,14 +116,18 @@ test("DRAFT items are marked for the camps team", () => {
   assert.ok(!marked('title: "Little Architects"'));
 });
 
-test("contact: camps@ as plain text (no mailto), the phone as a tel: link", () => {
+test("contact: camps@ as plain text (no mailto), and no phone number", () => {
   assert.equal(camps.CAMPS_EMAIL, "camps@8billionideas.com");
-  assert.equal(camps.CAMPS_PHONE.display, "+971 50 834 6630");
-  assert.equal(camps.CAMPS_PHONE.tel, "+971508346630");
+  assert.equal(camps.CAMPS_PHONE, undefined);
+  assert.equal(camps.campsContact.phoneLabel, undefined);
   const page = read("src/app/parents/camps/page.tsx");
+  assert.match(page, /\{CAMPS_EMAIL\}/);
   assert.doesNotMatch(page, /href=\{?["`]mailto/);
-  assert.match(page, /href=\{`tel:\$\{CAMPS_PHONE\.tel\}`\}/);
-  assert.match(read("CLAUDE.md"), /\/parents\/camps \(parents branch\), which shows camps@8billionideas\.com as plain text/);
+  for (const file of FILES) assert.doesNotMatch(read(file), /tel:|\+971|Phone/, file);
+  assert.match(
+    read("CLAUDE.md"),
+    /\/parents\/camps \(parents branch\), which shows camps@8billionideas\.com as plain text \(no mailto links\) as its only contact option/
+  );
 });
 
 test("no GEMS, no em dashes, typographic apostrophes", () => {

@@ -181,14 +181,33 @@ test("small places have a bigger target on the map; Dubai is labelled", () => {
   );
 });
 
-test("choosing: the chosen region again (or the empty dropdown option) clears it; China looks like every region", () => {
+test("choosing a region goes straight to the Online Academy: no confirmation panel, no deselect", () => {
   const chooser = read("src/components/parents/RegionChooser.tsx");
-  assert.match(chooser, /if \(id === selected\) \{\s*storeParentRegion\(null\);/);
-  assert.match(chooser, /<option value="">\{regionChooser\.placeholder\}<\/option>/);
-  assert.match(chooser, /else storeParentRegion\(null\);/);
+  // Store, then go (or let the Online Academy page swap its content in place).
+  assert.match(chooser, /storeParentRegion\(id\);\s*if \(onChosen\) onChosen\(id\);\s*else router\.push\(programmes\[region\.programme\]\.onlineAcademyHref\);/);
+  for (const region of parentRegions) assert.equal(programmes[region.programme].onlineAcademyHref, "/parents/online-academy");
+  // No confirmation panel and no clearing from the chooser.
+  assert.doesNotMatch(chooser, /confirm|storeParentRegion\(null\)|aria-pressed|selected/);
+  assert.equal(parents.regionChooser.onlineAcademyCta, undefined);
+  assert.equal(parents.regionChooser.campsLink, undefined);
+  // The dropdown always shows the placeholder, so every option (re)chooses.
+  assert.match(chooser, /value=""/);
+  assert.match(chooser, /<option value="" disabled>\s*\{regionChooser\.placeholder\}\s*<\/option>/);
   assert.equal(parents.regionChooser.placeholder, "Select your location");
+  // Map regions (SVG <a>) and pills are links with "Region – Programme" names; the tooltip says the same.
+  assert.match(chooser, /<a\s+key=\{shape\.id\}\s+href=\{programmes\[region\.programme\]\.onlineAcademyHref\}\s+aria-label=\{regionDestination\(region\)\}/);
+  assert.match(chooser, /<Link\s+href=\{programmes\[region\.programme\]\.onlineAcademyHref\}\s+aria-label=\{regionDestination\(region\)\}/);
+  assert.match(chooser, /\{regionDestination\(tipRegion\)\}/);
+  assert.equal(parents.regionDestination(regionById("middle-east")), "Middle East – Minerva Virtual Academy");
+  assert.equal(parents.regionDestination(regionById("china")), "China – GEC Academy");
+  assert.equal(parents.regionDestination(regionById("uk")), "UK – Minerva Virtual Academy");
+  // China looks like every region.
   assert.doesNotMatch(chooser, /fill-brand|bg-brand|border-brand|programme === "gec"/);
-  assert.match(read("src/lib/parent-region.ts"), /else window\.localStorage\.removeItem\(PARENT_REGION_STORAGE_KEY\)/);
+  // "Change location" on the Online Academy brings the map back.
+  const sw = read("src/components/parents/OnlineAcademySwitch.tsx");
+  assert.match(sw, /if \(region === null \|\| changing\)/);
+  assert.match(sw, /setChanging\(true\)/);
+  assert.match(sw, /\{regionChooser\.changeLocation\}/);
 });
 
 test("parent navigation and the For schools | For parents switch", () => {
@@ -269,7 +288,10 @@ test("/parents: the centred location section with its background image, and pill
   assert.ok(readFileSync(new URL("../public/images/contact/hero-v2.webp", import.meta.url)).length > 0);
   const section = read("src/components/parents/LocationSection.tsx");
   assert.match(section, /text-center/);
-  assert.match(section, /<em className="text-accent">\{parentsHero\.headingEnd\}<\/em>/);
+  // Violet eyebrow and italic phrase in this section only (the map stays green).
+  assert.match(section, /<em className="text-brand">\{parentsHero\.headingEnd\}<\/em>/);
+  assert.match(section, /tracking-\[0\.25em\] text-brand">\{parentsHero\.eyebrow\}/);
+  assert.doesNotMatch(section, /text-accent/);
   assert.match(section, /to-paper/);
   assert.match(section, /max-w-\[1344px\]/);
   const page = read("src/app/parents/page.tsx");
@@ -277,7 +299,6 @@ test("/parents: the centred location section with its background image, and pill
   assert.match(page, /description: parentsHero\.lead/);
   assert.equal(parents.parentsHero.metaTitle, "The Online Academy, wherever you are | 8billionideas");
   const chooser = read("src/components/parents/RegionChooser.tsx");
-  assert.match(chooser, /aria-pressed=\{selected === region\.id\}/);
   assert.match(chooser, /<select/);
 });
 

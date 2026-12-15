@@ -11,8 +11,8 @@ import { useParentRegion } from "@/lib/parent-region";
 // /parents/online-academy: the Online Academy for the parent's stored region – the /minerva content for
 // Minerva Virtual Academy regions, the /gec-academy content for GEC Academy (China) – straight away,
 // under a slim "You’re in: UK · Change location" bar. With no region yet (or after "Change location"),
-// the /parents location section (map, pills, dropdown) comes instead. Both contents are rendered on the
-// server and passed in.
+// the /parents location section (map, pills, dropdown) comes instead, and choosing a region there
+// shows its content straight away. Both contents are rendered on the server and passed in.
 export default function OnlineAcademySwitch({
   mva,
   gec,
@@ -32,7 +32,13 @@ export default function OnlineAcademySwitch({
   if (region === null || changing) {
     return (
       <LocationSection>
-        <RegionChooser map={map} confirm={false} onChosen={() => setChanging(false)} />
+        <RegionChooser
+          map={map}
+          onChosen={() => {
+            setChanging(false);
+            window.scrollTo({ top: 0 });
+          }}
+        />
       </LocationSection>
     );
   }

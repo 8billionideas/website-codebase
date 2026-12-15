@@ -4,8 +4,8 @@
 // Images: every image slot shows a neutral placeholder until its photo is ready. To add a photo, put
 // the file at `src`, write its alt text and set ready: true.
 //
-// Contact: camps@8billionideas.com is shown on this page only, as plain selectable text (no mailto),
-// by agreement (Cam, December 2026); see the email rule in CLAUDE.md.
+// Contact: camps@8billionideas.com is the only contact option, shown on this page only, as plain
+// selectable text (no mailto), by agreement (Cam, December 2026); see the email rule in CLAUDE.md.
 
 export interface CampImage {
   src: string;
@@ -14,7 +14,6 @@ export interface CampImage {
 }
 
 export const CAMPS_EMAIL = "camps@8billionideas.com";
-export const CAMPS_PHONE = { display: "+971 50 834 6630", tel: "+971508346630" };
 
 export const campsHero = {
   eyebrow: "CAMPS",
@@ -59,21 +58,18 @@ export interface CampDetails {
   closing: string;
 }
 
+// The theme cards are not clickable (no pop-out, no "Find out more"; Cam, December 2026).
 export interface CampTheme {
-  // Also the pop-out's URL hash (/parents/camps#little-architects).
   id: string;
   title: string;
   ageTag: string;
   summary: string;
   image: CampImage;
-  // The pop-out's content; themes without details show no "Find out more".
-  details: CampDetails | null;
 }
 
 export const campThemesSection = {
   heading: "Our camp themes",
   lead: "Each week has its own theme, packed with hands-on challenges.",
-  findOutMore: "Find out more",
 };
 
 export const campThemes: CampTheme[] = [
@@ -84,51 +80,6 @@ export const campThemes: CampTheme[] = [
     summary:
       "Children step into the shoes of architects and designers, imagining, planning and building their own creations before presenting them at a special showcase.",
     image: { src: "/images/camps/little-architects.webp", alt: "", ready: false },
-    details: {
-      intro: "We are delighted to welcome your child to Little Architects!",
-      paragraphs: [
-        "Throughout this exciting programme, students will step into the shoes of architects, designers and creative problem-solvers as they explore how the spaces around us are imagined, planned and built. Through a series of hands-on design challenges and collaborative projects, students will develop creativity, critical thinking and teamwork skills while bringing their ideas to life.",
-        "Over the course of the week, participants will design exciting environments, create models, explore architectural concepts and learn how design can shape people’s experiences. Students will work independently and collaboratively to develop innovative solutions before presenting their creations during a special Little Architects Showcase.",
-      ],
-      learnHeading: "What students will learn",
-      learn: [
-        "Explore architecture and design concepts",
-        "Learn how architects solve problems through design",
-        "Develop creativity and innovation skills",
-        "Design and build models and structures",
-        "Work collaboratively with their peers",
-        "Build confidence presenting ideas",
-        "Showcase their learning and achievements",
-      ],
-      skillsHeading: "Key skills developed",
-      skills: [
-        "Creativity & Innovation",
-        "Design Thinking",
-        "Teamwork & Collaboration",
-        "Problem-Solving",
-        "Communication",
-        "Leadership",
-        "Critical Thinking",
-        "Confidence & Presentation Skills",
-      ],
-      bringHeading: "What to bring",
-      bringLead:
-        "To support our model-building and design activities, students may be asked to bring a selection of clean recyclable materials from home, such as:",
-      bring: [
-        "Cardboard boxes",
-        "Toilet roll tubes",
-        "Plastic bottles",
-        "Bottle caps",
-        "Egg cartons",
-        "Cereal boxes",
-        "Plastic containers",
-        "Scrap paper and other clean recyclable materials",
-      ],
-      bringNote: "Please make sure all materials are clean and safe for use in a classroom.",
-      wearHeading: "What to wear",
-      wear: "Comfortable clothing suitable for hands-on activities and creative projects.",
-      closing: "We look forward to a fantastic week of creativity, collaboration and innovation!",
-    },
   },
   {
     // DRAFT – confirm with camps team
@@ -138,7 +89,6 @@ export const campThemes: CampTheme[] = [
     summary:
       "Young inventors tackle real-world challenges, brainstorm original ideas, build prototypes and present their inventions at the end of the week.",
     image: { src: "/images/camps/invention-week.webp", alt: "", ready: false },
-    details: null,
   },
   {
     // DRAFT – confirm with camps team
@@ -148,7 +98,6 @@ export const campThemes: CampTheme[] = [
     summary:
       "Children explore the jobs and skills of the future, imagining what their own future could look like and bringing their ideas to life.",
     image: { src: "/images/camps/into-the-future.webp", alt: "", ready: false },
-    details: null,
   },
   {
     // DRAFT – confirm with camps team
@@ -157,9 +106,58 @@ export const campThemes: CampTheme[] = [
     ageTag: "Ages 5–11",
     summary: "A week of designing the future – from homes and cities to everyday life – through creative, hands-on projects.",
     image: { src: "/images/camps/life-in-the-future.webp", alt: "", ready: false },
-    details: null,
   },
 ];
+
+// Pop-out content – not currently shown
+// The full Little Architects details, from the camps team, for a pop-out on its card (as on /careers).
+// The card is not clickable at the moment, so nothing renders this; the pop-out component is in git
+// history (src/components/camps/CampThemes.tsx at commit e072138).
+export const littleArchitectsDetails: CampDetails = {
+  intro: "We are delighted to welcome your child to Little Architects!",
+  paragraphs: [
+    "Throughout this exciting programme, students will step into the shoes of architects, designers and creative problem-solvers as they explore how the spaces around us are imagined, planned and built. Through a series of hands-on design challenges and collaborative projects, students will develop creativity, critical thinking and teamwork skills while bringing their ideas to life.",
+    "Over the course of the week, participants will design exciting environments, create models, explore architectural concepts and learn how design can shape people’s experiences. Students will work independently and collaboratively to develop innovative solutions before presenting their creations during a special Little Architects Showcase.",
+  ],
+  learnHeading: "What students will learn",
+  learn: [
+    "Explore architecture and design concepts",
+    "Learn how architects solve problems through design",
+    "Develop creativity and innovation skills",
+    "Design and build models and structures",
+    "Work collaboratively with their peers",
+    "Build confidence presenting ideas",
+    "Showcase their learning and achievements",
+  ],
+  skillsHeading: "Key skills developed",
+  skills: [
+    "Creativity & Innovation",
+    "Design Thinking",
+    "Teamwork & Collaboration",
+    "Problem-Solving",
+    "Communication",
+    "Leadership",
+    "Critical Thinking",
+    "Confidence & Presentation Skills",
+  ],
+  bringHeading: "What to bring",
+  bringLead:
+    "To support our model-building and design activities, students may be asked to bring a selection of clean recyclable materials from home, such as:",
+  bring: [
+    "Cardboard boxes",
+    "Toilet roll tubes",
+    "Plastic bottles",
+    "Bottle caps",
+    "Egg cartons",
+    "Cereal boxes",
+    "Plastic containers",
+    "Scrap paper and other clean recyclable materials",
+  ],
+  bringNote: "Please make sure all materials are clean and safe for use in a classroom.",
+  wearHeading: "What to wear",
+  wear: "Comfortable clothing suitable for hands-on activities and creative projects.",
+  closing: "We look forward to a fantastic week of creativity, collaboration and innovation!",
+};
 
 export const campWeek = {
   heading: "A typical camp week",
@@ -180,5 +178,4 @@ export const campsContact = {
   panelHeading: "Get in touch",
   panelLead: "For dates, prices and bookings, contact the camps team:",
   emailLabel: "Email",
-  phoneLabel: "Phone",
 };
