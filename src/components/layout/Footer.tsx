@@ -2,12 +2,17 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { openCookieSettings } from "@/lib/consent";
 import Container from "@/components/layout/Container";
 import Logo from "@/components/layout/Logo";
 import LoginModal from "@/components/layout/LoginModal";
 import { footerPartners, siteConfig, type SocialNetwork } from "@/lib/site-config";
 import { SHOW_MONEY_MASTERS } from "@/content/money-masters";
+import { isParentsPath } from "@/content/nav";
+
+// Partner pages not linked from the parent-facing side (/parents…), by the CEO's direction (December 2026).
+const HIDDEN_ON_PARENT_PAGES = ["/minerva", "/gec-academy"];
 
 const FOCUS_RING =
   "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink";
@@ -56,10 +61,14 @@ export default function Footer() {
   const [loginOpen, setLoginOpen] = useState(false);
   const loginButtonRef = useRef<HTMLButtonElement>(null);
   const { email, phone, social, legal } = siteConfig;
-  // Partners with a link, except Money Masters while it's offline (SHOW_MONEY_MASTERS).
+  const parents = isParentsPath(usePathname() ?? "");
+  // Partners with a link, except Money Masters while it's offline (SHOW_MONEY_MASTERS), and without
+  // Minerva Virtual Academy and GEC Academy on the parent pages.
   const partners = footerPartners.filter(
     (partner): partner is { label: string; href: string } =>
-      Boolean(partner.href) && (SHOW_MONEY_MASTERS || partner.href !== "/money-masters")
+      Boolean(partner.href) &&
+      (SHOW_MONEY_MASTERS || partner.href !== "/money-masters") &&
+      !(parents && HIDDEN_ON_PARENT_PAGES.includes(partner.href ?? ""))
   );
   const legalLinks = legal.filter((link): link is { label: string; url: string } => Boolean(link.url));
   const year = new Date().getFullYear();

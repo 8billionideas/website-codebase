@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Clock, Heart, Lightbulb, Mail, MonitorOff, Presentation, Trophy, Users, type LucideIcon } from "lucide-react";
 import Container from "@/components/layout/Container";
 import Button from "@/components/ui/Button";
@@ -6,6 +7,7 @@ import CampImageSlot from "@/components/camps/CampImageSlot";
 import CampThemes from "@/components/camps/CampThemes";
 import {
   CAMPS_EMAIL,
+  SHOW_PARENT_CAMPS,
   campIncludes,
   campsContact,
   campsHero,
@@ -37,6 +39,8 @@ const INCLUDE_ICONS: Record<CampIncludeIcon, LucideIcon> = {
 };
 
 export default function CampsPage() {
+  // Hidden (the site's 404) while SHOW_PARENT_CAMPS is false.
+  if (!SHOW_PARENT_CAMPS) notFound();
   return (
     <div className="bg-paper">
       {/* 1. Hero: text and buttons, the image beside it from lg (below it under lg). */}

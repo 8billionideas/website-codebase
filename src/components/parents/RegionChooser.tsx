@@ -1,84 +1,52 @@
 "use client";
 
-import { useId, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { ChevronDown } from "lucide-react";
-import {
-  parentRegions,
-  programmes,
-  regionById,
-  regionChooser,
-  type ParentRegion,
-  type RegionId,
-} from "@/content/parents";
+import { parentRegions, regionById, regionSection, type ParentRegion, type RegionId } from "@/content/parents";
 import type { WorldMapData } from "@/lib/parent-map";
-import { storeParentRegion } from "@/lib/parent-region";
 
 const CONTROL =
   "h-[52px] w-full cursor-pointer appearance-none rounded-lg border border-ink/15 bg-white px-4 pr-11 text-[16px] text-ink/45 outline-none transition-[border-color,box-shadow] focus:border-accent focus:ring-[3px] focus:ring-accent/20";
 
-// Every region looks and behaves the same, China included (only its programme differs, in
-// src/content/parents.ts): accent green when hovered or focused. The pills are in the site's tag style,
-// with the map's colours.
+// Every region looks and behaves the same: accent green when hovered or focused. The pills are in the
+// site's tag style, with the map's colours.
 const PILL =
-  "rounded-full border border-ink/15 bg-white px-4 py-2 text-[14px] leading-[1.3] text-ink/80 transition-colors duration-150 hover:border-accent hover:bg-accent/15 hover:text-ink focus-visible:border-accent focus-visible:bg-accent/15 focus-visible:text-ink focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent/40 motion-reduce:transition-none";
+  "cursor-pointer rounded-full border border-ink/15 bg-white px-4 py-2 text-[14px] leading-[1.3] text-ink/80 transition-colors duration-150 hover:border-accent hover:bg-accent/15 hover:text-ink focus-visible:border-accent focus-visible:bg-accent/15 focus-visible:text-ink focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent/40 motion-reduce:transition-none";
 
-// A plain click on a region link: handled here (store, then go). Modified clicks (new tab or window)
-// are left to the browser, after storing the region so the new tab shows the right programme.
-const isPlainClick = (event: ReactMouseEvent) =>
-  event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
-
-// "Where are you based?": the world map (from 640px, when map data is passed), a centred row of pills
-// under it (from 640px) and the dropdown – the main control below 640px and an accessible fallback
-// above. The map and the pills share one highlight, so hovering a pill lights its region. Choosing a
-// region (clicking it or pressing Enter on it on the map, its pill or its dropdown option) stores it
-// (src/lib/parent-region.ts) and goes straight to /parents/online-academy, which shows the Minerva
-// Virtual Academy content, or the GEC Academy content for China. The map regions and the pills are
-// links there. onChosen replaces the navigation when the chooser is already on that page.
-export default function RegionChooser({ map, onChosen }: { map?: WorldMapData; onChosen?: (id: RegionId) => void }) {
-  const router = useRouter();
+// The map (from 640px, when map data is passed), a centred row of pills under it (from 640px) and the
+// dropdown – the main control below 640px and an accessible fallback above. The map and the pills
+// share one highlight, so hovering a pill lights its region. Labels are region names only. Choosing a
+// region (clicking it or pressing Enter or Space on the map, its pill or its dropdown option) calls
+// onChoose – on the parent pages, that opens the enquiry pop-up (RegionEnquirySection). labelledBy
+// names the pills and the dropdown (the section's heading).
+export default function RegionChooser({
+  map,
+  labelledBy,
+  onChoose,
+}: {
+  map?: WorldMapData;
+  labelledBy: string;
+  onChoose: (id: RegionId) => void;
+}) {
   const [highlight, setHighlight] = useState<RegionId | null>(null);
-  const labelId = useId();
   const selectId = useId();
   const unhighlight = (id: RegionId) => setHighlight((current) => (current === id ? null : current));
 
-  function choose(id: RegionId) {
-    const region = regionById(id);
-    if (!region) return;
-    storeParentRegion(id);
-    if (onChosen) onChosen(id);
-    else router.push(programmes[region.programme].onlineAcademyHref);
-  }
-
-  // For the region links (map shapes and pills).
-  function onLinkClick(id: RegionId, event: ReactMouseEvent) {
-    if (!isPlainClick(event)) {
-      storeParentRegion(id);
-      return;
-    }
-    event.preventDefault();
-    choose(id);
-  }
-
   return (
     <div>
-      {map && <WorldMap map={map} highlight={highlight} onLinkClick={onLinkClick} onChoose={choose} />}
+      {map && <WorldMap map={map} highlight={highlight} onChoose={onChoose} />}
 
-      <p id={labelId} className={`text-center text-[15px] font-medium text-ink ${map ? "sm:mt-12" : ""}`}>
-        {regionChooser.label}
-      </p>
-
-      {/* Pills, from 640px: links to the region's Online Academy. */}
+      {/* Pills, from 640px. */}
       <ul
-        aria-labelledby={labelId}
-        className="mx-auto mt-5 hidden max-w-[980px] list-none flex-wrap justify-center gap-2.5 p-0 sm:flex"
+        aria-labelledby={labelledBy}
+        className={`mx-auto hidden max-w-[980px] list-none flex-wrap justify-center gap-2.5 p-0 sm:flex ${map ? "sm:mt-12" : ""}`}
       >
         {parentRegions.map((region) => (
           <li key={region.id} className="flex">
-            <Link
-              href={programmes[region.programme].onlineAcademyHref}
-              onClick={(event) => onLinkClick(region.id, event)}
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => onChoose(region.id)}
               onPointerEnter={() => setHighlight(region.id)}
               onPointerLeave={() => unhighlight(region.id)}
               onFocus={() => setHighlight(region.id)}
@@ -86,29 +54,28 @@ export default function RegionChooser({ map, onChosen }: { map?: WorldMapData; o
               className={PILL}
             >
               {region.label}
-            </Link>
+            </button>
           </li>
         ))}
       </ul>
 
       {/* The dropdown: the control below 640px, a fallback above. Always shows the placeholder, so any
-          region can be chosen (choosing one goes straight on). */}
-      <div className="mx-auto mt-3 max-w-[420px] sm:mt-6 sm:max-w-[300px]">
-        <label htmlFor={selectId} className="sr-only">
-          {regionChooser.label}
-        </label>
+          region can be chosen again. */}
+      <div className="mx-auto max-w-[420px] sm:mt-6 sm:max-w-[300px]">
         <div className="relative">
           <select
             id={selectId}
+            aria-labelledby={labelledBy}
+            data-region-select=""
             value=""
             onChange={(event) => {
               const region = regionById(event.target.value);
-              if (region) choose(region.id);
+              if (region) onChoose(region.id);
             }}
             className={CONTROL}
           >
             <option value="" disabled>
-              {regionChooser.placeholder}
+              {regionSection.placeholder}
             </option>
             {parentRegions.map((region) => (
               <option key={region.id} value={region.id} className="text-ink">
@@ -127,20 +94,17 @@ export default function RegionChooser({ map, onChosen }: { map?: WorldMapData; o
   );
 }
 
-// The map: one shape per region, each a link to the region's Online Academy (an SVG <a>, so it's in the
-// tab order and Enter follows it). Pointer hover and keyboard focus fill the region and show its name
+// The map: one shape per region, each a button (in the tab order; Enter or Space chooses it). Pointer hover and keyboard focus fill the region and show its name
 // ("Middle East" – region names only, no programme names); hovering or focusing its pill fills it
 // too. Anything in no region is a paler grey and can't be chosen. Markers give small regions a bigger target (Dubai
 // is labelled). Hidden below 640px, where the dropdown is the control.
 function WorldMap({
   map,
   highlight,
-  onLinkClick,
   onChoose,
 }: {
   map: WorldMapData;
   highlight: RegionId | null;
-  onLinkClick: (id: RegionId, event: ReactMouseEvent) => void;
   onChoose: (id: RegionId) => void;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -165,7 +129,7 @@ function WorldMap({
         viewBox={`0 0 ${map.width} ${map.height}`}
         className="block h-auto w-full"
         role="group"
-        aria-label={regionChooser.mapLabel}
+        aria-label={regionSection.mapLabel}
       >
         {/* Anything in no region: paler, not choosable (moving onto them clears the label). */}
         <path d={map.unassigned} className="fill-ink/[0.06]" aria-hidden="true" onPointerMove={() => setTip(null)} />
@@ -173,15 +137,23 @@ function WorldMap({
           const region = regionById(shape.id) as ParentRegion;
           const active = tip?.id === shape.id || highlight === shape.id;
           return (
-            <a
+            <g
               key={shape.id}
-              href={programmes[region.programme].onlineAcademyHref}
+              role="button"
+              tabIndex={0}
               aria-label={region.label}
+              aria-haspopup="dialog"
               className="group cursor-pointer outline-none"
               onPointerMove={(event) => atPointer(shape.id, event)}
               onFocus={() => atAnchor(shape.id)}
               onBlur={() => setTip(null)}
-              onClick={(event) => onLinkClick(shape.id, event)}
+              onClick={() => onChoose(shape.id)}
+              onKeyDown={(event: ReactKeyboardEvent) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  onChoose(shape.id);
+                }
+              }}
             >
               <path
                 d={shape.d}
@@ -189,7 +161,7 @@ function WorldMap({
                   active ? "fill-accent" : "fill-ink/[0.15]"
                 }`}
               />
-            </a>
+            </g>
           );
         })}
         {/* A subtle outline between regions (the countries within a region are one shape). */}

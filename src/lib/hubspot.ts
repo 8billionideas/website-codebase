@@ -27,6 +27,10 @@ export const HUBSPOT_CONTACT_FORM_ID =
   process.env.NEXT_PUBLIC_HUBSPOT_CONTACT_FORM_ID || HUBSPOT_DEFAULTS.contactFormId;
 // Quote requests go to the Contact form by agreement with the HubSpot admin.
 export const HUBSPOT_QUOTE_FORM_ID = HUBSPOT_CONTACT_FORM_ID;
+// Parent enquiries (the /parents map pop-up) go to the Contact form for now; swap this for a dedicated
+// parent form when HubSpot has one (src/lib/parent-enquiry.ts sets the fields).
+export const PARENT_ENQUIRY_FORM_ID = HUBSPOT_CONTACT_FORM_ID;
+export const isParentEnquiryConfigured = Boolean(HUBSPOT_PORTAL_ID && PARENT_ENQUIRY_FORM_ID);
 
 
 export const HUBSPOT_MONEY_MASTERS_FORM_ID =

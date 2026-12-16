@@ -1,19 +1,40 @@
 import type { Metadata } from "next";
-import MinervaContent from "@/components/minerva/MinervaContent";
-import GecContent from "@/components/gec-academy/GecContent";
-import OnlineAcademySwitch from "@/components/parents/OnlineAcademySwitch";
-import { parentsHero } from "@/content/parents";
+import Container from "@/components/layout/Container";
+import ParentPageHero from "@/components/parents/ParentPageHero";
+import RegionEnquirySection from "@/components/parents/RegionEnquirySection";
+import { parentsOnlineAcademyPage } from "@/content/parents";
 import { buildWorldMap } from "@/lib/parent-map";
 
 export const metadata: Metadata = {
-  title: "Online Academy | 8billionideas",
-  description: parentsHero.lead,
+  title: parentsOnlineAcademyPage.metaTitle,
+  description: parentsOnlineAcademyPage.lead,
   robots: { index: false, follow: false },
 };
 
-// /parents/online-academy: the /minerva or /gec-academy content (the same components those pages use),
-// chosen by the parent's stored region, under a slim "You’re in" bar. The map for the chooser (shown
-// when no region is stored) is built here on the server.
-export default function OnlineAcademyPage() {
-  return <OnlineAcademySwitch mva={<MinervaContent />} gec={<GecContent />} map={buildWorldMap()} />;
+// /parents/online-academy: the hero, "How it works", then "Where are you in the world?" – choosing a
+// region opens the enquiry pop-up with "Interested in" set to the Online Academy. The map is built here
+// on the server.
+export default function ParentsOnlineAcademyPage() {
+  const { howItWorks } = parentsOnlineAcademyPage;
+  return (
+    <div className="bg-paper">
+      <ParentPageHero
+        eyebrow={parentsOnlineAcademyPage.eyebrow}
+        headingStart={parentsOnlineAcademyPage.headingStart}
+        headingItalic={parentsOnlineAcademyPage.headingItalic}
+        lead={parentsOnlineAcademyPage.lead}
+      />
+
+      <section className="bg-accent/[0.06] py-section">
+        <Container>
+          <h2 className="text-balance text-[32px] font-light leading-[1.15] tracking-[-0.01em] text-ink md:text-[44px]">
+            {howItWorks.heading}
+          </h2>
+          <p className="mt-lead max-w-[760px] text-[18px] leading-[1.6] text-ink/75">{howItWorks.text}</p>
+        </Container>
+      </section>
+
+      <RegionEnquirySection map={buildWorldMap()} interest="online-academy" />
+    </div>
+  );
 }

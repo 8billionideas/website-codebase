@@ -1,5 +1,5 @@
-// The parent-facing side: the region → programme config (src/content/parents.ts), the parent nav and
-// switch, and the /parents pages' wiring.
+// The parent-facing side: the hub, the International GCSE and Online Academy pages, the regions on the
+// map (src/content/parents.ts), the enquiry pop-up and its HubSpot payload, the parent nav and switch.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -21,36 +21,37 @@ registerHooks({
   },
 });
 const { buildWorldMap, mapPieces } = await import("../src/lib/parent-map.ts");
+const enquiry = await import("../src/lib/parent-enquiry.ts");
+const hubspot = await import("../src/lib/hubspot.ts");
 
-const { parentRegions, programmes, regionById, regionFromStored, legacyRegionIds, mapMarkers, PARENT_REGION_STORAGE_KEY } = parents;
+const { parentRegions, regionById, mapMarkers } = parents;
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const atlas = JSON.parse(read("node_modules/world-atlas/countries-110m.json"));
 const atlasCountries = atlas.objects.countries.geometries;
 
-test("14 regions in pill and dropdown order, China to GEC Academy, everything else to Minerva Virtual Academy", () => {
+test("14 regions in pill and dropdown order, no programme names", () => {
   assert.deepEqual(
-    parentRegions.map((region) => [region.id, region.label, region.programme]),
+    parentRegions.map((region) => [region.id, region.label]),
     [
-      ["africa", "Africa", "mva"],
-      ["middle-east", "Middle East", "mva"],
-      ["uk", "UK", "mva"],
-      ["europe", "Europe", "mva"],
-      ["russia", "Russia", "mva"],
-      ["india", "India", "mva"],
-      ["pakistan", "Pakistan", "mva"],
-      ["china", "China", "gec"],
-      ["southeast-asia", "Southeast Asia", "mva"],
-      ["asia", "Asia", "mva"],
-      ["oceania", "Oceania", "mva"],
-      ["north-america", "North America", "mva"],
-      ["central-america", "Central America", "mva"],
-      ["south-america", "South America", "mva"],
+      ["africa", "Africa"],
+      ["middle-east", "Middle East"],
+      ["uk", "UK"],
+      ["europe", "Europe"],
+      ["russia", "Russia"],
+      ["india", "India"],
+      ["pakistan", "Pakistan"],
+      ["china", "China"],
+      ["southeast-asia", "Southeast Asia"],
+      ["asia", "Asia"],
+      ["oceania", "Oceania"],
+      ["north-america", "North America"],
+      ["central-america", "Central America"],
+      ["south-america", "South America"],
     ]
   );
-  assert.deepEqual(Object.keys(programmes), ["mva", "gec"]);
+  for (const region of parentRegions) assert.equal(region.programme, undefined, region.id);
   assert.equal(regionById("nowhere"), null);
   assert.equal(regionById(null), null);
-  assert.equal(PARENT_REGION_STORAGE_KEY, "8bi-parent-region");
 });
 
 test("every listed country is on the map, no country is in two regions, and the key ones are where expected", () => {
@@ -149,21 +150,13 @@ test("the map: the whole world but Antarctica, every region one merged shape, Na
   assert.match(read("src/lib/parent-map.ts"), /geoNaturalEarth1\(\)\.fitWidth\(MAP_WIDTH/);
 });
 
-test("old stored choices map to the new regions or count as no choice", () => {
-  assert.equal(regionFromStored("uae")?.id, "middle-east");
-  assert.equal(regionFromStored("china")?.id, "china");
-  assert.equal(regionFromStored("uk")?.id, "uk");
-  assert.equal(regionFromStored("europe")?.id, "europe");
-  assert.equal(regionFromStored("north-america")?.id, "north-america");
-  assert.equal(regionFromStored("rest-of-asia")?.id, "asia");
-  assert.equal(regionFromStored("australia")?.id, "oceania");
-  assert.equal(regionFromStored("new-zealand")?.id, "oceania");
-  assert.equal(regionFromStored("rest-of-world"), null);
-  assert.equal(regionFromStored("other"), null);
-  assert.equal(regionFromStored("anz"), null);
-  assert.equal(regionFromStored("constructor"), null);
-  assert.equal(regionFromStored(null), null);
-  for (const target of Object.values(legacyRegionIds)) assert.ok(regionById(target), target);
+test("no stored region: the old localStorage choice and its migration are gone", () => {
+  for (const name of ["programmes", "legacyRegionIds", "regionFromStored", "PARENT_REGION_STORAGE_KEY", "regionChooser", "parentsHero"])
+    assert.equal(parents[name], undefined, name);
+  for (const file of ["src/lib/parent-region.ts", "src/components/parents/OnlineAcademySwitch.tsx", "src/components/parents/LocationSection.tsx"])
+    assert.throws(() => read(file), file);
+  const code = read("src/components/parents/RegionChooser.tsx") + read("src/components/parents/RegionEnquirySection.tsx");
+  assert.doesNotMatch(code, /localStorage|parent-region|router\.push|<Link|href=/);
 });
 
 test("small places have a bigger target on the map; Dubai is labelled", () => {
@@ -181,43 +174,106 @@ test("small places have a bigger target on the map; Dubai is labelled", () => {
   );
 });
 
-test("choosing a region goes straight to the Online Academy: no confirmation panel, no deselect", () => {
+test("choosing a region opens the enquiry pop-up: map, pills and dropdown, region names only", () => {
   const chooser = read("src/components/parents/RegionChooser.tsx");
-  // Store, then go (or let the Online Academy page swap its content in place).
-  assert.match(chooser, /storeParentRegion\(id\);\s*if \(onChosen\) onChosen\(id\);\s*else router\.push\(programmes\[region\.programme\]\.onlineAcademyHref\);/);
-  for (const region of parentRegions) assert.equal(programmes[region.programme].onlineAcademyHref, "/parents/online-academy");
-  // No confirmation panel and no clearing from the chooser.
-  assert.doesNotMatch(chooser, /confirm|storeParentRegion\(null\)|aria-pressed|selected/);
-  assert.equal(parents.regionChooser.onlineAcademyCta, undefined);
-  assert.equal(parents.regionChooser.campsLink, undefined);
-  // The dropdown always shows the placeholder, so every option (re)chooses.
+  const section = read("src/components/parents/RegionEnquirySection.tsx");
+  // Map regions are buttons (Enter or Space), pills are buttons, the dropdown chooses on change.
+  assert.match(chooser, /<g\s+key=\{shape\.id\}\s+role="button"\s+tabIndex=\{0\}\s+aria-label=\{region\.label\}\s+aria-haspopup="dialog"/);
+  assert.match(chooser, /onClick=\{\(\) => onChoose\(shape\.id\)\}/);
+  assert.match(chooser, /if \(event\.key === "Enter" \|\| event\.key === " "\)/);
+  assert.match(chooser, /<button\s+type="button"\s+aria-haspopup="dialog"\s+onClick=\{\(\) => onChoose\(region\.id\)\}/);
+  assert.match(chooser, /if \(region\) onChoose\(region\.id\);/);
   assert.match(chooser, /value=""/);
-  assert.match(chooser, /<option value="" disabled>\s*\{regionChooser\.placeholder\}\s*<\/option>/);
-  assert.equal(parents.regionChooser.placeholder, "Select your location");
-  // Map regions (SVG <a>) and pills are links named by the region only; the tooltip shows the name only.
-  assert.match(chooser, /<a\s+key=\{shape\.id\}\s+href=\{programmes\[region\.programme\]\.onlineAcademyHref\}\s+aria-label=\{region\.label\}/);
-  assert.match(chooser, /<Link\s+href=\{programmes\[region\.programme\]\.onlineAcademyHref\}\s+onClick/);
+  assert.match(chooser, /<option value="" disabled>\s*\{regionSection\.placeholder\}\s*<\/option>/);
   assert.match(chooser, /\{tipRegion\.label\}/);
-  // No programme or provider names anywhere in the chooser.
   const chooserCode = chooser.split("\n").filter((line) => !line.trim().startsWith("//")).join("\n");
-  assert.doesNotMatch(chooserCode, /regionDestination|\.name\b|Minerva|GEC Academy|Virtual Academy/);
-  assert.equal(parents.regionDestination, undefined);
-  for (const region of parentRegions) assert.doesNotMatch(region.label, /Minerva|GEC|Academy/);
-  // China looks like every region.
-  assert.doesNotMatch(chooser, /fill-brand|bg-brand|border-brand|programme === "gec"/);
-  // "Change location" on the Online Academy brings the map back.
-  const sw = read("src/components/parents/OnlineAcademySwitch.tsx");
-  assert.match(sw, /if \(region === null \|\| changing\)/);
-  assert.match(sw, /setChanging\(true\)/);
-  assert.match(sw, /\{regionChooser\.changeLocation\}/);
+  assert.doesNotMatch(chooserCode, /Minerva|GEC|Virtual Academy|programme/);
+  assert.doesNotMatch(chooser, /fill-brand|bg-brand|border-brand/);
+  // The section: heading, chooser, and the careers pop-out's ModalShell with the region at the top.
+  assert.equal(parents.regionSection.heading, "Where are you in the world?");
+  assert.equal(parents.regionSection.placeholder, "Select your location");
+  assert.match(section, /<RegionChooser map=\{map\} labelledBy=\{headingId\} onChoose=\{open\} \/>/);
+  assert.match(section, /variant="scroll-sheet"/);
+  assert.match(section, /\{parentEnquiry\.regionLabel\} <span className="font-medium text-ink">\{region\.label\}<\/span>/);
+  assert.match(section, /onClick=\{changeRegion\}/);
+  assert.equal(parents.parentEnquiry.title, "Tell us a bit more");
+  assert.equal(parents.parentEnquiry.regionLabel, "Region:");
+  assert.equal(parents.parentEnquiry.changeRegion, "Change");
+  // "Interested in" is set from the page.
+  assert.match(read("src/app/parents/international-gcse/page.tsx"), /<RegionEnquirySection map=\{buildWorldMap\(\)\} interest="international-gcse" \/>/);
+  assert.match(read("src/app/parents/online-academy/page.tsx"), /<RegionEnquirySection map=\{buildWorldMap\(\)\} interest="online-academy" \/>/);
+  assert.match(section, /useState<ParentEnquiryValues>\(\(\) => emptyParentEnquiry\(interest\)\)/);
+});
+
+test("the enquiry form: fields, labels and required ones", () => {
+  const { labels, errors } = parents.parentEnquiry;
+  assert.deepEqual(labels, {
+    firstName: "Parent first name",
+    lastName: "Last name",
+    email: "Email",
+    phone: "Phone",
+    country: "Country",
+    childAge: "Child’s age or year group",
+    interest: "Interested in",
+    message: "Message",
+  });
+  assert.deepEqual(Object.keys(errors), ["firstName", "lastName", "email", "country", "childAge", "interest"]);
+  assert.deepEqual(parents.parentEnquiry.interests, { "international-gcse": "International GCSE", "online-academy": "Online Academy" });
+  const form = read("src/components/parents/ParentEnquiryForm.tsx");
+  assert.match(form, /const REQUIRED: Field\[\] = \["firstName", "lastName", "email", "country", "childAge", "interest"\];/);
+  assert.equal(parents.parentEnquiry.success("Sam"), "Thanks, Sam! A member of our team will be in touch soon.");
+  assert.match(parents.parentEnquiry.failure, /hello@8billionideas\.com/);
+  assert.match(form, /submitHubspotForm\(\s*PARENT_ENQUIRY_FORM_ID,\s*parentEnquiryFields\(\{ \.\.\.values, interest \}, regionLabel\),\s*undefined,\s*\{ pageName: parentEnquiryPageName\(interest\) \}/);
+  assert.match(form, /trackEvent\("generate_lead", \{ \.\.\.PARENT_ENQUIRY_GA, interest: parentInterestForGa\(interest\) \}\)/);
+  assert.doesNotMatch(form, /mailto/);
+});
+
+test("the HubSpot payload: Contact form for now, help topic from its own options, every answer in the message", () => {
+  assert.equal(hubspot.PARENT_ENQUIRY_FORM_ID, "5a358bf0-8a69-4999-8046-b1decabb8d8d");
+  assert.equal(hubspot.PARENT_ENQUIRY_FORM_ID, hubspot.HUBSPOT_CONTACT_FORM_ID);
+  const values = {
+    firstName: " Sam ",
+    lastName: "Lee",
+    email: "sam@example.com",
+    phone: "",
+    country: "United Arab Emirates",
+    childAge: "Year 9",
+    message: "",
+  };
+  assert.deepEqual(enquiry.parentEnquiryFields({ ...values, interest: "international-gcse" }, "Middle East"), {
+    "0-1/firstname": "Sam",
+    "0-1/lastname": "Lee",
+    "0-1/email": "sam@example.com",
+    "0-1/what_can_we_help_with": "International GCSE",
+    "0-1/message": [
+      "Parent enquiry – International GCSE",
+      "Region: Middle East",
+      "Country: United Arab Emirates",
+      "Phone: Not given",
+      "Child’s age/year group: Year 9",
+      "Interested in: International GCSE",
+      "Message: Not given",
+    ].join("\n"),
+  });
+  const oa = enquiry.parentEnquiryFields({ ...values, phone: "+44 20 0000 0000", message: "Hello", interest: "online-academy" }, "UK");
+  assert.equal(oa["0-1/what_can_we_help_with"], "Something else");
+  assert.match(oa["0-1/message"], /^Parent enquiry – Online Academy\nRegion: UK\n[\s\S]*Phone: \+44 20 0000 0000\n[\s\S]*Interested in: Online Academy\nMessage: Hello$/);
+  // Only options the Contact form's dropdown has (as on /contact).
+  const contact = read("src/components/contact/ContactSection.tsx");
+  for (const value of Object.values(enquiry.PARENT_HELP_TOPIC_VALUES)) assert.match(contact, new RegExp(`: "${value}",`), value);
+  assert.equal(enquiry.parentEnquiryPageName("international-gcse"), "Parents – International GCSE enquiry");
+  assert.equal(enquiry.parentEnquiryPageName("online-academy"), "Parents – Online Academy enquiry");
+  assert.deepEqual(enquiry.PARENT_ENQUIRY_GA, { form_name: "parent_enquiry" });
+  assert.equal(enquiry.parentInterestForGa("online-academy"), "online_academy");
+  assert.match(read("src/lib/analytics.ts"), /new Set\(\["form_name", "interest",/);
 });
 
 test("parent navigation and the For schools | For parents switch", () => {
   assert.deepEqual(
     nav.parentNavItems.map((item) => [item.label, item.href]),
     [
+      ["International GCSE", "/parents/international-gcse"],
       ["Online Academy", "/parents/online-academy"],
-      ["Camps", "/parents/camps"],
       ["About us", "/parents/about"],
       ["Contact us", "/parents/contact"],
     ]
@@ -239,6 +295,7 @@ test("/parents pages are noindex, out of the sitemap and without the schools dem
   assert.match(read("src/app/parents/layout.tsx"), /robots: \{ index: false, follow: false \}/);
   for (const page of [
     "src/app/parents/page.tsx",
+    "src/app/parents/international-gcse/page.tsx",
     "src/app/parents/online-academy/page.tsx",
     "src/app/parents/camps/page.tsx",
     "src/app/parents/about/page.tsx",
@@ -252,22 +309,59 @@ test("/parents pages are noindex, out of the sitemap and without the schools dem
   assert.match(read("src/app/layout.tsx"), /prefixes=\{\["\/parents"\]\}/);
 });
 
-test("the Online Academy goes straight into the programme: no hero, a slim You’re in bar", () => {
-  assert.equal(parents.onlineAcademyHero, undefined);
-  assert.throws(() => read("src/components/parents/OnlineAcademyHero.tsx"));
-  assert.match(read("src/components/sections/Hero.tsx"), /<HeroFrame>/);
-  const page = read("src/app/parents/online-academy/page.tsx");
-  assert.doesNotMatch(page, /hero=/);
-  const sw = read("src/components/parents/OnlineAcademySwitch.tsx");
-  assert.match(sw, /py-2 text-\[13px\]/);
-  assert.match(sw, /\{region\.programme === "gec" \? gec : mva\}/);
-});
-
-test("the Online Academy reuses the /minerva and /gec-academy content", () => {
+test("the International GCSE and Online Academy pages: copy, no Minerva, GEC or camps", () => {
+  const gcse = parents.parentsGcsePage;
+  assert.equal(gcse.eyebrow, "INTERNATIONAL GCSE");
+  assert.equal(`${gcse.headingStart} ${gcse.headingItalic}`, "Your child can take the International GCSE Global Skills Projects");
+  assert.equal(gcse.headingItalic, "Global Skills Projects");
+  assert.equal(gcse.lead, "Even if their school doesn’t offer it, your child can complete this skills-based, project-led qualification with us.");
+  assert.equal(
+    gcse.howItWorks.text,
+    "We’ll partner with one of our virtual schools to bring the qualification into your child’s life. Tell us where you are, and a member of our team will get in touch to talk you through the next steps."
+  );
+  // "What it is" is word for word from /qualifications (apostrophes made typographic).
+  const qualifications = read("src/content/gcse.ts").replace(/'/g, "’");
+  assert.ok(qualifications.includes(gcse.about.text), "about text");
+  for (const project of gcse.about.projects) assert.ok(qualifications.includes(project.text), project.label);
+  assert.doesNotMatch(JSON.stringify(gcse), /grade|fee|price|£|university|exam|202\d/i);
+  const oa = parents.parentsOnlineAcademyPage;
+  assert.equal(oa.eyebrow, "ONLINE ACADEMY");
+  assert.equal(`${oa.headingStart} ${oa.headingItalic}`, "Live online learning, wherever you are");
+  assert.equal(oa.lead, "Engaging live online programmes that help young people build confidence, creativity and real-world skills.");
+  assert.equal(
+    oa.howItWorks.text,
+    "We’ll partner with one of our virtual schools to bring the Online Academy to your child. Tell us where you are, and a member of our team will get in touch."
+  );
+  // Nothing from /minerva or /gec-academy on the parent side, and no "You’re in" bar.
+  const parentFiles = [
+    "src/content/parents.ts",
+    "src/app/parents/page.tsx",
+    "src/app/parents/international-gcse/page.tsx",
+    "src/app/parents/online-academy/page.tsx",
+    "src/app/parents/layout.tsx",
+    "src/components/parents/HubHero.tsx",
+    "src/components/parents/ParentPageHero.tsx",
+    "src/components/parents/RegionChooser.tsx",
+    "src/components/parents/RegionEnquirySection.tsx",
+    "src/components/parents/ParentEnquiryForm.tsx",
+    "src/lib/parent-enquiry.ts",
+  ];
+  for (const file of parentFiles) assert.doesNotMatch(read(file), /minerva|\bmva\b|gec|camp|You’re in:|Change location/i, file);
+  // The footer drops the /minerva and /gec-academy links on parent pages.
+  const footer = read("src/components/layout/Footer.tsx");
+  assert.match(footer, /const HIDDEN_ON_PARENT_PAGES = \["\/minerva", "\/gec-academy"\];/);
+  assert.match(footer, /!\(parents && HIDDEN_ON_PARENT_PAGES\.includes\(partner\.href \?\? ""\)\)/);
+  // /minerva and /gec-academy themselves are untouched and still noindex.
   assert.match(read("src/app/minerva/page.tsx"), /return <MinervaContent \/>;/);
   assert.match(read("src/app/gec-academy/page.tsx"), /return <GecContent \/>;/);
-  const page = read("src/app/parents/online-academy/page.tsx");
-  assert.match(page, /<OnlineAcademySwitch mva=\{<MinervaContent \/>\} gec=\{<GecContent \/>\} map=\{buildWorldMap\(\)\} \/>/);
+});
+
+test("camps are hidden: out of the parent nav, /parents/camps is the 404, the code kept", async () => {
+  const camps = await import("../src/content/camps.ts");
+  assert.equal(camps.SHOW_PARENT_CAMPS, false);
+  assert.match(read("src/app/parents/camps/page.tsx"), /if \(!SHOW_PARENT_CAMPS\) notFound\(\);/);
+  assert.ok(!nav.parentNavItems.some((item) => /camp/i.test(item.label + item.href)));
+  assert.ok(read("src/components/camps/CampThemes.tsx").length > 0);
 });
 
 test("/parents/about reuses the /about content; /parents/contact is blank for now, the contact content kept", () => {
@@ -283,41 +377,55 @@ test("/parents/about reuses the /about content; /parents/contact is blank for no
   assert.match(read("src/components/contact/ContactSection.tsx"), /pageName \? \{ pageName \} : undefined\)/);
 });
 
-test("/parents: the centred location section with its background image, and pills under the map", () => {
-  assert.equal(parents.parentsHero.eyebrow, "ONLINE ACADEMY");
-  const h = parents.parentsHero.heading;
-  assert.equal(`${h.start} ${h.italic}${h.end}`, "The Online Academy, wherever you are.");
-  assert.equal(h.italic, "wherever you are");
-  assert.equal(
-    parents.parentsHero.lead,
-    "Discover our online learning programmes, available to families around the world. Select your location to find out more."
+test("/parents: the home learning hub – centred hero with its background image, two choices, no map", () => {
+  const hub = parents.parentsHub;
+  assert.equal(hub.eyebrow, "HOME LEARNING");
+  assert.equal(`${hub.headingStart} ${hub.headingItalic}`, "Learning for your child, wherever you are");
+  assert.equal(hub.headingItalic, "wherever you are");
+  assert.equal(hub.lead, "Whether you’re looking for an internationally recognised qualification or live online learning, we can help.");
+  assert.equal(hub.choicesHeading, "What are you looking for?");
+  assert.deepEqual(
+    hub.choices.map((choice) => [choice.title, choice.text, choice.href]),
+    [
+      [
+        "The International GCSE",
+        "Your child can complete the International GCSE Global Skills Projects, even if their school doesn’t offer it.",
+        "/parents/international-gcse",
+      ],
+      ["The Online Academy", "Live online learning that builds confidence, creativity and real-world skills.", "/parents/online-academy"],
+    ]
   );
-  assert.equal(parents.parentsHero.image.src, "/images/contact/hero-v2.webp");
+  assert.equal(hub.image.src, "/images/contact/hero-v2.webp");
   assert.ok(readFileSync(new URL("../public/images/contact/hero-v2.webp", import.meta.url)).length > 0);
-  const section = read("src/components/parents/LocationSection.tsx");
-  assert.match(section, /text-center/);
-  // Violet eyebrow; the heading ink with "wherever you are" italic accent green (no violet in it); a step up in size.
-  assert.match(section, /tracking-\[0\.25em\] text-brand">\{parentsHero\.eyebrow\}/);
-  assert.equal(section.match(/text-brand/g).length, 1);
-  assert.match(section, /\{parentsHero\.heading\.start\} <em className="text-accent">\{parentsHero\.heading\.italic\}<\/em>\s*\{parentsHero\.heading\.end\}/);
-  assert.doesNotMatch(section.slice(section.indexOf("<h1"), section.indexOf("</h1>")), /text-brand|<span/);
-  assert.match(section, /text-\[44px\] font-light leading-\[1\.1\][^"]*md:text-\[64px\]/);
-  assert.match(section, /bg-paper\/70/);
-  assert.match(section, /from-paper\/10 via-paper\/55 to-paper/);
-  assert.match(section, /to-paper/);
-  assert.match(section, /max-w-\[1344px\]/);
+  const hero = read("src/components/parents/HubHero.tsx");
+  assert.match(hero, /text-center/);
+  assert.match(hero, /\{parentsHub\.headingStart\} <em className="text-accent">\{parentsHub\.headingItalic\}<\/em>/);
+  assert.match(hero, /text-\[44px\] font-light leading-\[1\.1\][^"]*md:text-\[64px\]/);
   const page = read("src/app/parents/page.tsx");
-  assert.match(page, /title: parentsHero\.metaTitle/);
-  assert.match(page, /description: parentsHero\.lead/);
-  assert.equal(parents.parentsHero.metaTitle, "The Online Academy, wherever you are | 8billionideas");
-  const chooser = read("src/components/parents/RegionChooser.tsx");
-  assert.match(chooser, /<select/);
+  assert.match(page, /title: parentsHub\.metaTitle/);
+  assert.match(page, /description: parentsHub\.lead/);
+  // Careers-card hover; the whole card is the link; no map.
+  assert.match(page, /hover:border-accent hover:shadow-\[inset_0_0_0_1px_var\(--color-accent\)/);
+  assert.match(page, /motion-safe:hover:-translate-y-0\.5/);
+  assert.match(page, /after:absolute after:inset-0/);
+  assert.doesNotMatch(page, /buildWorldMap|RegionChooser|RegionEnquirySection/);
+});
+
+test("new copy is marked for sign-off", () => {
+  const source = read("src/content/parents.ts");
+  for (const name of ["parentsHub", "parentsGcsePage", "parentsOnlineAcademyPage"]) {
+    const at = source.indexOf(`export const ${name} =`);
+    assert.ok(source.slice(Math.max(0, at - 200), at).includes("DRAFT – CEO direction, copy to be signed off"), name);
+  }
+  for (const name of ["regionSection", "parentEnquiry"]) {
+    const at = source.indexOf(`export const ${name} =`);
+    assert.ok(source.slice(Math.max(0, at - 400), at + 120).includes("DRAFT – CEO direction, copy to be signed off"), name);
+  }
 });
 
 test("the map is drawn locally: no map services, API keys or tracking", () => {
-  const sources = read("src/lib/parent-map.ts") + read("src/components/parents/RegionChooser.tsx") + read("src/lib/parent-region.ts");
+  const sources = read("src/lib/parent-map.ts") + read("src/components/parents/RegionChooser.tsx");
   assert.doesNotMatch(sources, /https?:\/\/|apiKey|api_key|trackEvent|gtag/);
-  assert.match(read("src/lib/parent-region.ts"), /try \{[\s\S]*localStorage/);
 });
 
 test("copy: typographic apostrophes, no em dashes", () => {
@@ -326,11 +434,15 @@ test("copy: typographic apostrophes, no em dashes", () => {
   const files = [
     "src/content/parents.ts",
     "src/app/parents/page.tsx",
+    "src/app/parents/international-gcse/page.tsx",
     "src/app/parents/online-academy/page.tsx",
     "src/app/parents/camps/page.tsx",
     "src/components/parents/RegionChooser.tsx",
-    "src/components/parents/OnlineAcademySwitch.tsx",
-    "src/components/parents/LocationSection.tsx",
+    "src/components/parents/RegionEnquirySection.tsx",
+    "src/components/parents/ParentEnquiryForm.tsx",
+    "src/components/parents/HubHero.tsx",
+    "src/components/parents/ParentPageHero.tsx",
+    "src/lib/parent-enquiry.ts",
     "src/components/layout/AudienceSwitch.tsx",
     "src/app/parents/about/page.tsx",
     "src/app/parents/contact/page.tsx",

@@ -126,7 +126,7 @@ test("contact: camps@ as plain text (no mailto), and no phone number", () => {
   for (const file of FILES) assert.doesNotMatch(read(file), /tel:|\+971|Phone/, file);
   assert.match(
     read("CLAUDE.md"),
-    /\/parents\/camps \(parents branch\), which shows camps@8billionideas\.com as plain text \(no mailto links\) as its only contact option/
+    /\/parents\/camps \(parents branch, currently hidden\), which shows camps@8billionideas\.com as plain text \(no mailto links\) as its only contact option/
   );
 });
 

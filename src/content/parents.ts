@@ -1,6 +1,7 @@
-// The parent-facing side (/parents): which programme each region gets, the regions' countries on the
-// map, and the copy for /parents, /parents/online-academy and /parents/camps. This is the one place to
-// change the region → programme mapping.
+// The parent-facing side (/parents): the copy for the "home learning" hub (/parents), the International
+// GCSE and Online Academy pages, the shared "Where are you in the world?" map section and its enquiry
+// pop-up, and the regions' countries on the map. Copy marked "DRAFT – CEO direction, copy to be signed
+// off" follows the CEO's direction (December 2026) and still needs sign-off.
 //
 // Countries are ISO 3166-1 numeric codes, as in world-atlas (node_modules/world-atlas, Natural Earth
 // 1:110m). A few territories have no code there, so they're matched by name (countryNames). Pieces of
@@ -8,13 +9,6 @@
 // are moved by mapTerritories below. Places too small for this map (Bahrain, Singapore, the Maldives,
 // Réunion, Mayotte, the Canaries) belong to their region but have no shape of their own; families
 // there choose their region from the pills or the dropdown. Antarctica isn't drawn.
-
-export type ProgrammeId = "mva" | "gec";
-
-export const programmes: Record<ProgrammeId, { name: string; onlineAcademyHref: string }> = {
-  mva: { name: "Minerva Virtual Academy", onlineAcademyHref: "/parents/online-academy" },
-  gec: { name: "GEC Academy", onlineAcademyHref: "/parents/online-academy" },
-};
 
 export type RegionId =
   | "africa"
@@ -35,19 +29,17 @@ export type RegionId =
 export interface ParentRegion {
   id: RegionId;
   label: string;
-  programme: ProgrammeId;
   countries: string[];
   countryNames?: string[];
   // Where the map's tooltip sits when the region has keyboard focus: [longitude, latitude].
   anchor: [number, number];
 }
 
-// In the order of the pills and the "Where are you based?" dropdown.
+// In the order of the pills and the dropdown.
 export const parentRegions: ParentRegion[] = [
   {
     id: "africa",
     label: "Africa",
-    programme: "mva",
     // Every African country, Egypt included.
     countries: [
       "012", "024", "204", "072", "854", "108", "120", "140", "148", "178", "384", "180", "262", "818",
@@ -61,17 +53,15 @@ export const parentRegions: ParentRegion[] = [
   {
     id: "middle-east",
     label: "Middle East",
-    programme: "mva",
     // The UAE, Saudi Arabia, Qatar, Kuwait, Oman, Jordan, Lebanon, Israel, Palestine, Syria, Iraq, Iran,
     // Yemen and Turkey (Bahrain is too small for this map; Egypt is in Africa).
     countries: ["784", "682", "634", "414", "512", "400", "422", "376", "275", "760", "368", "364", "887", "792"],
     anchor: [45, 27],
   },
-  { id: "uk", label: "UK", programme: "mva", countries: ["826"], anchor: [-2, 54] },
+  { id: "uk", label: "UK", countries: ["826"], anchor: [-2, 54] },
   {
     id: "europe",
     label: "Europe",
-    programme: "mva",
     // EU and EEA countries, Switzerland, the Western Balkans, Ukraine, Belarus, Moldova and the
     // Caucasus (Georgia, Armenia, Azerbaijan). Ireland is here; the UK and Russia are regions of their own.
     countries: [
@@ -82,14 +72,13 @@ export const parentRegions: ParentRegion[] = [
     countryNames: ["Kosovo", "N. Cyprus"],
     anchor: [14, 50],
   },
-  { id: "russia", label: "Russia", programme: "mva", countries: ["643"], anchor: [95, 62] },
-  { id: "india", label: "India", programme: "mva", countries: ["356"], anchor: [79, 22] },
-  { id: "pakistan", label: "Pakistan", programme: "mva", countries: ["586"], anchor: [69, 30] },
-  { id: "china", label: "China", programme: "gec", countries: ["156"], anchor: [104, 35] },
+  { id: "russia", label: "Russia", countries: ["643"], anchor: [95, 62] },
+  { id: "india", label: "India", countries: ["356"], anchor: [79, 22] },
+  { id: "pakistan", label: "Pakistan", countries: ["586"], anchor: [69, 30] },
+  { id: "china", label: "China", countries: ["156"], anchor: [104, 35] },
   {
     id: "southeast-asia",
     label: "Southeast Asia",
-    programme: "mva",
     // Thailand, Vietnam, Malaysia, the Philippines, Indonesia, Cambodia, Laos, Myanmar, Brunei and
     // Timor-Leste (Singapore is too small for this map).
     countries: ["764", "704", "458", "608", "360", "116", "418", "104", "096", "626"],
@@ -98,7 +87,6 @@ export const parentRegions: ParentRegion[] = [
   {
     id: "asia",
     label: "Asia",
-    programme: "mva",
     // Japan, South Korea, North Korea, Mongolia, Taiwan, Bangladesh, Sri Lanka, Nepal, Bhutan,
     // Afghanistan, Kazakhstan, Uzbekistan, Turkmenistan, Kyrgyzstan and Tajikistan (the Maldives are too
     // small for this map).
@@ -108,7 +96,6 @@ export const parentRegions: ParentRegion[] = [
   {
     id: "oceania",
     label: "Oceania",
-    programme: "mva",
     // Australia, New Zealand, Papua New Guinea and the Pacific islands this map shows: the Solomon
     // Islands, Vanuatu, Fiji and New Caledonia.
     countries: ["036", "554", "598", "090", "548", "242", "540"],
@@ -117,7 +104,6 @@ export const parentRegions: ParentRegion[] = [
   {
     id: "north-america",
     label: "North America",
-    programme: "mva",
     // The United States, Canada, Mexico and Greenland.
     countries: ["840", "124", "484", "304"],
     anchor: [-100, 45],
@@ -125,7 +111,6 @@ export const parentRegions: ParentRegion[] = [
   {
     id: "central-america",
     label: "Central America",
-    programme: "mva",
     // Belize, Guatemala, Honduras, El Salvador, Nicaragua, Costa Rica, Panama, and the Caribbean
     // (Cuba, Haiti, the Dominican Republic, Jamaica, the Bahamas, Puerto Rico, Trinidad and Tobago).
     countries: ["084", "320", "340", "222", "558", "188", "591", "192", "332", "214", "388", "044", "630", "780"],
@@ -134,7 +119,6 @@ export const parentRegions: ParentRegion[] = [
   {
     id: "south-america",
     label: "South America",
-    programme: "mva",
     // Argentina, Bolivia, Brazil, Chile, Colombia, Ecuador, Guyana, Paraguay, Peru, Suriname, Uruguay,
     // Venezuela, the Falkland Islands and (moved below) French Guiana.
     countries: ["032", "068", "076", "152", "170", "218", "328", "600", "604", "740", "858", "862", "238"],
@@ -151,24 +135,7 @@ export const mapTerritories: { name: string; country: string; near: [number, num
   { name: "Crimea", country: "643", near: [34.3, 45.3], region: "europe" },
 ];
 
-// Choices stored by earlier versions of /parents (December 2026), mapped to today's regions; any
-// other unknown value (e.g. "anz", "rest-of-world" or "other") counts as no choice, so the chooser
-// shows again.
-export const legacyRegionIds: Record<string, RegionId> = {
-  uae: "middle-east",
-  "rest-of-asia": "asia",
-  australia: "oceania",
-  "new-zealand": "oceania",
-};
-
-// localStorage key for the parent's choice (src/lib/parent-region.ts).
-export const PARENT_REGION_STORAGE_KEY = "8bi-parent-region";
-
 export const regionById = (id: string | null | undefined) => parentRegions.find((region) => region.id === id) ?? null;
-
-// A stored value (current or legacy) as a region, or null.
-export const regionFromStored = (value: string | null | undefined) =>
-  regionById(value) ?? (value && Object.hasOwn(legacyRegionIds, value) ? regionById(legacyRegionIds[value]) : null);
 
 // Map markers. Dubai is labelled (the UAE is only a few pixels wide); the UK, New Zealand and the
 // Pacific islands get a larger invisible click target. hitRadius is in map units (the map is 960 wide).
@@ -182,31 +149,127 @@ export const mapMarkers: { region: RegionId; coordinates: [number, number]; labe
   { region: "oceania", coordinates: [178, -17.8], label: null, hitRadius: 9 }, // Fiji
 ];
 
-// The /parents location section (and the chooser on /parents/online-academy before a region is chosen).
-export const parentsHero = {
-  eyebrow: "ONLINE ACADEMY",
-  // The eyebrow is violet. "The Online Academy, wherever you are.": "wherever you are" in italic accent
-  // green, the rest ("The Online Academy," and the full stop) in ink.
-  heading: {
-    start: "The Online Academy,",
-    italic: "wherever you are",
-    end: ".",
-  },
-  lead: "Discover our online learning programmes, available to families around the world. Select your location to find out more.",
-  // Behind the heading, fading to paper towards the map. An approved site photo (adults only; also the
-  // /contact hero). Swap here.
+// /parents: the "home learning" hub. DRAFT – CEO direction, copy to be signed off.
+export const parentsHub = {
+  eyebrow: "HOME LEARNING",
+  // Rendered as headingStart + italic accent-green headingItalic.
+  headingStart: "Learning for your child,",
+  headingItalic: "wherever you are",
+  lead: "Whether you’re looking for an internationally recognised qualification or live online learning, we can help.",
+  // Behind the heading, fading to paper. An approved site photo (adults only; also the /contact hero).
   image: {
     src: "/images/contact/hero-v2.webp",
     alt: "People working at laptops around a long table in a bright, plant-filled office",
   },
-  metaTitle: "The Online Academy, wherever you are | 8billionideas",
+  choicesHeading: "What are you looking for?",
+  choices: [
+    {
+      id: "international-gcse",
+      title: "The International GCSE",
+      text: "Your child can complete the International GCSE Global Skills Projects, even if their school doesn’t offer it.",
+      href: "/parents/international-gcse",
+    },
+    {
+      id: "online-academy",
+      title: "The Online Academy",
+      text: "Live online learning that builds confidence, creativity and real-world skills.",
+      href: "/parents/online-academy",
+    },
+  ],
+  metaTitle: "Learning for your child, wherever you are | 8billionideas",
 };
 
-export const regionChooser = {
-  label: "Where are you based?",
+export type ParentInterest = "international-gcse" | "online-academy";
+
+// /parents/international-gcse. DRAFT – CEO direction, copy to be signed off.
+export const parentsGcsePage = {
+  eyebrow: "INTERNATIONAL GCSE",
+  headingStart: "Your child can take the International GCSE",
+  headingItalic: "Global Skills Projects",
+  lead: "Even if their school doesn’t offer it, your child can complete this skills-based, project-led qualification with us.",
+  // "What it is": wording taken word for word from /qualifications (src/content/gcse.ts: the hero
+  // and the two projects); no new claims.
+  about: {
+    heading: "What it is",
+    text: "Students earn an International GCSE through two practical projects exploring topics such as sustainability, technology and entrepreneurship. OxfordAQA develops and awards the qualification, with 8billionideas acting as OxfordAQA’s teaching and learning partner for Global Skills Projects.",
+    projects: [
+      {
+        label: "INDIVIDUAL PROJECT",
+        text: "Students choose a topic to investigate, carry out research and develop an individual project that demonstrates their understanding, ideas and ability to work independently.",
+      },
+      {
+        label: "GROUP SUSTAINABILITY ACTION PROJECT",
+        text: "Students work together to explore a sustainability issue, plan a response and put their ideas into action through a collaborative project.",
+      },
+    ],
+  },
+  howItWorks: {
+    heading: "How it works for families",
+    text: "We’ll partner with one of our virtual schools to bring the qualification into your child’s life. Tell us where you are, and a member of our team will get in touch to talk you through the next steps.",
+  },
+  metaTitle: "The International GCSE for your child | 8billionideas",
+};
+
+// /parents/online-academy. DRAFT – CEO direction, copy to be signed off.
+export const parentsOnlineAcademyPage = {
+  eyebrow: "ONLINE ACADEMY",
+  headingStart: "Live online learning,",
+  headingItalic: "wherever you are",
+  lead: "Engaging live online programmes that help young people build confidence, creativity and real-world skills.",
+  howItWorks: {
+    heading: "How it works",
+    text: "We’ll partner with one of our virtual schools to bring the Online Academy to your child. Tell us where you are, and a member of our team will get in touch.",
+  },
+  metaTitle: "Live online learning, wherever you are | 8billionideas",
+};
+
+// The "Where are you in the world?" section on both pages: map, pills and dropdown. Choosing a region
+// opens the enquiry pop-up.
+export const regionSection = {
+  // DRAFT – CEO direction, copy to be signed off
+  heading: "Where are you in the world?",
   placeholder: "Select your location",
   mapLabel: "World map: choose where you’re based",
-  // The slim bar on /parents/online-academy: "You’re in: UK · Change location"
-  confirmation: "You’re in:",
-  changeLocation: "Change location",
+};
+
+// The enquiry pop-up (src/components/parents/ParentEnquiryForm.tsx).
+// DRAFT – CEO direction, copy to be signed off (the title, labels, field error messages, success
+// message and button; the privacy lines and the sending-failed message are the /contact form’s).
+export const parentEnquiry = {
+  title: "Tell us a bit more",
+  regionLabel: "Region:",
+  changeRegion: "Change",
+  interests: {
+    "international-gcse": "International GCSE",
+    "online-academy": "Online Academy",
+  } satisfies Record<ParentInterest, string>,
+  labels: {
+    firstName: "Parent first name",
+    lastName: "Last name",
+    email: "Email",
+    phone: "Phone",
+    country: "Country",
+    childAge: "Child’s age or year group",
+    interest: "Interested in",
+    message: "Message",
+  },
+  optional: "(optional)",
+  errors: {
+    firstName: "Please enter your first name",
+    lastName: "Please enter your last name",
+    email: "Please enter a valid email address",
+    country: "Please enter your country",
+    childAge: "Please enter your child’s age or year group",
+    interest: "Please choose what you’re interested in",
+  },
+  submit: "Send enquiry",
+  submitting: "Sending…",
+  // "Thanks, Sam! A member of our team will be in touch soon."
+  success: (firstName: string) => `Thanks, ${firstName}! A member of our team will be in touch soon.`,
+  // The /contact form's wording.
+  failure: "Something went wrong sending your message. Please try again, or email hello@8billionideas.com.",
+  privacy: "For more information on how we use your data, please see our",
+  privacyLink: "Privacy Policy",
+  consent:
+    "By clicking submit below, you consent to allow 8billionideas to store and process the personal information submitted above to provide you the content requested.",
 };

@@ -30,10 +30,11 @@ export const navItems: NavItem[] = [
   },
 ];
 
-// The header on /parents and every page under it (the logo links to /parents there).
+// The header on /parents and every page under it (the logo links to /parents there). Camps is hidden
+// while SHOW_PARENT_CAMPS (src/content/camps.ts) is false.
 export const parentNavItems: NavItem[] = [
+  { label: "International GCSE", href: "/parents/international-gcse" },
   { label: "Online Academy", href: "/parents/online-academy" },
-  { label: "Camps", href: "/parents/camps" },
   { label: "About us", href: "/parents/about" },
   { label: "Contact us", href: "/parents/contact" },
 ];
