@@ -172,9 +172,6 @@ export const parentsHome = {
       position: { band: "74% 35%", background: "100% 55%" },
     },
   },
-  // One centred line (December 2026). The school and student figures are gone; no other approved fact
-  // that's true for every partner was found that doesn't repeat the International GCSE facts below it.
-  trust: ["OxfordAQA’s teaching and learning partner for Global Skills Projects"],
   gcse: {
     eyebrow: "THE INTERNATIONAL GCSE",
     headingStart: "A qualification your child can take,",
@@ -331,7 +328,8 @@ export const parentsGcsePage = {
       {
         question: "What ages is it for?",
         paragraphs: [
-          "Most students start between the ages of 11 and 14, but it’s open to older students too. Students aged 11–12 can start with our foundation course before moving on to the qualification at 13–14.",
+          // DRAFT (December 2026), to match the Online Academy's timeline.
+          "Students aged 11–12 can start with our foundation course, then move on to the International GCSE Global Skills Projects at 13–14. Younger children aged 5–11 can join the Online Academy.",
         ],
       },
       {
@@ -438,10 +436,15 @@ export const parentsOnlineAcademyPage = {
     // Not "work towards" again: the heading says it.
     text: "The Online Academy can lead on to the International GCSE Global Skills Projects, developed and awarded by OxfordAQA.",
     cta: { label: "Find out more", href: "/parents/international-gcse", ariaLabel: "Find out more about the International GCSE" },
-    // A three-stage timeline. DRAFT – confirm with the team. /qualifications gives year groups, not ages:
-    // a foundation route (Year 7, then the qualification in Years 8–9), an accelerated route (Year 9)
-    // and a traditional route (Years 10–11).
+    // The progression timeline (December 2026). DRAFT – confirm with the team. /qualifications gives year
+    // groups, not ages: a foundation route (Year 7, then the qualification in Years 8–9), an accelerated
+    // route (Year 9) and a traditional route (Years 10–11).
     timeline: [
+      {
+        ages: "Ages 5–11",
+        title: "Online Academy: Critical Curriculum",
+        text: "Skills-based learning across eight learning areas, building confidence, creativity and real-world skills.",
+      },
       { ages: "Ages 11–12", title: "Foundation course", text: "Build the core skills and get ready for the qualification." },
       {
         ages: "Ages 13–14",
@@ -449,19 +452,21 @@ export const parentsOnlineAcademyPage = {
         text: "Two practical projects over two years, developed and awarded by OxfordAQA.",
       },
       {
-        ages: "Ages 14+",
-        title: "Open to older students too",
-        text: "The qualification is suitable for older students as well – we’ll talk you through the options.",
+        ages: "Next",
+        title: "More courses on the way",
+        text: "We’re developing new courses for older students. Get in touch to hear what’s coming.",
       },
     ],
-    timelineNote: "Most students start between the ages of 11 and 14.",
   },
   faq: {
     heading: "Frequently asked questions",
     items: [
       {
         question: "What ages is it for?",
-        paragraphs: ["Programmes are available for a range of ages – we’ll talk you through the options for your child."],
+        // DRAFT (December 2026), to match the timeline. "Critical Curriculum" as in Cam's wording.
+        paragraphs: [
+          "From age 5. Children aged 5–11 follow our Critical Curriculum, students aged 11–12 can take our foundation course, and students aged 13–14 can work towards the International GCSE Global Skills Projects.",
+        ],
       },
       // New questions DRAFT (December 2026) – confirm with the team.
       {

@@ -18,7 +18,7 @@ export default function AudienceSwitch({ parents }: { parents: boolean }) {
           href={side.href}
           aria-current={side.active ? "true" : undefined}
           className={`flex h-7 items-center rounded-full border px-3.5 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${
-            side.active ? "border-accent bg-accent font-medium text-on-accent" : "border-accent-on-dark text-white hover:bg-accent/20"
+            side.active ? "border-accent bg-accent font-medium text-on-accent" : "audience-pill-outline border-accent-on-dark text-white hover:bg-accent/20"
           }`}
         >
           {side.label}

@@ -45,6 +45,7 @@ const PARENT_COMPONENTS = [
   "src/components/parents/ParentLearningAreas.tsx",
   "src/components/parents/ParentLearningAreaTiles.tsx",
   "src/components/parents/ParentLearningAreaDots.tsx",
+  "src/components/parents/ParentTimeline.tsx",
   "src/components/parents/ParentThemeTabs.tsx",
   "src/components/parents/ParentEnquiryBand.tsx",
   "src/components/parents/ParentEnquiryForm.tsx",
@@ -309,7 +310,15 @@ test("content rules: no partner names, prices, codes, unconfirmed claims or test
   }
   // Partner-neutral: virtual school partners, never named.
   assert.match(parents.parentsGcsePage.fromHome.text, /one of our virtual school partners/);
-  assert.match(parents.parentsOnlineAcademyPage.faq.items[0].paragraphs[0], /range of ages – we’ll talk you through the options/);
+  // The ages answers match the Online Academy timeline (DRAFT, December 2026).
+  assert.equal(
+    parents.parentsOnlineAcademyPage.faq.items[0].paragraphs[0],
+    "From age 5. Children aged 5–11 follow our Critical Curriculum, students aged 11–12 can take our foundation course, and students aged 13–14 can work towards the International GCSE Global Skills Projects."
+  );
+  assert.equal(
+    parents.parentsGcsePage.faq.items[0].paragraphs[0],
+    "Students aged 11–12 can start with our foundation course, then move on to the International GCSE Global Skills Projects at 13–14. Younger children aged 5–11 can join the Online Academy."
+  );
 });
 
 // The order a page's sections appear in its JSX.
@@ -436,8 +445,8 @@ test("eight learning areas: the logo's dots on /parents, tiles that open a panel
   assert.match(tiles, /useState\(0\)/);
 });
 
-test("/parents: hero, trust strip, International GCSE, Online Academy, eight skills", () => {
-  const { hero, trust, gcse, onlineAcademy } = parents.parentsHome;
+test("/parents: hero, our mission, International GCSE, Online Academy, eight skills", () => {
+  const { hero, gcse, onlineAcademy } = parents.parentsHome;
   assert.equal(hero.eyebrow, "FOR PARENTS");
   assert.equal(`${hero.headingStart} ${hero.headingItalic}`, "Learning that prepares your child for life – wherever you are");
   assert.equal(
@@ -445,9 +454,16 @@ test("/parents: hero, trust strip, International GCSE, Online Academy, eight ski
     "Help your child build the skills, confidence and qualifications they need for the future – with flexible online learning and an internationally recognised qualification they can take from home."
   );
   assert.deepEqual(hero.secondaryCta, { label: "Explore the International GCSE", href: "/parents/international-gcse" });
-  // One line (December 2026): no other approved fact true for every partner that the GCSE facts below
-  // don't already give.
-  assert.deepEqual(trust, ["OxfordAQA’s teaching and learning partner for Global Skills Projects"]);
+  // Our mission (from /about, word for word) in place of the trust strip, December 2026: paper, no rules,
+  // a step smaller than on /about.
+  assert.equal(parents.parentsHome.trust, undefined);
+  const home = read("src/app/parents/page.tsx");
+  assert.match(home, /\{aboutMission\.headingStart\} <em className="text-accent">\{aboutMission\.headingItalic\}<\/em> \{aboutMission\.headingEnd\}/);
+  assert.match(home, /<section className="bg-paper py-section-tight">\s*<Container>\s*<p className="text-center/);
+  const mission = home.slice(home.indexOf("{/* Our mission"), home.indexOf("{/* The International GCSE"));
+  assert.doesNotMatch(mission, /border/);
+  // The two main offers' headings a step up.
+  assert.equal((home.match(/size="large"/g) ?? []).length, 2);
   assert.equal(`${gcse.headingStart} ${gcse.headingItalic}`, "A qualification your child can take, even if their school doesn’t offer it");
   assert.deepEqual(gcse.facts, ["Developed and awarded by OxfordAQA", "Two practical projects over two years", "Studied from home", "No exams"]);
   assert.equal(gcse.cta.href, "/parents/international-gcse");
@@ -489,7 +505,7 @@ test("/parents: hero, trust strip, International GCSE, Online Academy, eight ski
   assert.match(card, /col-start-1 row-start-1/);
   assert.match(card, /motion-reduce:/);
   assert.match(read("src/components/parents/ParentSkills.tsx"), /<ParentSkillCard/);
-  sectionOrder("src/app/parents/page.tsx", ["<ParentPageHero", "{trust.map", "{gcse.facts.map", "<ParentCards", "<ParentLearningAreas", "<ParentSkills", "<ParentEnquiryBand"]);
+  sectionOrder("src/app/parents/page.tsx", ["<ParentPageHero", "aboutMission.eyebrow", "{gcse.facts.map", "<ParentCards", "<ParentLearningAreas", "<ParentSkills", "<ParentEnquiryBand"]);
 });
 
 test("/parents/international-gcse: studying from home first, why it matters with its image, the projects, theme tabs, the assessment bar", () => {
@@ -583,13 +599,18 @@ test("/parents/online-academy: who it's for, how learning works, eight skills, a
   assert.deepEqual(page.howLearning.steps.map((step) => step.title), ["Online sessions", "Projects and challenges", "Support and feedback"]);
   for (const item of [...page.whoFor.cards, ...page.howLearning.steps]) assert.equal(item.text.split(". ").length, 2, item.title);
   assert.equal(page.qualification.cta.href, "/parents/international-gcse");
-  // The three-stage timeline (DRAFT – confirm with the team).
+  // The progression timeline (DRAFT – confirm with the team): four stages, no closing line.
   assert.deepEqual(page.qualification.timeline.map((stage) => `${stage.ages} – ${stage.title}`), [
+    "Ages 5–11 – Online Academy: Critical Curriculum",
     "Ages 11–12 – Foundation course",
     "Ages 13–14 – International GCSE Global Skills Projects",
-    "Ages 14+ – Open to older students too",
+    "Next – More courses on the way",
   ]);
-  assert.equal(page.qualification.timelineNote, "Most students start between the ages of 11 and 14.");
+  assert.equal(page.qualification.timelineNote, undefined);
+  const timeline = read("src/components/parents/ParentTimeline.tsx");
+  for (const pattern of [/role="tablist"/, /role="tab"/, /role="tabpanel"/, /pointerType === "mouse"/, /onFocus=\{\(\) => setSelected\(i\)\}/, /useState\(0\)/, /i < shown/, /motion-reduce:transition-none/]) {
+    assert.match(timeline, pattern);
+  }
   // The step numbers are small labels; the headings lead.
   assert.match(read("src/app/parents/online-academy/page.tsx"), /text-\[12px\] font-medium uppercase tracking-\[0\.25em\] text-accent-strong/);
   assert.deepEqual(page.faq.items.map((item) => item.question), [
@@ -603,15 +624,26 @@ test("/parents/online-academy: who it's for, how learning works, eight skills, a
     "What happens after we enquire?",
     "How do we get started?",
   ]);
-  sectionOrder("src/app/parents/online-academy/page.tsx", ["<ParentPageHero", "whoFor.cards", "howLearning.steps", "<ParentLearningAreas", "<ParentSkills", "qualification.timeline", "qualification.cta", "<Faq", "<ParentEnquiryBand"]);
+  sectionOrder("src/app/parents/online-academy/page.tsx", ["<ParentPageHero", "whoFor.cards", "howLearning.steps", "<ParentLearningAreas", "<ParentSkills", "<ParentTimeline", "qualification.cta", "<Faq", "<ParentEnquiryBand"]);
 });
 
-test("/parents/contact: Get in touch with the form on the page; /parents/about unchanged", () => {
+test("/parents/contact: Get in touch with the form on the page; /parents/about without the mission", () => {
   assert.equal(parents.parentsContactPage.heading, "Get in touch");
   const contact = read("src/app/parents/contact/page.tsx");
   assert.match(contact, /<ParentEnquiryForm/);
   assert.match(contact, /enquire=\{false\}/);
-  assert.match(read("src/app/parents/about/page.tsx"), /return <AboutContent \/>;/);
+  // /parents/about turns the mission band off (it's under the /parents hero); /about keeps it.
+  assert.match(read("src/app/parents/about/page.tsx"), /return <AboutContent showMission=\{false\} \/>;/);
+  assert.match(read("src/app/about/page.tsx"), /<AboutContent \/>/);
+  const aboutContent = read("src/components/about/AboutContent.tsx");
+  assert.match(aboutContent, /showMission = true/);
+  assert.match(aboutContent, /\{showMission && \(/);
+  // Readability on the parent side only (December 2026): one block in globals.css.
+  const css = read("src/app/globals.css");
+  for (const pattern of [/:is\(h1 em, h2 em, h3 em, em\.text-accent, em\.text-accent-on-dark\) \{\s*font-weight: 500;/, /font-size: 13px;\s*font-weight: 600;/, /\.btn-outline \{\s*border-width: 2px;\s*border-color: var\(--color-accent\);/, /\.bg-ink \.text-accent \{\s*color: var\(--color-accent-on-dark\);/]) {
+    assert.match(css, pattern);
+  }
+  for (const rule of css.match(/^[^\n]*(btn-outline|audience-pill-outline|\.bg-ink \.text-accent|h1 em)[^\n]*\{/gm)) assert.match(rule, /^html:has\(\[data-theme="parents"\]\)/, rule);
   assert.match(read("src/app/parents/about/page.tsx"), /robots: \{ index: false, follow: false \}/);
 });
 

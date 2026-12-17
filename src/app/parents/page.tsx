@@ -9,6 +9,7 @@ import ParentLearningAreas from "@/components/parents/ParentLearningAreas";
 import ParentSkills from "@/components/parents/ParentSkills";
 import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
 import { parentsHome } from "@/content/parents";
+import { aboutMission } from "@/content/about";
 
 export const metadata: Metadata = {
   title: parentsHome.metaTitle,
@@ -16,11 +17,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/parents" },
 };
 
-// /parents: the hero and trust strip, the International GCSE (navy), the Online Academy, the eight
+// /parents: the hero and our mission, the International GCSE (navy), the Online Academy, the eight
 // learning areas (light mint, the logo's dots), the eight skills (flip cards) and the closing enquiry band.
 // The hero has the page's one photo.
 export default function ParentsPage() {
-  const { hero, trust, gcse, onlineAcademy } = parentsHome;
+  const { hero, gcse, onlineAcademy } = parentsHome;
   return (
     <>
       <ParentPageHero
@@ -32,16 +33,14 @@ export default function ParentsPage() {
         image={hero.image}
       />
 
-      {/* Trust strip: one centred line between thin rules (December 2026). */}
-      <section className="bg-paper pb-section-tight" aria-label="About 8billionideas">
+      {/* Our mission, word for word from /about (aboutMission), in place of the trust strip (December
+          2026): paper, no rules, a step smaller than on /about; centred, as it is there. */}
+      <section className="bg-paper py-section-tight">
         <Container>
-          <ul className="list-none border-y border-ink/10 p-0">
-            {trust.map((item) => (
-              <li key={item} className="py-5 text-center text-[16px] leading-[1.45] text-ink md:py-6 md:text-[17px]">
-                {item}
-              </li>
-            ))}
-          </ul>
+          <p className="text-center text-[12px] uppercase tracking-[0.25em] text-accent">{aboutMission.eyebrow}</p>
+          <h2 className="mx-auto mt-eyebrow max-w-[900px] text-balance text-center text-[26px] font-light leading-[1.3] tracking-[-0.01em] text-ink md:text-[38px]">
+            {aboutMission.headingStart} <em className="text-accent">{aboutMission.headingItalic}</em> {aboutMission.headingEnd}
+          </h2>
         </Container>
       </section>
 
@@ -55,6 +54,7 @@ export default function ParentsPage() {
               headingItalic={gcse.headingItalic}
               lead={gcse.text}
               tone="dark"
+              size="large"
             />
             <Button href={gcse.cta.href} aria-label={gcse.cta.ariaLabel} arrow className="mt-8 w-full sm:w-auto">
               {gcse.cta.label}
@@ -81,6 +81,7 @@ export default function ParentsPage() {
             headingStart={onlineAcademy.headingStart}
             headingItalic={onlineAcademy.headingItalic}
             lead={onlineAcademy.text}
+            size="large"
           />
           <div className="mt-content">
             <ParentCards cards={onlineAcademy.cards} />

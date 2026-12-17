@@ -54,7 +54,7 @@ export default function ParentLearningAreaTiles() {
               onFocus={() => setFocused(i)}
               onClick={() => setSelected(i)}
               className={`flex min-h-16 cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-left text-[15px] leading-[1.3] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper md:text-[16px] ${
-                active ? "border-accent bg-accent/[0.08] font-medium text-ink" : "border-ink/10 bg-white text-ink hover:border-accent/50"
+                active ? "border-accent bg-accent/[0.08] font-medium text-ink ring-1 ring-accent" : "border-ink/10 bg-white text-ink hover:border-accent"
               }`}
             >
               <Icon className={`h-5 w-5 shrink-0 ${active ? "text-accent-strong" : "text-ink/70"}`} strokeWidth={1.5} aria-hidden="true" />
@@ -67,7 +67,7 @@ export default function ParentLearningAreaTiles() {
         id={`${baseId}-panel`}
         role="tabpanel"
         aria-labelledby={`${baseId}-tile-${selected}`}
-        className="mt-3 overflow-hidden rounded-xl border border-accent/40 bg-white"
+        className="mt-3 overflow-hidden rounded-xl border-2 border-accent bg-white"
       >
         {/* Keyed, so each area's panel opens downwards and fades in. */}
         <div

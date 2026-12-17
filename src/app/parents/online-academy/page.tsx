@@ -8,6 +8,7 @@ import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
 import ParentLearningAreas from "@/components/parents/ParentLearningAreas";
 import ParentSkills from "@/components/parents/ParentSkills";
 import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
+import ParentTimeline from "@/components/parents/ParentTimeline";
 import { parentsOnlineAcademyPage } from "@/content/parents";
 
 // Who it's for: the four cards' icons.
@@ -21,8 +22,8 @@ export const metadata: Metadata = {
 
 // /parents/online-academy: the hero (full height, a violet shape until it has a photo), who it's for (four
 // cards, 2×2), how learning works (light mint, three numbered steps), the eight learning areas (tiles
-// that open a panel), the eight skills (light mint, flip cards), a route to a qualification (navy, with a
-// three-stage timeline), FAQs and the closing enquiry band ("Interested in" set to the Online Academy).
+// that open a panel), the eight skills (light mint, flip cards), a route to a qualification (navy, with the
+// progression timeline), FAQs and the closing enquiry band ("Interested in" set to the Online Academy).
 export default function ParentsOnlineAcademyPage() {
   const { hero, whoFor, howLearning, qualification, faq } = parentsOnlineAcademyPage;
   return (
@@ -47,7 +48,7 @@ export default function ParentsOnlineAcademyPage() {
               return (
                 <li
                   key={card.title}
-                  className="flex gap-5 rounded-xl border border-ink/10 bg-white p-6 transition-colors duration-200 hover:border-accent md:p-8"
+                  className="flex gap-5 rounded-xl border border-ink/10 bg-white p-6 transition-[border-color,box-shadow] duration-200 hover:border-accent hover:ring-1 hover:ring-accent md:p-8"
                 >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/10">
                     <Icon className="h-6 w-6 text-accent" strokeWidth={1.5} aria-hidden="true" />
@@ -76,7 +77,7 @@ export default function ParentsOnlineAcademyPage() {
           />
           <ol className="mt-content grid list-none grid-cols-1 gap-10 p-0 lg:grid-cols-3 lg:gap-12">
             {howLearning.steps.map((step, i) => (
-              <li key={step.title} className="border-t border-accent/30 pt-6">
+              <li key={step.title} className="border-t-2 border-accent pt-6">
                 <p className="text-[12px] font-medium uppercase tracking-[0.25em] text-accent-strong" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </p>
@@ -101,26 +102,8 @@ export default function ParentsOnlineAcademyPage() {
             lead={qualification.text}
             tone="dark"
           />
-          {/* The three-stage timeline (DRAFT – confirm with the team): violet dots on a connecting line,
-              across from 768px (the line runs from each dot to the next column's), down the left below. */}
-          <ol className="mt-content grid list-none grid-cols-1 gap-8 p-0 md:grid-cols-3 md:gap-8">
-            {qualification.timeline.map((stage, i) => (
-              <li
-                key={stage.title}
-                className={`relative pl-9 md:pt-10 md:pl-0 ${
-                  i < qualification.timeline.length - 1
-                    ? "after:absolute after:top-5 after:-bottom-8 after:left-[7px] after:w-px after:bg-accent-on-dark/40 md:after:top-[7px] md:after:-right-8 md:after:bottom-auto md:after:left-5 md:after:h-px md:after:w-auto"
-                    : ""
-                }`}
-              >
-                <span aria-hidden="true" className="absolute top-1 left-0 h-[15px] w-[15px] rounded-full bg-accent-on-dark ring-4 ring-accent-on-dark/20 md:top-0" />
-                <p className="text-[12px] uppercase tracking-[0.2em] text-accent-on-dark">{stage.ages}</p>
-                <h3 className="mt-2 text-[20px] font-normal leading-[1.3] text-white md:text-[22px]">{stage.title}</h3>
-                <p className="mt-2 max-w-[360px] text-[16px] leading-[1.6] text-white/75">{stage.text}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-8 text-[16px] leading-[1.6] text-white/80">{qualification.timelineNote}</p>
+          {/* The progression timeline (DRAFT – confirm with the team). */}
+          <ParentTimeline />
           <Button href={qualification.cta.href} aria-label={qualification.cta.ariaLabel} arrow className="mt-content w-full sm:w-auto">
             {qualification.cta.label}
           </Button>

@@ -6,6 +6,7 @@ import Container from "@/components/layout/Container";
 import OurStorySection from "@/components/about/OurStorySection";
 import TrustSection from "@/components/about/TrustSection";
 import WorkWithUsSection from "@/components/about/WorkWithUsSection";
+import { aboutMission } from "@/content/about";
 
 // hero-v2 (1942×809, soft focus, already faded to white on the left). The earlier hero is kept.
 const HERO_IMAGE = {
@@ -46,7 +47,9 @@ const WHY_WE_CARE_PHOTOS: { src: string; alt: string; position?: string }[] = [
   },
 ];
 
-export default function AboutContent() {
+// showMission: /parents/about turns the mission band off (it's under the /parents hero instead); /about
+// keeps it.
+export default function AboutContent({ showMission = true }: { showMission?: boolean } = {}) {
   return (
     <>
       {/* 1. Hero */}
@@ -108,16 +111,17 @@ export default function AboutContent() {
       </section>
 
       {/* 2. Mission band (ink) */}
-      <section className="bg-ink py-section">
-        <Container>
-          {/* Centred on purpose, for this band only. */}
-          <p className="text-center text-[12px] uppercase tracking-[0.25em] text-accent">OUR MISSION</p>
-          <h2 className="mx-auto mt-eyebrow text-balance text-center text-[32px] font-light leading-[1.3] tracking-[-0.01em] text-white md:text-[52px]">
-            Give every student on the planet the{" "}
-            <em className="text-accent">skills, belief and values</em> to change the world.
-          </h2>
-        </Container>
-      </section>
+      {showMission && (
+        <section className="bg-ink py-section">
+          <Container>
+            {/* Centred on purpose, for this band only. */}
+            <p className="text-center text-[12px] uppercase tracking-[0.25em] text-accent">{aboutMission.eyebrow}</p>
+            <h2 className="mx-auto mt-eyebrow text-balance text-center text-[32px] font-light leading-[1.3] tracking-[-0.01em] text-white md:text-[52px]">
+              {aboutMission.headingStart} <em className="text-accent">{aboutMission.headingItalic}</em> {aboutMission.headingEnd}
+            </h2>
+          </Container>
+        </section>
+      )}
 
       {/* 3. Why we care */}
       <section className="bg-paper py-section">

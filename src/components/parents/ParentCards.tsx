@@ -28,7 +28,7 @@ export interface ParentCard {
 }
 
 // A row of white cards (the site's card style: a light border, rounded corners and an accent outline on
-// hover; compact padding), each with a small icon, a title and a line of text. Four or three across from 1024px, two
+// hover, 2px on the parent side; compact padding), each with a small icon, a title and a line of text. Four or three across from 1024px, two
 // from 768px, one below.
 export default function ParentCards({ cards, columns = 4 }: { cards: ParentCard[]; columns?: 3 | 4 }) {
   return (
@@ -42,7 +42,7 @@ export default function ParentCards({ cards, columns = 4 }: { cards: ParentCard[
         return (
           <li
             key={card.title}
-            className="rounded-xl border border-ink/10 bg-white p-5 transition-colors duration-200 hover:border-accent md:p-6"
+            className="rounded-xl border border-ink/10 bg-white p-5 transition-[border-color,box-shadow] duration-200 hover:border-accent hover:ring-1 hover:ring-accent md:p-6"
           >
             <Icon className="h-6 w-6 text-ink" strokeWidth={1.5} aria-hidden="true" />
             <h3 className="mt-3 text-[19px] font-normal leading-[1.3] text-ink">{card.title}</h3>
