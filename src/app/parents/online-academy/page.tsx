@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import Container from "@/components/layout/Container";
-import HeroFrame, { HERO_HEADING, HERO_LEAD } from "@/components/sections/HeroFrame";
-import CriticalCurriculum from "@/components/sections/CriticalCurriculum";
-import HowLearningWorks from "@/components/sections/HowLearningWorks";
-import Progression from "@/components/sections/Progression";
+import Button from "@/components/ui/Button";
 import Faq from "@/components/sections/Faq";
-import QualificationSection from "@/components/sections/QualificationSection";
-import LessonExplorer from "@/components/curriculum/LessonExplorer";
-import BookDemoSection from "@/components/shared/BookDemoSection";
-import EnquireButton from "@/components/parents/EnquireButton";
+import ParentPageHero from "@/components/parents/ParentPageHero";
+import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
+import ParentCards from "@/components/parents/ParentCards";
+import ParentSkills from "@/components/parents/ParentSkills";
+import ParentHowItWorks from "@/components/parents/ParentHowItWorks";
 import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
-import { parentHowItWorks, parentPillars, parentQualification, parentsOnlineAcademyPage } from "@/content/parents";
+import { parentsOnlineAcademyPage } from "@/content/parents";
 
 export const metadata: Metadata = {
   title: parentsOnlineAcademyPage.metaTitle,
@@ -18,46 +16,60 @@ export const metadata: Metadata = {
   alternates: { canonical: "/parents/online-academy" },
 };
 
-// /parents/online-academy: the schools homepage and /curriculum sections, with parent copy – the
-// hero, the six pillars, learning from home ("How learning works"), the skills progression, the
-// Lesson Explorer, common questions, the qualification section, "How it works" and the closing band.
+// /parents/online-academy: the hero, who it's for, how learning works (light mint), the eight skills,
+// a route to a qualification (navy), FAQs, How it works (navy) and the closing enquiry band
+// ("Interested in" set to the Online Academy). Text-led: no photos.
 export default function ParentsOnlineAcademyPage() {
-  const { headingStart, headingItalic, lead, learningFromHome, progression, lessonExplorer, faq } =
-    parentsOnlineAcademyPage;
+  const { hero, whoFor, howLearning, qualification, faq } = parentsOnlineAcademyPage;
   return (
     <>
-      <HeroFrame>
-        <h1 className={HERO_HEADING}>
-          {headingStart} <em className="text-accent">{headingItalic}</em>
-        </h1>
-        <p className={HERO_LEAD}>{lead}</p>
-        <div className="mt-8">
-          <EnquireButton className="w-full md:w-auto" />
-        </div>
-      </HeroFrame>
+      <ParentPageHero
+        eyebrow={hero.eyebrow}
+        headingStart={hero.headingStart}
+        headingItalic={hero.headingItalic}
+        lead={hero.lead}
+        secondary={hero.secondaryCta}
+      />
 
-      {/* An ink band follows, so the carousel keeps its bottom padding. */}
-      <CriticalCurriculum id="what-your-child-learns" padBottom carousel={{ copy: parentPillars, hideComingSoon: true }} />
-
-      <HowLearningWorks copy={learningFromHome} />
-
-      <Progression copy={progression} />
-
-      <div className="h-px w-full bg-ink/[0.08]" aria-hidden="true" />
-
-      {/* The /curriculum Lesson Explorer, with the six pillars; its "Get in touch" links open the
-          enquiry pop-up. */}
-      <div className="bg-paper py-section">
+      <section className="bg-paper pt-content pb-section">
         <Container>
-          <LessonExplorer heading={lessonExplorer} hideComingSoonPillars parents />
+          <ParentSectionHeading headingStart={whoFor.headingStart} headingItalic={whoFor.headingItalic} />
+          <div className="mt-content">
+            <ParentCards cards={whoFor.cards} columns={3} />
+          </div>
         </Container>
-      </div>
+      </section>
 
-      <Faq headline={faq.heading} faqs={faq.items} includeSchema={false} tone="surface" />
+      {/* The hero's "How it works" button jumps here. */}
+      <section id={howLearning.id} className="scroll-mt-20 bg-accent/[0.06] py-section">
+        <Container>
+          <ParentSectionHeading headingStart={howLearning.headingStart} headingItalic={howLearning.headingItalic} />
+          <div className="mt-content">
+            <ParentCards cards={howLearning.cards} columns={3} />
+          </div>
+        </Container>
+      </section>
 
-      <QualificationSection copy={parentQualification} />
+      <ParentSkills tone="paper" />
 
-      <BookDemoSection copy={parentHowItWorks} action={<EnquireButton className="w-full sm:w-auto" />} />
+      <section className="bg-ink py-section">
+        <Container>
+          <ParentSectionHeading
+            eyebrow={qualification.eyebrow}
+            headingStart={qualification.headingStart}
+            headingItalic={qualification.headingItalic}
+            lead={qualification.text}
+            tone="dark"
+          />
+          <Button href={qualification.cta.href} aria-label={qualification.cta.ariaLabel} arrow className="mt-8 w-full sm:w-auto">
+            {qualification.cta.label}
+          </Button>
+        </Container>
+      </section>
+
+      <Faq headline={faq.heading} faqs={faq.items} tone="surface" />
+
+      <ParentHowItWorks />
 
       <ParentEnquiryBand />
     </>

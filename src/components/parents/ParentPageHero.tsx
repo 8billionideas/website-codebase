@@ -1,21 +1,24 @@
 import Container from "@/components/layout/Container";
 import EnquireButton from "@/components/parents/EnquireButton";
+import Button from "@/components/ui/Button";
 
-// The hero on /parents/international-gcse, /parents/online-academy and /parents/contact: eyebrow,
-// heading (its final phrase, if given, in italic accent green) and a lead – left-aligned, as on the
-// rest of the site – with an "Enquire now" button unless it's turned off.
+// The hero on every parent page: paper, no image, eyebrow, heading (its final phrase, if given, in
+// italic accent green) and a lead – left-aligned, as on the rest of the site – with an "Enquire now"
+// button unless it's turned off, and an optional outline button beside it (a link or an in-page jump).
 export default function ParentPageHero({
   eyebrow,
   headingStart,
   headingItalic,
   lead,
   enquire = true,
+  secondary,
 }: {
   eyebrow: string;
   headingStart: string;
   headingItalic?: string;
   lead: string;
   enquire?: boolean;
+  secondary?: { label: string; href: string };
 }) {
   return (
     <section className="bg-paper pt-section pb-content">
@@ -31,7 +34,16 @@ export default function ParentPageHero({
           )}
         </h1>
         <p className="mt-lead max-w-[640px] text-[18px] leading-[1.6] text-ink/75 md:text-[20px]">{lead}</p>
-        {enquire && <EnquireButton className="mt-8 w-full sm:w-auto" />}
+        {(enquire || secondary) && (
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            {enquire && <EnquireButton className="w-full sm:w-auto" />}
+            {secondary && (
+              <Button href={secondary.href} variant="outline" className="w-full sm:w-auto">
+                {secondary.label}
+              </Button>
+            )}
+          </div>
+        )}
       </Container>
     </section>
   );

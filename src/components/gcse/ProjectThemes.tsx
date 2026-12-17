@@ -50,13 +50,8 @@ function ProjectRow({
   );
 }
 
-// /parents/international-gcse passes its own heading and intro (the projects and themes are shared).
-export default function ProjectThemes({
-  copy,
-}: {
-  copy?: { eyebrow: string; headingLine1: string; headingLine2: string; intro: string };
-} = {}) {
-  const projectThemes = { ...gcse.projectThemes, ...copy };
+export default function ProjectThemes() {
+  const { projectThemes } = gcse;
   const { individual, group } = projectThemes;
   const orderedPillars = [...projectThemes.pillars].sort(
     (x, y) => PILLARS.indexOf(x.name as PillarName) - PILLARS.indexOf(y.name as PillarName)

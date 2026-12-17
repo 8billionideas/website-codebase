@@ -38,6 +38,11 @@ const PARENT_PAGES = [
 ];
 const PARENT_COMPONENTS = [
   "src/components/parents/ParentPageHero.tsx",
+  "src/components/parents/ParentSectionHeading.tsx",
+  "src/components/parents/ParentCards.tsx",
+  "src/components/parents/ParentSkills.tsx",
+  "src/components/parents/ParentHowItWorks.tsx",
+  "src/components/parents/ParentThemeCards.tsx",
   "src/components/parents/ParentEnquiryBand.tsx",
   "src/components/parents/ParentEnquiryForm.tsx",
   "src/components/parents/ParentEnquiryModal.tsx",
@@ -107,7 +112,8 @@ test("one shared enquiry pop-up: the root layout's provider, loaded on first use
   assert.match(modal, /\{parentEnquiry\.title\}/);
   assert.match(read("src/components/parents/EnquireButton.tsx"), /aria-haspopup="dialog"/);
   // Every page has an Enquire now: the hero buttons and the closing band.
-  for (const page of PARENT_PAGES.slice(0, 3)) assert.match(read(page), /<EnquireButton/, page);
+  assert.match(read("src/components/parents/ParentPageHero.tsx"), /\{enquire && <EnquireButton/);
+  for (const page of PARENT_PAGES.slice(0, 3)) assert.match(read(page), /<ParentPageHero/, page);
   assert.match(read("src/components/parents/ParentEnquiryBand.tsx"), /<EnquireButton/);
 });
 
@@ -282,60 +288,51 @@ test("content rules: no partner names, prices, codes, unconfirmed claims or test
   const banned =
     /minerva|\bmva\b|\bgec\b|typeform|canvas|SIB25|sibling|discount|normally costs|first global|1,000\+|IEPQ|Sarah M|camp|safeguard|24\/7|experienced teachers|\blive (online|sessions?|lessons?|class)/i;
   assert.doesNotMatch(parentCopy(), banned);
-  // No prices (currency signs are only checked in the copy: "$" is code in the components).
-  assert.doesNotMatch(parentCopy(), /[£$€]|\bper (student|year)\b|\bfee\b|\bcost/i);
+  // No prices (currency signs are only checked in the copy: "$" is code in the components). "How much
+  // does it cost?" is answered without figures.
+  assert.doesNotMatch(parentCopy(), /[£$€]|\d\s?(gbp|usd|aed)|\bper (student|year|month|term)\b|\bfee\b|\bpaid\b/i);
+  // No school language on the pages (the enquiry form keeps its "Child’s current year group" field).
+  const pageCopy = JSON.stringify([parents.parentsHome, parents.parentsGcsePage, parents.parentsOnlineAcademyPage, parents.parentSkills, parents.parentHowItWorks]);
+  assert.doesNotMatch(pageCopy, /pillar|year groups?|your school\b|teachers deliver|curriculum mapping|\bYear [3-9]\b|\bYear 1[0-3]\b/i);
   for (const file of [...PARENT_PAGES, ...PARENT_COMPONENTS, "src/lib/parent-enquiry.ts"]) {
     assert.doesNotMatch(code(file), banned, file);
   }
   // Partner-neutral: virtual school partners, never named.
-  assert.match(parents.parentQualification.introText, /one of our virtual school partners/);
-  assert.match(parents.parentsOnlineAcademyPage.faq.items[1].paragraphs[0], /range of ages – we’ll talk you through the options/);
+  assert.match(parents.parentsGcsePage.fromHome.text, /one of our virtual school partners/);
+  assert.match(parents.parentsOnlineAcademyPage.faq.items[0].paragraphs[0], /range of ages – we’ll talk you through the options/);
 });
 
 // The order a page's sections appear in its JSX.
 const sectionOrder = (page, names) => {
   const source = read(page);
-  const positions = names.map((name) => source.indexOf(`<${name}`));
-  positions.forEach((position, i) => assert.ok(position > -1, `${page}: <${names[i]}`));
+  const positions = names.map((name) => source.indexOf(name));
+  positions.forEach((position, i) => assert.ok(position > -1, `${page}: ${names[i]}`));
   assert.deepEqual([...positions].sort((x, y) => x - y), positions, `${page}: order`);
 };
-// Parent pages build every section from the school site's components: the only parent-side
-// components they use are the Enquire now button and the closing enquiry band.
-const parentComponentsUsed = (page) =>
-  [...read(page).matchAll(/from "@\/components\/parents\/(\w+)"/g)].map((match) => match[1]).sort();
+const THREE_PAGES = PARENT_PAGES.slice(0, 3);
 
-test("/parents homepage: the schools homepage's sections, with parent copy", () => {
-  const home = parents.parentsHome;
-  assert.equal(home.headingStart, "Online learning and an internationally recognised qualification,");
-  assert.equal(home.headingItalic, "wherever you are");
-  assert.match(home.lead, /OxfordAQA International GCSE Global Skills Projects/);
-  assert.equal(home.primaryCta, "Enquire now");
-  assert.deepEqual(home.secondaryCta, { label: "Explore the International GCSE", href: "/parents/international-gcse" });
-  assert.deepEqual(home.skillsCta, { label: "Explore the Online Academy", href: "/parents/online-academy" });
-  const page = "src/app/parents/page.tsx";
-  sectionOrder(page, ["HeroFrame", "CriticalCurriculum", "SkillsFramework", "QualificationSection", "BookDemoSection", "ParentEnquiryBand"]);
-  assert.match(read(page), /carousel=\{\{ copy: parentPillars, hideComingSoon: true \}\}/);
-  assert.match(read(page), /<QualificationSection copy=\{parentQualification\} \/>/);
-  assert.deepEqual(parentComponentsUsed(page), ["EnquireButton", "ParentEnquiryBand"]);
-  // No two-box comparison or three steps any more.
-  assert.ok(!exists("src/components/parents/HubHero.tsx"));
-  assert.ok(!exists("src/components/parents/ParentSteps.tsx"));
-  assert.equal(parents.parentSteps, undefined);
-  // The International GCSE section: the homepage's qualification section, linking to the parent page.
-  const q = parents.parentQualification;
-  assert.equal(q.cta.href, "/parents/international-gcse");
+test("parent pages are text-led and their own: no photos, no school sections", () => {
+  for (const file of [...THREE_PAGES, ...PARENT_COMPONENTS]) {
+    const source = code(file);
+    assert.doesNotMatch(source, /next\/image|<img\b|<Image\b/, file);
+    assert.doesNotMatch(
+      source,
+      /PillarCarousel|CriticalCurriculum|LessonExplorer|Progression|PlatformBand|SkillsFramework|QualificationSection|HeroFrame|BookDemoSection|CurriculumConnections|components\/(sections\/(?!Faq)|gcse\/|curriculum\/)/,
+      file
+    );
+  }
+  // The school components are back to their own (no parent props).
+  for (const file of ["src/components/sections/QualificationSection.tsx", "src/components/curriculum/LessonExplorer.tsx", "src/components/shared/BookDemoSection.tsx"]) {
+    assert.doesNotMatch(read(file), /components\/parents|ParentEnquiry|parentEnquiry|\bparents\b/, file);
+  }
+  assert.ok(!exists("src/components/gcse/QualificationsHero.tsx"));
+  // Every page: How it works (navy, email as plain text), then the closing band.
+  for (const page of THREE_PAGES) sectionOrder(page, ["<ParentPageHero", "<ParentHowItWorks />", "<ParentEnquiryBand />"]);
+  assert.doesNotMatch(read("src/components/parents/ParentHowItWorks.tsx"), /mailto|href=/);
   assert.equal(
-    q.introText,
-    "Your child doesn’t need to attend a school that offers the Global Skills GCSE to study the qualification. Through 8billionideas, families can explore how their child can access the qualification remotely through one of our virtual school partners."
-  );
-  // How it works: the schools' closing band, the email as plain text, an Enquire now button.
-  assert.equal(`${parents.parentHowItWorks.headingLead} ${parents.parentHowItWorks.headingEmphasis}`, "How it works");
-  assert.equal(
-    parents.parentHowItWorks.line,
+    parents.parentHowItWorks.text,
     "Get in touch with us at hello@8billionideas.com and we’ll set up a call to take you through everything – the options, how it works and the next steps for your child."
   );
-  assert.doesNotMatch(read("src/components/shared/BookDemoSection.tsx"), /mailto/);
-  assert.match(read(page), /<BookDemoSection copy=\{parentHowItWorks\} action=\{<EnquireButton/);
   assert.equal(parents.parentEnquiryBand.heading, "Find the right learning pathway for your child.");
   assert.equal(
     parents.parentEnquiryBand.text,
@@ -343,65 +340,96 @@ test("/parents homepage: the schools homepage's sections, with parent copy", () 
   );
 });
 
-test("/parents/international-gcse: the /qualifications sections, with the parent angle", () => {
-  const gcse = parents.parentsGcsePage;
-  const page = "src/app/parents/international-gcse/page.tsx";
-  sectionOrder(page, ["QualificationsHero", "WhySchoolsChooseIt", "HowQualificationWorks", "ProjectThemes", "PlatformBand", "ParentEnquiryBand"]);
-  assert.deepEqual(parentComponentsUsed(page), ["EnquireButton", "ParentEnquiryBand"]);
-  // The same hero component as /qualifications.
-  assert.match(read("src/app/qualifications/page.tsx"), /<QualificationsHero/);
-  assert.equal(gcse.hero.eyebrow, "OXFORDAQA INTERNATIONAL GCSE GLOBAL SKILLS PROJECTS");
-  assert.match(gcse.hero.subline, /doesn’t need to attend a school that offers it/);
-  // Why it matters: recognised, skills, no exams, and their school doesn't need to offer it.
-  assert.deepEqual(gcse.why.benefits.map((benefit) => benefit.title), [
-    "Internationally recognised",
-    "Skills universities and employers value",
-    "A different approach to assessment",
-    "Their school doesn’t need to offer it",
+test("/parents: hero, trust strip, International GCSE, Online Academy, eight skills", () => {
+  const { hero, trust, gcse, onlineAcademy } = parents.parentsHome;
+  assert.equal(hero.eyebrow, "FOR PARENTS");
+  assert.equal(`${hero.headingStart} ${hero.headingItalic}`, "Learning that prepares your child for life – wherever you are");
+  assert.equal(
+    hero.lead,
+    "8billionideas helps families access the International GCSE Global Skills Projects and flexible online learning from home, through our virtual school partners."
+  );
+  assert.deepEqual(hero.secondaryCta, { label: "Explore the International GCSE", href: "/parents/international-gcse" });
+  assert.deepEqual(trust, [
+    "More than 350 schools",
+    "More than 1 million students",
+    "OxfordAQA’s teaching and learning partner for Global Skills Projects",
   ]);
-  assert.match(gcse.why.benefits[0].text, /awarded by OxfordAQA/);
-  assert.match(gcse.why.benefits[3].text, /one of our virtual school partners/);
-  // The clickable research questions, as on /qualifications.
-  assert.match(read("src/components/gcse/ProjectThemes.tsx"), /<PillarQuestionSelector/);
+  assert.equal(`${gcse.headingStart} ${gcse.headingItalic}`, "A qualification your child can take, even if their school doesn’t offer it");
+  assert.deepEqual(gcse.facts, ["Developed and awarded by OxfordAQA", "Two practical projects over two years", "Studied from home", "No exams"]);
+  assert.equal(gcse.cta.href, "/parents/international-gcse");
+  assert.equal(`${onlineAcademy.headingStart} ${onlineAcademy.headingItalic}`, "Flexible online learning, from home");
+  assert.deepEqual(onlineAcademy.cards.map((card) => card.title), [
+    "Learn from anywhere",
+    "Real-world skills",
+    "Support along the way",
+    "A route to a qualification",
+  ]);
+  assert.equal(onlineAcademy.cta.href, "/parents/online-academy");
+  const skills = parents.parentSkills;
+  assert.equal(`${skills.headingStart} ${skills.headingItalic}`, "Eight skills your child will build");
+  assert.deepEqual(skills.skills.map((skill) => skill.title), [
+    "Critical thinking",
+    "Problem-solving",
+    "Creative thinking",
+    "Communication",
+    "Collaboration",
+    "Decision-making",
+    "Self-awareness",
+    "Resilience",
+  ]);
+  assert.match(read("src/components/parents/ParentSkills.tsx"), /md:grid-cols-2 lg:grid-cols-4/);
+  sectionOrder("src/app/parents/page.tsx", ["<ParentPageHero", "{trust.map", "{gcse.facts.map", "<ParentCards", "<ParentSkills", "<ParentHowItWorks", "<ParentEnquiryBand"]);
 });
 
-test("/parents/online-academy: what children learn, real courses, the qualification", () => {
-  const oa = parents.parentsOnlineAcademyPage;
-  const page = "src/app/parents/online-academy/page.tsx";
-  sectionOrder(page, [
-    "HeroFrame",
-    "CriticalCurriculum",
-    "HowLearningWorks",
-    "Progression",
-    "LessonExplorer",
-    "Faq",
-    "QualificationSection",
-    "BookDemoSection",
-    "ParentEnquiryBand",
+test("/parents/international-gcse: why it matters, the two projects, themes that open, assessment, FAQs", () => {
+  const page = parents.parentsGcsePage;
+  assert.equal(`${page.hero.headingStart} ${page.hero.headingItalic}`, "The International GCSE your child can take from home");
+  assert.equal(page.hero.secondaryCta.href, "#how-the-qualification-works");
+  assert.match(read("src/app/parents/international-gcse/page.tsx"), /id=\{qualification\.id\}/);
+  assert.deepEqual(page.why.cards.map((card) => card.title), ["Internationally recognised", "Learning by doing", "Skills that last", "Studied from home"]);
+  // /qualifications' approved wording.
+  const qualifications = read("src/content/gcse.ts").replace(/'/g, "’");
+  assert.ok(qualifications.includes(page.qualification.projects[0].text));
+  assert.ok(qualifications.includes(page.qualification.projects[1].text));
+  assert.ok(qualifications.includes(page.assessed.text));
+  assert.ok(qualifications.includes(page.assessed.points[0].text));
+  // The themes open to show /qualifications' example research questions.
+  const themes = read("src/components/parents/ParentThemeCards.tsx");
+  assert.match(themes, /aria-expanded=\{expanded\}/);
+  assert.match(read("src/app/parents/international-gcse/page.tsx"), /gcse\.projectThemes\.pillars/);
+  assert.equal(
+    page.fromHome.text,
+    "Your child doesn’t need to attend a school that offers the Global Skills GCSE to study the qualification. Through 8billionideas, families can explore how their child can access the qualification remotely through one of our virtual school partners."
+  );
+  assert.deepEqual(page.faq.items.map((item) => item.question), [
+    "Does my child’s school need to offer it?",
+    "Can my child study from home?",
+    "How long does it take?",
+    "Who awards the qualification?",
+    "How much does it cost?",
+    "How do we get started?",
   ]);
-  assert.deepEqual(parentComponentsUsed(page), ["EnquireButton", "ParentEnquiryBand"]);
-  assert.match(read(page), /<LessonExplorer heading=\{lessonExplorer\} hideComingSoonPillars parents \/>/);
-  // The explorer's "Get in touch" links open the parent enquiry pop-up there.
-  assert.match(read("src/components/curriculum/LessonExplorer.tsx"), /ParentEnquiryLink/);
-  assert.deepEqual(oa.learningFromHome.stages.map((stage) => stage.title), [
-    "What is the Online Academy?",
-    "How does home learning work?",
-    "What does a typical learning experience look like?",
-    "How are students supported?",
-  ]);
-  assert.ok(oa.faq.items.length <= 4);
+  assert.equal(page.faq.items[4].paragraphs[0], "Fees depend on your child’s route – we’ll talk you through them on a call.");
 });
 
-test("school pages keep their own copy: the reused sections only change when given parent copy", () => {
-  for (const [file, pattern] of [
-    ["src/app/page.tsx", /<Hero \/>[\s\S]*<CriticalCurriculum \/>[\s\S]*<SkillsFramework \/>[\s\S]*<HowLearningWorks \/>[\s\S]*<Progression \/>[\s\S]*<QualificationSection \/>/],
-    ["src/app/curriculum/page.tsx", /<LessonExplorer \/>/],
-    ["src/app/qualifications/page.tsx", /<HowQualificationWorks \/>[\s\S]*<ProjectThemes \/>[\s\S]*<WhySchoolsChooseIt \/>/],
-  ]) {
-    assert.match(read(file), pattern, file);
-  }
-  assert.match(read("src/components/sections/QualificationSection.tsx"), /\{!copy && <PartnerCards \/>\}/);
-  assert.match(read("src/components/sections/QualificationSection.tsx"), /\{!copy && <ChampionSchools \/>\}/);
+test("/parents/online-academy: who it's for, how learning works, eight skills, a route to a qualification, FAQs", () => {
+  const page = parents.parentsOnlineAcademyPage;
+  assert.equal(`${page.hero.headingStart} ${page.hero.headingItalic}`, "Online learning that fits around your family");
+  assert.equal(page.hero.secondaryCta.href, "#how-learning-works");
+  assert.deepEqual(page.whoFor.cards.map((card) => card.title), [
+    "Families who want flexibility",
+    "Children ready for more",
+    "Families looking for a qualification",
+  ]);
+  assert.deepEqual(page.howLearning.cards.map((card) => card.title), ["Online lessons", "Projects and challenges", "Support and feedback"]);
+  assert.equal(page.qualification.cta.href, "/parents/international-gcse");
+  assert.deepEqual(page.faq.items.map((item) => item.question), [
+    "What ages is it for?",
+    "What does my child need?",
+    "How much does it cost?",
+    "How do we get started?",
+  ]);
+  sectionOrder("src/app/parents/online-academy/page.tsx", ["<ParentPageHero", "whoFor.cards", "howLearning.cards", "<ParentSkills", "qualification.cta", "<Faq", "<ParentHowItWorks", "<ParentEnquiryBand"]);
 });
 
 test("/parents/contact: Get in touch with the form on the page; /parents/about unchanged", () => {

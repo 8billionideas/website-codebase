@@ -12,14 +12,8 @@ function splitAfter(text: string, words: number): [string, string] {
 }
 
 // /qualifications 03: how the qualification is assessed – two weighted projects, no written exam.
-// /parents/international-gcse passes its own heading and intro (the projects and columns are shared).
-export default function HowQualificationWorks({
-  copy,
-}: {
-  copy?: { eyebrow: string; headingLine1: string; headingLine2: string; intro: string };
-} = {}) {
-  const { projects, columns } = gcse.qualification;
-  const { eyebrow, headingLine1, headingLine2, intro } = copy ?? gcse.qualification;
+export default function HowQualificationWorks() {
+  const { eyebrow, headingLine1, headingLine2, intro, projects, columns } = gcse.qualification;
   // From lg the heading sits on three lines: "Students demonstrate" / "their learning through" /
   // "independent and group projects" (the green italic part as before). Below lg it breaks after
   // "their learning" as before and wraps naturally.

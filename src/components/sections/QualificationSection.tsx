@@ -241,24 +241,7 @@ function ProgressionLineMobile() {
   );
 }
 
-// The parent pages' own copy. Without it, the homepage's (below). The parent version leaves out the
-// school delivery cards and the champion schools strip.
-export interface QualificationCopy {
-  eyebrow: string;
-  headingLine1: string;
-  // Italic accent-green second line.
-  headingLine2: string;
-  body: string;
-  introLead: string;
-  introEmphasis: string;
-  introText: string;
-  claims: string[];
-  lockupCaptions: [string, string];
-  cta: { label: string; href: string };
-}
-
-export default function QualificationSection({ copy }: { copy?: QualificationCopy } = {}) {
-  const claimList = copy?.claims ?? claims;
+export default function QualificationSection() {
   return (
     <section
       className="relative overflow-hidden bg-ink py-section"
@@ -294,23 +277,17 @@ export default function QualificationSection({ copy }: { copy?: QualificationCop
         {/* Top area: title block first, progression line full-width below it —
             stacked at every breakpoint, never side by side. */}
         <div className="mt-10 md:mt-0">
-          <Eyebrow variant="dark">{copy?.eyebrow ?? "A RECOGNISED QUALIFICATION"}</Eyebrow>
+          <Eyebrow variant="dark">A RECOGNISED QUALIFICATION</Eyebrow>
           <SectionH2 variant="dark" className="mt-eyebrow text-balance">
-            {copy?.headingLine1 ?? "The opportunity to turn learning"}
+            The opportunity to turn learning
             <br />
-            <em className="text-accent">{copy?.headingLine2 ?? "into a qualification"}</em>
+            <em className="text-accent">into a qualification</em>
           </SectionH2>
           <SectionBody variant="dark" className="mt-lead">
-            {copy ? (
-              copy.body
-            ) : (
-              <>
-                At secondary level, as the teaching and learning partner for the
-                OxfordAQA International GCSE Global Skills Projects, we help schools
-                give students the opportunity to apply and demonstrate the skills
-                they&apos;ve developed through <CriticalCurriculumName />.
-              </>
-            )}
+            At secondary level, as the teaching and learning partner for the
+            OxfordAQA International GCSE Global Skills Projects, we help schools
+            give students the opportunity to apply and demonstrate the skills
+            they&apos;ve developed through <CriticalCurriculumName />.
           </SectionBody>
         </div>
 
@@ -324,23 +301,24 @@ export default function QualificationSection({ copy }: { copy?: QualificationCop
         <div className="mt-20 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-0 md:divide-x md:divide-white/10">
           <div className="md:pr-12">
             <p className="text-h3 text-balance font-light text-white">
-              {copy?.introLead ?? "A recognised qualification,"}{" "}
-              <em className="text-accent">{copy?.introEmphasis ?? "fully supported from start to finish"}</em>
+              A recognised qualification,{" "}
+              <em className="text-accent">fully supported from start to finish</em>
             </p>
           </div>
           <div className="md:pl-12">
             <p className="max-w-md text-body-lg text-white/70">
-              {copy?.introText ??
-                "OxfordAQA provides the qualification, while we make it easier for schools to deliver through ready-to-teach learning, resources and support."}
+              OxfordAQA provides the qualification, while we make it easier
+              for schools to deliver through ready-to-teach learning,
+              resources and support.
             </p>
           </div>
         </div>
 
-        {!copy && <PartnerCards />}
+        <PartnerCards />
 
         {/* Three-claim row */}
         <div className="mt-16 grid grid-cols-1 divide-y divide-white/10 text-center md:grid-cols-3 md:divide-x md:divide-y-0 lg:-mx-6">
-          {claimList.map((claim) => (
+          {claims.map((claim) => (
             <div
               key={claim}
               className="flex flex-col items-center gap-3 px-6 py-6 first:pt-0 md:py-0 lg:px-3"
@@ -361,7 +339,7 @@ export default function QualificationSection({ copy }: { copy?: QualificationCop
               <OxfordAqaLogo variant="dark" width={140} />
             </div>
             <p className="mt-4 text-caption text-white/50">
-              {copy?.lockupCaptions[0] ?? "Qualification & assessment expertise"}
+              Qualification &amp; assessment expertise
             </p>
           </div>
           <span className="flex h-9 items-center text-h3 font-light text-white/30" aria-hidden="true">
@@ -372,19 +350,19 @@ export default function QualificationSection({ copy }: { copy?: QualificationCop
               <p className="text-h3 font-bold text-white">8billionideas</p>
             </div>
             <p className="mt-4 text-caption text-white/50">
-              {copy?.lockupCaptions[1] ?? "Teaching, platform & school support"}
+              Teaching, platform &amp; school support
             </p>
           </div>
         </div>
 
         {/* CTA */}
         <div className="mt-16 flex justify-center">
-          <Button href={copy?.cta.href ?? "/qualifications"} arrow>
-            {copy?.cta.label ?? "Explore the qualification"}
+          <Button href="/qualifications" arrow>
+            Explore the qualification
           </Button>
         </div>
 
-        {!copy && <ChampionSchools />}
+        <ChampionSchools />
       </Container>
     </section>
   );

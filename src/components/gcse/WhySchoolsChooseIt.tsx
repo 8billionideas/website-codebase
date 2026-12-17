@@ -1,13 +1,12 @@
-import { CalendarDays, FileText, GraduationCap, House, Star, Users, type LucideIcon } from "lucide-react";
+import { CalendarDays, FileText, GraduationCap, Star, Users, type LucideIcon } from "lucide-react";
 import Container from "@/components/layout/Container";
 import { gcse } from "@/content/gcse";
 
-const ICONS: Record<string, LucideIcon> = { FileText, Users, CalendarDays, Star, House };
+const ICONS: Record<string, LucideIcon> = { FileText, Users, CalendarDays, Star };
 
 // /qualifications 09: why schools choose the qualification – a featured card and four benefits.
-// /parents/international-gcse passes its own copy ("Why it matters").
-export default function WhySchoolsChooseIt({ copy }: { copy?: typeof gcse.whySchoolsChoose } = {}) {
-  const { eyebrow, headingLine1, headingLine2, intro, offersHeading, featured, benefits } = copy ?? gcse.whySchoolsChoose;
+export default function WhySchoolsChooseIt() {
+  const { eyebrow, headingLine1, headingLine2, intro, offersHeading, featured, benefits } = gcse.whySchoolsChoose;
 
   return (
     <section className="bg-paper py-section">
