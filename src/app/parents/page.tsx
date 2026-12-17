@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import Container from "@/components/layout/Container";
+import { LogoMark } from "@/components/layout/Logo";
 import Button from "@/components/ui/Button";
 import ParentPageHero from "@/components/parents/ParentPageHero";
 import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
@@ -10,6 +11,9 @@ import ParentSkills from "@/components/parents/ParentSkills";
 import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
 import { parentsHome } from "@/content/parents";
 import { aboutMission } from "@/content/about";
+
+// The mission's final phrase ("to change the world"), italic here; the full stop stays upright.
+const missionEnd = aboutMission.headingEnd.replace(/\.$/, "");
 
 export const metadata: Metadata = {
   title: parentsHome.metaTitle,
@@ -34,13 +38,21 @@ export default function ParentsPage() {
       />
 
       {/* Our mission, word for word from /about (aboutMission), in place of the trust strip (December
-          2026): paper, no rules, a step smaller than on /about; centred, as it is there. */}
-      <section className="bg-paper py-section-tight">
+          2026): a centred statement – the logo's dots, the eyebrow, then the line in the heading style
+          with its final phrase in italic violet. Paper, section-tight spacing, no rules or box. */}
+      <section className="bg-paper py-section-tight" aria-labelledby="our-mission">
         <Container>
-          <p className="text-center text-[12px] uppercase tracking-[0.25em] text-accent">{aboutMission.eyebrow}</p>
-          <h2 className="mx-auto mt-eyebrow max-w-[900px] text-balance text-center text-[26px] font-light leading-[1.3] tracking-[-0.01em] text-ink md:text-[38px]">
-            {aboutMission.headingStart} <em className="text-accent">{aboutMission.headingItalic}</em> {aboutMission.headingEnd}
-          </h2>
+          <div className="mx-auto flex max-w-[760px] flex-col items-center text-center">
+            <LogoMark className="h-7 w-auto md:h-8" />
+            <p className="mt-5 text-[12px] uppercase tracking-[0.25em] text-accent">{aboutMission.eyebrow}</p>
+            <h2
+              id="our-mission"
+              className="mt-eyebrow text-balance text-[28px] font-light leading-[1.25] tracking-[-0.01em] text-ink md:text-[44px]"
+            >
+              {aboutMission.headingStart} {aboutMission.headingItalic}{" "}
+              <em className="text-accent">{missionEnd}</em>.
+            </h2>
+          </div>
         </Container>
       </section>
 
@@ -54,7 +66,6 @@ export default function ParentsPage() {
               headingItalic={gcse.headingItalic}
               lead={gcse.text}
               tone="dark"
-              size="large"
             />
             <Button href={gcse.cta.href} aria-label={gcse.cta.ariaLabel} arrow className="mt-8 w-full sm:w-auto">
               {gcse.cta.label}
@@ -81,7 +92,6 @@ export default function ParentsPage() {
             headingStart={onlineAcademy.headingStart}
             headingItalic={onlineAcademy.headingItalic}
             lead={onlineAcademy.text}
-            size="large"
           />
           <div className="mt-content">
             <ParentCards cards={onlineAcademy.cards} />

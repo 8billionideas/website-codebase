@@ -55,7 +55,7 @@ function validate(field: Field, value: string): string | undefined {
 }
 
 const CONTROL =
-  "w-full rounded-lg border bg-white px-4 text-[16px] text-ink outline-none transition-[border-color,box-shadow] placeholder:text-ink/45 focus:border-accent focus:ring-1 focus:ring-accent";
+  "w-full rounded-lg border bg-white px-4 text-[16px] text-ink outline-none transition-[border-color,box-shadow] placeholder:text-ink/45 focus:border-accent focus:ring-[3px] focus:ring-accent/20";
 const ERROR_TEXT = "mt-1.5 text-[13px] text-[#B42318]";
 const CONTACT_EMAIL = siteConfig.email;
 const PRIVACY_URL = siteConfig.legal.find((link) => link.label === "Privacy Policy")?.url ?? "/privacy-policy";
@@ -238,7 +238,7 @@ export default function ParentEnquiryForm({
             {parentEnquiry.schoolingOptions.map((option, index) => (
               <label
                 key={option}
-                className={`flex min-h-12 cursor-pointer items-center gap-2.5 rounded-lg border bg-white px-4 text-[15px] text-ink transition-colors has-[:checked]:border-accent has-[:checked]:bg-accent/[0.08] has-[:checked]:ring-1 has-[:checked]:ring-accent has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-accent/30 ${borderFor("schooling")}`}
+                className={`flex min-h-12 cursor-pointer items-center gap-2.5 rounded-lg border bg-white px-4 text-[15px] text-ink transition-colors has-[:checked]:border-accent has-[:checked]:bg-accent/[0.08] has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-accent/30 ${borderFor("schooling")}`}
               >
                 <input
                   type="radio"

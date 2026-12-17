@@ -66,33 +66,11 @@ html:has([data-theme="parents"]) {
   --color-logo-dots: #6840fc;
 }
 
-/* Parent type and outlines (Cam, December 2026): the violet is easier to read on the parent side –
-   heading italics at 500 instead of 300, violet eyebrows and small uppercase labels at 600 and 13px
-   (letter-spacing unchanged), the lighter violet on navy at 500 (and in place of the violet there), and 2px outlines in full #6840fc on
-   outline buttons (ink text) and the inactive audience pill. Unlayered, so it wins over the Tailwind
-   utilities; the schools side is unchanged. */
-html:has([data-theme="parents"]) :is(h1 em, h2 em, h3 em, em.text-accent, em.text-accent-on-dark) {
-  font-weight: 500;
-}
-/* Shared sections shown on the parent side (the About page's navy bands) colour text with the accent,
-   which is green on navy at 8:1 but violet at only 2.8:1: there, it's the lighter violet (6.4:1). */
+/* Violet on navy (Cam, December 2026): shared sections shown on the parent side (the About page's navy
+   bands) colour text with the accent, which is green on navy at 8:1 but violet at only 2.8:1: there, it's
+   the lighter violet (6.4:1). Colour only – the type matches the schools side. */
 html:has([data-theme="parents"]) .bg-ink .text-accent {
   color: var(--color-accent-on-dark);
-}
-html:has([data-theme="parents"]) .text-accent-on-dark {
-  font-weight: 500;
-}
-html:has([data-theme="parents"])
-  .uppercase:is(.tracking-\[0\.25em\], .tracking-\[0\.2em\]):is(.text-accent, .text-accent-strong, .text-accent-on-dark) {
-  font-size: 13px;
-  font-weight: 600;
-}
-html:has([data-theme="parents"]) .btn-outline {
-  border-width: 2px;
-  border-color: var(--color-accent);
-}
-html:has([data-theme="parents"]) .audience-pill-outline {
-  border-width: 2px;
 }
 
 @media (min-width: 48rem) {

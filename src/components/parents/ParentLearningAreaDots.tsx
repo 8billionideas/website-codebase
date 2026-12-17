@@ -115,7 +115,7 @@ export default function ParentLearningAreaDots() {
         id={`${baseId}-panel`}
         role="tabpanel"
         aria-labelledby={`${baseId}-dot-${selected}`}
-        className="rounded-xl border-2 border-accent bg-white"
+        className="rounded-xl border border-accent/40 bg-white"
       >
         {/* Keyed, so each area's content fades in. */}
         <div key={area.name} className="p-6 transition-opacity duration-300 ease-out starting:opacity-0 motion-reduce:transition-none md:p-7">

@@ -452,9 +452,9 @@ export const parentsOnlineAcademyPage = {
         text: "Two practical projects over two years, developed and awarded by OxfordAQA.",
       },
       {
-        ages: "Next",
-        title: "More courses on the way",
-        text: "We’re developing new courses for older students. Get in touch to hear what’s coming.",
+        ages: "Ages 14–18",
+        title: "Career and life skills",
+        text: "Continue the journey with courses that build career skills and life skills, ready for the next step after school.",
       },
     ],
   },
@@ -465,7 +465,7 @@ export const parentsOnlineAcademyPage = {
         question: "What ages is it for?",
         // DRAFT (December 2026), to match the timeline. "Critical Curriculum" as in Cam's wording.
         paragraphs: [
-          "From age 5. Children aged 5–11 follow our Critical Curriculum, students aged 11–12 can take our foundation course, and students aged 13–14 can work towards the International GCSE Global Skills Projects.",
+          "From age 5 to 18. Children aged 5–11 follow our Critical Curriculum, students aged 11–12 can take our foundation course, students aged 13–14 can work towards the International GCSE Global Skills Projects, and students aged 14–18 can continue building career and life skills.",
         ],
       },
       // New questions DRAFT (December 2026) – confirm with the team.

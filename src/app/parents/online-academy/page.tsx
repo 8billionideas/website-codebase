@@ -48,7 +48,7 @@ export default function ParentsOnlineAcademyPage() {
               return (
                 <li
                   key={card.title}
-                  className="flex gap-5 rounded-xl border border-ink/10 bg-white p-6 transition-[border-color,box-shadow] duration-200 hover:border-accent hover:ring-1 hover:ring-accent md:p-8"
+                  className="flex gap-5 rounded-xl border border-ink/10 bg-white p-6 transition-colors duration-200 hover:border-accent md:p-8"
                 >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/10">
                     <Icon className="h-6 w-6 text-accent" strokeWidth={1.5} aria-hidden="true" />
@@ -77,7 +77,7 @@ export default function ParentsOnlineAcademyPage() {
           />
           <ol className="mt-content grid list-none grid-cols-1 gap-10 p-0 lg:grid-cols-3 lg:gap-12">
             {howLearning.steps.map((step, i) => (
-              <li key={step.title} className="border-t-2 border-accent pt-6">
+              <li key={step.title} className="border-t border-accent/30 pt-6">
                 <p className="text-[12px] font-medium uppercase tracking-[0.25em] text-accent-strong" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </p>

@@ -49,8 +49,7 @@ const VARIANT_CLASSES: Record<Variant, string> = {
     "not-disabled:hover:border-ink/15 not-disabled:hover:bg-white not-disabled:hover:text-ink not-disabled:hover:shadow-[0_4px_14px_rgba(22,33,61,0.10)]",
     "not-disabled:active:bg-white/90",
   ].join(" "),
-  // btn-outline: a hook for the parent theme (globals.css: 2px violet there); no styles of its own.
-  outline: "btn-outline border-ink bg-transparent text-ink not-disabled:hover:bg-ink/[0.05] not-disabled:active:bg-ink/10",
+  outline: "border-ink bg-transparent text-ink not-disabled:hover:bg-ink/[0.05] not-disabled:active:bg-ink/10",
   "outline-dark": [
     "border-white/60 bg-transparent text-white focus-visible:ring-offset-ink",
     "not-disabled:hover:border-white not-disabled:hover:bg-white/10 not-disabled:active:bg-white/15",

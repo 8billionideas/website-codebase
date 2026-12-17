@@ -98,7 +98,7 @@ export default function ParentTimeline() {
         id={`${baseId}-panel`}
         role="tabpanel"
         aria-labelledby={`${baseId}-stage-${selected}`}
-        className="mt-6 rounded-xl border-2 border-accent-on-dark/60 bg-white/[0.04] md:mt-8"
+        className="mt-6 rounded-xl border border-accent-on-dark/40 bg-white/[0.04] md:mt-8"
       >
         {/* Keyed, so each stage's description fades in. */}
         <div key={stage.title} className="px-6 py-5 transition-opacity duration-300 ease-out starting:opacity-0 motion-reduce:transition-none">
