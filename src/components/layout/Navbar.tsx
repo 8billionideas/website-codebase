@@ -9,6 +9,7 @@ import LoginModal from "@/components/layout/LoginModal";
 import DemoTrigger from "@/components/demo/DemoTrigger";
 import Logo from "@/components/layout/Logo";
 import AudienceSwitch from "@/components/layout/AudienceSwitch";
+import EnquireButton from "@/components/parents/EnquireButton";
 
 function ChevronIcon({ open }: { open: boolean }) {
   return (
@@ -221,7 +222,8 @@ function DemoButton({
 
 export default function Navbar() {
   const pathname = usePathname();
-  // Any /parents route shows the parent navigation (logo to /parents, no Login or Request a demo).
+  // Any /parents route shows the parent navigation: the logo to /parents, and "Enquire now" (the parent
+  // enquiry pop-up) instead of Login and Request a demo.
   const parents = isParentsPath(pathname);
   const items = parents ? parentNavItems : navItems;
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -304,6 +306,8 @@ export default function Navbar() {
               );
             })}
           </ul>
+
+          {parents && <EnquireButton />}
 
           {!parents && (
             <div className="flex items-center gap-6 text-body">
@@ -399,6 +403,17 @@ export default function Navbar() {
               );
             })}
           </ul>
+
+          {parents && (
+            <div className="mt-4 border-t border-surface pt-4">
+              {/* The mobile menu (and this button) closes first, so focus returns to the menu toggle. */}
+              <EnquireButton
+                className="w-full"
+                onBeforeOpen={closeMobile}
+                returnFocusTo={() => menuToggleRef.current}
+              />
+            </div>
+          )}
 
           {!parents && (
             <div className="mt-4 flex flex-col gap-4 border-t border-surface pt-4">

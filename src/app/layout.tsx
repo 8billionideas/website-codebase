@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import DemoModalProvider from "@/components/demo/DemoModalProvider";
+import ParentEnquiryProvider from "@/components/parents/ParentEnquiryProvider";
 import BookDemoSection from "@/components/shared/BookDemoSection";
 import HideOnRoutes from "@/components/shared/HideOnRoutes";
 import Script from "next/script";
@@ -20,7 +21,7 @@ const poppins = Poppins({
   display: "swap",
 });
 
-// Indexable by default; /minerva, /money-masters and /gec-academy set their own noindex. Each page
+// Indexable by default; /minerva, /money-masters, /gec-academy and /parents/about set their own noindex. Each page
 // sets its canonical path (relative to metadataBase).
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -49,18 +50,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CookieBanner />
         <GoogleAnalytics />
         <DemoModalProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          {/* /resources and /contact have their own closing sections instead; /money-masters, /minerva,
-              /roar, /cv-workshop, /gec-academy, /careers and the parent pages (/parents/…) end with
-              the footer. */}
-          <HideOnRoutes
-            routes={["/resources", "/contact", "/money-masters", "/minerva", "/roar", "/cv-workshop", "/gec-academy", "/careers"]}
-            prefixes={["/parents"]}
-          >
-            <BookDemoSection />
-          </HideOnRoutes>
-          <Footer />
+          {/* The parent side's "Enquire now" pop-up (its code loads only when first opened). */}
+          <ParentEnquiryProvider>
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            {/* /resources and /contact have their own closing sections instead; /money-masters, /minerva,
+                /roar, /cv-workshop, /gec-academy, /careers and the parent pages (/parents/…) end with
+                the footer. */}
+            <HideOnRoutes
+              routes={["/resources", "/contact", "/money-masters", "/minerva", "/roar", "/cv-workshop", "/gec-academy", "/careers"]}
+              prefixes={["/parents"]}
+            >
+              <BookDemoSection />
+            </HideOnRoutes>
+            <Footer />
+          </ParentEnquiryProvider>
         </DemoModalProvider>
       </body>
     </html>

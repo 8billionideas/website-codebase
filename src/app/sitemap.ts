@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 import { caseStudies } from "@/lib/case-studies";
 import { SITE_URL } from "@/lib/site-config";
 
-// Indexable pages only: not the noindex partner pages (/minerva, /money-masters, /gec-academy) or
-// the unlinked placeholder routes (/courses, /critical-curriculum, /delivery-support,
-// /find-out-more).
+// Indexable pages only: not the noindex partner pages (/minerva, /money-masters, /gec-academy), the
+// noindex parent pages (/parents/about, canonical /about; the hidden /parents/camps) or the unlinked
+// placeholder routes (/courses, /critical-curriculum, /delivery-support, /find-out-more).
 const PATHS = [
   "/",
   "/curriculum",
@@ -19,6 +19,10 @@ const PATHS = [
   "/roar",
   "/cv-workshop",
   "/privacy-policy",
+  "/parents",
+  "/parents/international-gcse",
+  "/parents/online-academy",
+  "/parents/contact",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

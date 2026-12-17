@@ -11,9 +11,6 @@ import { footerPartners, siteConfig, type SocialNetwork } from "@/lib/site-confi
 import { SHOW_MONEY_MASTERS } from "@/content/money-masters";
 import { isParentsPath } from "@/content/nav";
 
-// Partner pages not linked from the parent-facing side (/parents…), by the CEO's direction (December 2026).
-const HIDDEN_ON_PARENT_PAGES = ["/minerva", "/gec-academy"];
-
 const FOCUS_RING =
   "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink";
 const COLUMN_LINK = `text-[16px] text-white/90 transition-colors hover:text-accent xl:whitespace-nowrap ${FOCUS_RING}`;
@@ -62,14 +59,14 @@ export default function Footer() {
   const loginButtonRef = useRef<HTMLButtonElement>(null);
   const { email, phone, social, legal } = siteConfig;
   const parents = isParentsPath(usePathname() ?? "");
-  // Partners with a link, except Money Masters while it's offline (SHOW_MONEY_MASTERS), and without
-  // Minerva Virtual Academy and GEC Academy on the parent pages.
-  const partners = footerPartners.filter(
-    (partner): partner is { label: string; href: string } =>
-      Boolean(partner.href) &&
-      (SHOW_MONEY_MASTERS || partner.href !== "/money-masters") &&
-      !(parents && HIDDEN_ON_PARENT_PAGES.includes(partner.href ?? ""))
-  );
+  // Partners with a link, except Money Masters while it's offline (SHOW_MONEY_MASTERS). The parent
+  // pages (/parents…) link to no partner pages, so the Partnerships column isn't shown there.
+  const partners = parents
+    ? []
+    : footerPartners.filter(
+        (partner): partner is { label: string; href: string } =>
+          Boolean(partner.href) && (SHOW_MONEY_MASTERS || partner.href !== "/money-masters")
+      );
   const legalLinks = legal.filter((link): link is { label: string; url: string } => Boolean(link.url));
   const year = new Date().getFullYear();
 
@@ -135,20 +132,22 @@ export default function Footer() {
               <li><Link href="/resources#my-first-job-kit" className={COLUMN_LINK}>My First Job Kit</Link></li>
               <li><Link href="/cv-workshop" className={COLUMN_LINK}>First CV Workshop</Link></li>
             </FooterColumn>
-            <FooterColumn heading="Partnerships">
-              {partners.map((partner) => (
-                <li key={partner.label}>
-                  {partner.href.startsWith("/") ? (
-                    <Link href={partner.href} className={COLUMN_LINK}>{partner.label}</Link>
-                  ) : (
-                    <a href={partner.href} target="_blank" rel="noopener noreferrer" className={COLUMN_LINK}>
-                      {partner.label}
-                      <NewTabNote />
-                    </a>
-                  )}
-                </li>
-              ))}
-            </FooterColumn>
+            {partners.length > 0 && (
+              <FooterColumn heading="Partnerships">
+                {partners.map((partner) => (
+                  <li key={partner.label}>
+                    {partner.href.startsWith("/") ? (
+                      <Link href={partner.href} className={COLUMN_LINK}>{partner.label}</Link>
+                    ) : (
+                      <a href={partner.href} target="_blank" rel="noopener noreferrer" className={COLUMN_LINK}>
+                        {partner.label}
+                        <NewTabNote />
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </FooterColumn>
+            )}
             <FooterColumn heading="Company">
               <li><Link href="/about" className={COLUMN_LINK}>About us</Link></li>
               <li><Link href="/careers" className={COLUMN_LINK}>Careers</Link></li>

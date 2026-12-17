@@ -1,16 +1,33 @@
 import type { Metadata } from "next";
+import Container from "@/components/layout/Container";
+import ParentPageHero from "@/components/parents/ParentPageHero";
+import ParentEnquiryForm from "@/components/parents/ParentEnquiryForm";
+import { parentsContactPage } from "@/content/parents";
 
-// /parents/contact: kept (with its "Contact us" link in the parent nav) but blank for now – the parent
-// header, switch bar and footer around an empty, normally spaced page (Cam, December 2026). The shared
-// contact content (src/components/contact/ContactContent.tsx, with its pageName prop for HubSpot) stays
-// for later; /contact is unchanged. Not indexed; the canonical is /contact.
 export const metadata: Metadata = {
-  title: "Contact us | 8billionideas",
-  description: "Get in touch with the 8billionideas team about bringing future-focused learning to your school.",
-  alternates: { canonical: "/contact" },
-  robots: { index: false, follow: false },
+  title: parentsContactPage.metaTitle,
+  description: parentsContactPage.metaDescription,
+  alternates: { canonical: "/parents/contact" },
 };
 
+// /parents/contact: "Get in touch" with the parent enquiry form on the page (the same form as the
+// "Enquire now" pop-up; "Interested in" starts empty).
 export default function ParentsContactPage() {
-  return <div className="min-h-[50vh] bg-paper py-section" />;
+  return (
+    <div className="bg-paper">
+      <ParentPageHero
+        eyebrow={parentsContactPage.eyebrow}
+        headingStart={parentsContactPage.heading}
+        lead={parentsContactPage.lead}
+        enquire={false}
+      />
+      <section className="pt-content pb-section">
+        <Container>
+          <div className="max-w-[760px]">
+            <ParentEnquiryForm initialInterest="" pageName="Contact us" />
+          </div>
+        </Container>
+      </section>
+    </div>
+  );
 }

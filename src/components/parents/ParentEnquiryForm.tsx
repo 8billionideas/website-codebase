@@ -4,11 +4,15 @@ import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } fr
 import Link from "next/link";
 import { Check, ChevronDown } from "lucide-react";
 import Button from "@/components/ui/Button";
+import CountryCombobox from "@/components/parents/CountryCombobox";
 import { parentEnquiry, type ParentInterest } from "@/content/parents";
 import { isParentEnquiryConfigured, PARENT_ENQUIRY_FORM_ID, submitHubspotForm } from "@/lib/hubspot";
 import { trackEvent } from "@/lib/analytics";
+import { matchCountry } from "@/lib/countries";
 import {
+  emptyParentEnquiry,
   PARENT_ENQUIRY_GA,
+  parentEnquiryConsent,
   parentEnquiryFields,
   parentEnquiryPageName,
   parentInterestForGa,
@@ -16,33 +20,36 @@ import {
 } from "@/lib/parent-enquiry";
 import { siteConfig } from "@/lib/site-config";
 
-// The parent enquiry form in the /parents map pop-up (RegionEnquirySection): validation, styling and
-// sending as the /contact form (src/components/contact/ContactSection.tsx) – errors on blur and on
-// submit, focus on the first invalid field, a hidden honeypot, then the shared HubSpot helper.
-// The fields and message lines are set in src/lib/parent-enquiry.ts.
+// The parent enquiry form: in the pop-up from every "Enquire now" button (ParentEnquiryProvider) and
+// inline on /parents/contact. Validation, styling and sending as the /contact form
+// (src/components/contact/ContactSection.tsx) – errors on blur and on submit, focus on the first
+// invalid field, a hidden honeypot, then the shared HubSpot helper. The HubSpot fields and message
+// lines are set in src/lib/parent-enquiry.ts.
 
-type Field = keyof ParentEnquiryValues;
-export type ParentEnquiryStatus = "idle" | "submitting" | "error" | "success";
+type TextField = "firstName" | "lastName" | "email" | "phone" | "childAge" | "yearGroup";
+type Field = Exclude<keyof ParentEnquiryValues, "optIn">;
 type Errors = Partial<Record<Field, string>>;
+type Status = "idle" | "submitting" | "error" | "success";
 
-export const emptyParentEnquiry = (interest: ParentInterest): ParentEnquiryValues => ({
-  firstName: "",
-  lastName: "",
-  email: "",
-  phone: "",
-  country: "",
-  childAge: "",
-  interest,
-  message: "",
-});
-
-const REQUIRED: Field[] = ["firstName", "lastName", "email", "country", "childAge", "interest"];
-const ORDER: Field[] = ["firstName", "lastName", "email", "phone", "country", "childAge", "interest", "message"];
+const REQUIRED: Field[] = ["firstName", "lastName", "email", "country", "childAge", "schooling", "interest"];
+const ORDER: Field[] = [
+  "firstName",
+  "lastName",
+  "email",
+  "phone",
+  "country",
+  "childAge",
+  "yearGroup",
+  "schooling",
+  "interest",
+  "message",
+];
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function validate(field: Field, value: string): string | undefined {
   const v = value.trim();
   if (field === "email") return EMAIL_PATTERN.test(v) ? undefined : parentEnquiry.errors.email;
+  if (field === "country") return matchCountry(v) ? undefined : parentEnquiry.errors.country;
   if (!REQUIRED.includes(field)) return undefined;
   return v ? undefined : parentEnquiry.errors[field as keyof typeof parentEnquiry.errors];
 }
@@ -50,44 +57,41 @@ function validate(field: Field, value: string): string | undefined {
 const CONTROL =
   "w-full rounded-lg border bg-white px-4 text-[16px] text-ink outline-none transition-[border-color,box-shadow] placeholder:text-ink/45 focus:border-accent focus:ring-[3px] focus:ring-accent/20";
 const ERROR_TEXT = "mt-1.5 text-[13px] text-[#B42318]";
-
+const CONTACT_EMAIL = siteConfig.email;
 const PRIVACY_URL = siteConfig.legal.find((link) => link.label === "Privacy Policy")?.url ?? "/privacy-policy";
+
+function RequiredMark({ required }: { required: boolean }) {
+  return required ? (
+    <span className="text-accent" aria-hidden="true">
+      *
+    </span>
+  ) : (
+    <span className="font-normal text-ink/55">{parentEnquiry.optional}</span>
+  );
+}
 
 function Label({ htmlFor, required, children }: { htmlFor: string; required: boolean; children: ReactNode }) {
   return (
     <label htmlFor={htmlFor} className="block text-[15px] font-medium text-ink">
-      {children}{" "}
-      {required ? (
-        <span className="text-accent" aria-hidden="true">
-          *
-        </span>
-      ) : (
-        <span className="font-normal text-ink/55">{parentEnquiry.optional}</span>
-      )}
+      {children} <RequiredMark required={required} />
     </label>
   );
 }
 
 export default function ParentEnquiryForm({
-  regionLabel,
-  values,
-  setValues,
-  status,
-  setStatus,
-  submittedName,
-  setSubmittedName,
+  initialInterest,
+  pageName,
 }: {
-  regionLabel: string;
-  values: ParentEnquiryValues;
-  setValues: (update: (prev: ParentEnquiryValues) => ParentEnquiryValues) => void;
-  status: ParentEnquiryStatus;
-  setStatus: (status: ParentEnquiryStatus) => void;
-  submittedName: string;
-  setSubmittedName: (name: string) => void;
+  initialInterest: ParentInterest | "";
+  // The page it's sent from, for HubSpot ("Parents – Home enquiry").
+  pageName: string;
 }) {
   const uid = useId();
   const id = (name: string) => `${uid}-${name}`;
+  const [values, setValues] = useState<ParentEnquiryValues>(() => emptyParentEnquiry(initialInterest));
   const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState<Status>("idle");
+  const [submittedName, setSubmittedName] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
   const successRef = useRef<HTMLParagraphElement>(null);
@@ -102,11 +106,12 @@ export default function ParentEnquiryForm({
   }
 
   const checkField = (field: Field, value: string) => setErrors((prev) => ({ ...prev, [field]: validate(field, value) }));
-  const describedBy = (field: Field) => (errors[field] ? id(`${field}-error`) : undefined);
+  const errorId = (field: Field) => id(`${field}-error`);
+  const describedBy = (field: Field) => (errors[field] ? errorId(field) : undefined);
   const borderFor = (field: Field) => (errors[field] ? "border-[#B42318]" : "border-ink/15");
   const errorText = (field: Field) =>
     errors[field] ? (
-      <p id={id(`${field}-error`)} className={ERROR_TEXT}>
+      <p id={errorId(field)} className={ERROR_TEXT}>
         {errors[field]}
       </p>
     ) : null;
@@ -133,13 +138,14 @@ export default function ParentEnquiryForm({
     }
 
     const interest = values.interest;
+    const country = matchCountry(values.country) ?? values.country.trim();
     setStatus("submitting");
     try {
       const ok = await submitHubspotForm(
         PARENT_ENQUIRY_FORM_ID,
-        parentEnquiryFields({ ...values, interest }, regionLabel),
-        undefined,
-        { pageName: parentEnquiryPageName(interest) }
+        parentEnquiryFields({ ...values, country, interest }),
+        parentEnquiryConsent(values.optIn),
+        { pageName: parentEnquiryPageName(pageName) }
       );
       if (!ok) throw new Error("HubSpot rejected the submission");
       trackEvent("generate_lead", { ...PARENT_ENQUIRY_GA, interest: parentInterestForGa(interest) });
@@ -150,10 +156,7 @@ export default function ParentEnquiryForm({
     }
   }
 
-  function textField(
-    field: Exclude<Field, "interest" | "message">,
-    options: { type?: string; autoComplete: string; wide?: boolean }
-  ) {
+  function textField(field: TextField, options: { type?: string; autoComplete: string; inputMode?: "tel"; wide?: boolean }) {
     const required = REQUIRED.includes(field);
     return (
       <div className={options.wide ? "sm:col-span-2" : ""}>
@@ -165,6 +168,7 @@ export default function ParentEnquiryForm({
           data-field={field}
           name={field}
           type={options.type ?? "text"}
+          inputMode={options.inputMode}
           autoComplete={options.autoComplete}
           required={required}
           aria-invalid={errors[field] ? true : undefined}
@@ -202,9 +206,56 @@ export default function ParentEnquiryForm({
         {textField("firstName", { autoComplete: "given-name" })}
         {textField("lastName", { autoComplete: "family-name" })}
         {textField("email", { type: "email", autoComplete: "email" })}
-        {textField("phone", { type: "tel", autoComplete: "tel" })}
-        {textField("country", { autoComplete: "country-name" })}
+        {textField("phone", { type: "tel", autoComplete: "tel", inputMode: "tel" })}
+
+        <div>
+          <Label htmlFor={id("country")} required>
+            {parentEnquiry.labels.country}
+          </Label>
+          <div className="mt-2">
+            <CountryCombobox
+              id={id("country")}
+              value={values.country}
+              onChange={(value) => setValue("country", value)}
+              onBlur={(value) => checkField("country", value)}
+              invalid={Boolean(errors.country)}
+              describedBy={describedBy("country")}
+              placeholder={parentEnquiry.countryPlaceholder}
+              noMatch={parentEnquiry.countryNoMatch}
+              className={`h-[52px] ${CONTROL} ${borderFor("country")}`}
+            />
+          </div>
+          {errorText("country")}
+        </div>
         {textField("childAge", { autoComplete: "off" })}
+        {textField("yearGroup", { autoComplete: "off", wide: true })}
+
+        <fieldset className="sm:col-span-2" aria-describedby={describedBy("schooling")}>
+          <legend className="text-[15px] font-medium text-ink">
+            {parentEnquiry.labels.schooling} <RequiredMark required />
+          </legend>
+          <div className="mt-2 flex flex-wrap gap-2.5">
+            {parentEnquiry.schoolingOptions.map((option, index) => (
+              <label
+                key={option}
+                className={`flex min-h-12 cursor-pointer items-center gap-2.5 rounded-lg border bg-white px-4 text-[15px] text-ink transition-colors has-[:checked]:border-accent has-[:checked]:bg-accent/[0.08] has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-accent/30 ${borderFor("schooling")}`}
+              >
+                <input
+                  type="radio"
+                  name={id("schooling")}
+                  value={option}
+                  required
+                  data-field={index === 0 ? "schooling" : undefined}
+                  checked={values.schooling === option}
+                  onChange={() => setValue("schooling", option)}
+                  className="h-4 w-4 cursor-pointer accent-[#16213D] focus-visible:outline-none"
+                />
+                {option}
+              </label>
+            ))}
+          </div>
+          {errorText("schooling")}
+        </fieldset>
 
         <div className="sm:col-span-2">
           <Label htmlFor={id("interest")} required>
@@ -221,10 +272,15 @@ export default function ParentEnquiryForm({
               value={values.interest}
               onChange={(e) => setValue("interest", e.target.value)}
               onBlur={(e) => checkField("interest", e.currentTarget.value)}
-              className={`h-[52px] cursor-pointer appearance-none pr-11 ${CONTROL} ${borderFor("interest")}`}
+              className={`h-[52px] cursor-pointer appearance-none pr-11 ${CONTROL} ${borderFor("interest")} ${
+                values.interest ? "" : "text-ink/55"
+              }`}
             >
+              <option value="" disabled>
+                {parentEnquiry.choose}
+              </option>
               {(Object.keys(parentEnquiry.interests) as ParentInterest[]).map((interest) => (
-                <option key={interest} value={interest}>
+                <option key={interest} value={interest} className="text-ink">
                   {parentEnquiry.interests[interest]}
                 </option>
               ))}
@@ -254,9 +310,31 @@ export default function ParentEnquiryForm({
         </div>
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 text-[14px] leading-[1.6] text-ink/70">
+      <div className="mt-6 flex flex-col gap-4 text-[14px] leading-[1.6] text-ink/70">
+        {/* The marketing checkbox: optional and unticked. */}
+        <label className="flex cursor-pointer items-start gap-3">
+          <span className="relative mt-px flex h-5 w-5 shrink-0">
+            <input
+              type="checkbox"
+              name="optIn"
+              checked={values.optIn}
+              onChange={(e) => setValues((prev) => ({ ...prev, optIn: e.target.checked }))}
+              className="peer h-5 w-5 cursor-pointer appearance-none rounded border border-ink/30 bg-white transition-colors checked:border-accent checked:bg-accent focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent/40"
+            />
+            <Check
+              className="pointer-events-none absolute inset-0 m-auto hidden h-3.5 w-3.5 text-ink peer-checked:block"
+              strokeWidth={2}
+              aria-hidden="true"
+            />
+          </span>
+          <span>{parentEnquiry.optIn}</span>
+        </label>
         <p>
-          {parentEnquiry.privacy}{" "}
+          {parentEnquiry.unsubscribe}{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-ink underline underline-offset-2">
+            {CONTACT_EMAIL}
+          </a>
+          . {parentEnquiry.privacy}{" "}
           <Link href={PRIVACY_URL} className="font-medium text-ink underline underline-offset-2">
             {parentEnquiry.privacyLink}
           </Link>
