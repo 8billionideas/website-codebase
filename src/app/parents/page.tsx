@@ -29,6 +29,7 @@ export default function ParentsPage() {
         headingItalic={hero.headingItalic}
         lead={hero.lead}
         secondary={hero.secondaryCta}
+        image={hero.image}
       />
 
       {/* Trust strip: one row from 768px (thin dividers between), stacked below. */}

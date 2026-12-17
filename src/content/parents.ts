@@ -121,6 +121,11 @@ export const parentsHome = {
     lead: "8billionideas helps families access the International GCSE Global Skills Projects and flexible online learning from home, through our virtual school partners.",
     primaryCta: ENQUIRE_NOW,
     secondaryCta: { label: "Explore the International GCSE", href: "/parents/international-gcse" },
+    // The hero's background image (from ~/Downloads, December 2026). Swap the path and alt here.
+    image: {
+      src: "/images/parents/parents-hero.webp",
+      alt: "A student smiling while learning on a laptop at home, with a model wind turbine and notebooks on the desk.",
+    },
   },
   // The approved headline figures, written as in sentences.
   trust: [
