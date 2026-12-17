@@ -1,11 +1,11 @@
-// The parent-facing side: the homepage, the International GCSE and Online Academy pages, the contact
+// The parent-facing side, "Families" (/families, December 2026): the homepage, the International GCSE and Online Academy pages, the contact
 // page, the shared enquiry pop-up and its HubSpot payload, the country list, the parent nav and
 // switch, SEO, and the content rules (no partner names, prices or unconfirmed claims).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { registerHooks } from "node:module";
-import * as parents from "../src/content/parents.ts";
+import * as parents from "../src/content/families.ts";
 import * as nav from "../src/content/nav.ts";
 
 // So modules importing "@/…" load here as they do in Next.
@@ -31,10 +31,10 @@ const code = (path) =>
     .join("\n");
 
 const PARENT_PAGES = [
-  "src/app/parents/page.tsx",
-  "src/app/parents/international-gcse/page.tsx",
-  "src/app/parents/online-academy/page.tsx",
-  "src/app/parents/contact/page.tsx",
+  "src/app/families/page.tsx",
+  "src/app/families/international-gcse/page.tsx",
+  "src/app/families/online-academy/page.tsx",
+  "src/app/families/contact/page.tsx",
 ];
 const PARENT_COMPONENTS = [
   "src/components/parents/ParentPageHero.tsx",
@@ -83,20 +83,20 @@ test("parent navigation: four links, Enquire now on the right and in the mobile 
   assert.deepEqual(
     nav.parentNavItems.map((item) => [item.label, item.href]),
     [
-      ["International GCSE", "/parents/international-gcse"],
-      ["Online Academy", "/parents/online-academy"],
-      ["About us", "/parents/about"],
-      ["Contact us", "/parents/contact"],
+      ["International GCSE", "/families/international-gcse"],
+      ["Online Academy", "/families/online-academy"],
+      ["About us", "/families/about"],
+      ["Contact us", "/families/contact"],
     ]
   );
   assert.deepEqual(nav.audienceSwitch.schools, { label: "For schools", href: "/" });
-  assert.deepEqual(nav.audienceSwitch.parents, { label: "For parents", href: "/parents" });
-  for (const path of ["/parents", "/parents/online-academy", "/parents/camps"]) assert.ok(nav.isParentsPath(path), path);
-  for (const path of ["/", "/parentsx", "/about", "/minerva"]) assert.ok(!nav.isParentsPath(path), path);
+  assert.deepEqual(nav.audienceSwitch.parents, { label: "For families", href: "/families" });
+  for (const path of ["/families", "/families/online-academy", "/families/camps"]) assert.ok(nav.isParentsPath(path), path);
+  for (const path of ["/", "/familiesx", "/about", "/minerva"]) assert.ok(!nav.isParentsPath(path), path);
   const navbar = read("src/components/layout/Navbar.tsx");
   assert.match(navbar, /<AudienceSwitch parents=\{parents\} \/>/);
   assert.match(navbar, /const items = parents \? parentNavItems : navItems;/);
-  assert.match(navbar, /href=\{parents \? "\/parents" : "\/"\}/);
+  assert.match(navbar, /href=\{parents \? "\/families" : "\/"\}/);
   assert.match(navbar, /\{parents && <EnquireButton \/>\}/);
   assert.match(navbar, /<EnquireButton\s+className="w-full"\s+onBeforeOpen=\{closeMobile\}\s+returnFocusTo=\{\(\) => menuToggleRef\.current\}/);
   // Login and Request a demo stay schools-only.
@@ -122,14 +122,15 @@ test("one shared enquiry pop-up: the root layout's provider, loaded on first use
 });
 
 test("Interested in is set by the page; HubSpot's page name says where it was sent from", () => {
-  assert.deepEqual(parents.parentEnquiryPage("/parents/international-gcse"), { name: "International GCSE", interest: "international-gcse" });
-  assert.deepEqual(parents.parentEnquiryPage("/parents/online-academy"), { name: "Online Academy", interest: "online-academy" });
-  assert.deepEqual(parents.parentEnquiryPage("/parents"), { name: "Home", interest: "" });
-  assert.deepEqual(parents.parentEnquiryPage("/parents/about"), { name: "About us", interest: "" });
-  assert.deepEqual(parents.parentEnquiryPage("/parents/contact"), { name: "Contact us", interest: "" });
-  assert.equal(enquiry.parentEnquiryPageName("International GCSE"), "Parents – International GCSE enquiry");
-  assert.equal(enquiry.parentEnquiryPageName("Home"), "Parents – Home enquiry");
-  assert.match(read("src/app/parents/contact/page.tsx"), /<ParentEnquiryForm initialInterest="" pageName="Contact us" \/>/);
+  assert.deepEqual(parents.parentEnquiryPage("/families/international-gcse"), { name: "International GCSE", interest: "international-gcse" });
+  assert.deepEqual(parents.parentEnquiryPage("/families/online-academy"), { name: "Online Academy", interest: "online-academy" });
+  assert.deepEqual(parents.parentEnquiryPage("/families"), { name: "Home", interest: "" });
+  assert.deepEqual(parents.parentEnquiryPage("/families/about"), { name: "About us", interest: "" });
+  assert.deepEqual(parents.parentEnquiryPage("/families/contact"), { name: "Contact us", interest: "" });
+  assert.equal(enquiry.parentEnquiryPageName("International GCSE"), "Families – International GCSE enquiry");
+  assert.equal(enquiry.parentEnquiryPageName("Home"), "Families – Home enquiry");
+  assert.deepEqual(parents.parentEnquiryPage("/families/unknown"), { name: "Families", interest: "" });
+  assert.match(read("src/app/families/contact/page.tsx"), /<ParentEnquiryForm initialInterest="" pageName="Contact us" \/>/);
 });
 
 test("the enquiry form: fields, labels, required ones and options", () => {
@@ -237,12 +238,12 @@ test("the HubSpot payload: Contact form for now, help topic from its own options
 });
 
 test("SEO: the homepage, both pages and contact are indexable with their own titles, in the sitemap", () => {
-  assert.doesNotMatch(read("src/app/parents/layout.tsx"), /robots:/);
+  assert.doesNotMatch(read("src/app/families/layout.tsx"), /robots:/);
   const canonicals = {
-    "src/app/parents/page.tsx": "/parents",
-    "src/app/parents/international-gcse/page.tsx": "/parents/international-gcse",
-    "src/app/parents/online-academy/page.tsx": "/parents/online-academy",
-    "src/app/parents/contact/page.tsx": "/parents/contact",
+    "src/app/families/page.tsx": "/families",
+    "src/app/families/international-gcse/page.tsx": "/families/international-gcse",
+    "src/app/families/online-academy/page.tsx": "/families/online-academy",
+    "src/app/families/contact/page.tsx": "/families/contact",
   };
   for (const [page, canonical] of Object.entries(canonicals)) {
     const source = read(page);
@@ -254,13 +255,13 @@ test("SEO: the homepage, both pages and contact are indexable with their own tit
     (page) => page.metaTitle
   );
   assert.equal(new Set(titles).size, 4);
-  // /parents/about keeps its canonical to /about; camps stays hidden and noindex.
-  assert.match(read("src/app/parents/about/page.tsx"), /alternates: \{ canonical: "\/about" \}/);
-  assert.match(read("src/app/parents/camps/page.tsx"), /robots: \{ index: false, follow: false \}/);
+  // /families/about keeps its canonical to /about; camps stays hidden and noindex.
+  assert.match(read("src/app/families/about/page.tsx"), /alternates: \{ canonical: "\/about" \}/);
+  assert.match(read("src/app/families/camps/page.tsx"), /robots: \{ index: false, follow: false \}/);
   const sitemap = read("src/app/sitemap.ts");
   for (const path of Object.values(canonicals)) assert.ok(sitemap.includes(`"${path}",`), path);
-  assert.doesNotMatch(sitemap, /"\/parents\/(about|camps)"/);
-  assert.match(read("src/app/layout.tsx"), /prefixes=\{\["\/parents"\]\}/);
+  assert.doesNotMatch(sitemap, /"\/families\/(about|camps)"/);
+  assert.match(read("src/app/layout.tsx"), /prefixes=\{\["\/families"\]\}/);
 });
 
 test("footer and links: no Minerva or GEC anywhere; no partner pages on the parent side; the pages kept noindex", () => {
@@ -288,7 +289,7 @@ test("footer and links: no Minerva or GEC anywhere; no partner pages on the pare
   assert.doesNotMatch(read("src/app/sitemap.ts"), /"\/(minerva|gec-academy)"/);
 });
 
-test("content rules: no partner names, prices, codes, unconfirmed claims or testimonials on /parents", () => {
+test("content rules: no partner names, prices, codes, unconfirmed claims or testimonials on /families", () => {
   const banned =
     /minerva|\bmva\b|\bgec\b|typeform|canvas|SIB25|sibling|discount|normally costs|first global|1,000\+|IEPQ|Sarah M|camp|safeguard|24\/7|experienced teachers|\blive (online|sessions?|lessons?|class)/i;
   assert.doesNotMatch(parentCopy(), banned);
@@ -330,10 +331,10 @@ const sectionOrder = (page, names) => {
 };
 const THREE_PAGES = PARENT_PAGES.slice(0, 3);
 
-test("parent pages are their own: set images only (the /parents and GCSE heroes, the GCSE page), no school sections, no How it works band", () => {
+test("parent pages are their own: set images only (the /families and GCSE heroes, the GCSE page), no school sections, no How it works band", () => {
   for (const file of [...THREE_PAGES, ...PARENT_COMPONENTS]) {
     const source = code(file);
-    if (!["src/app/parents/international-gcse/page.tsx", "src/components/parents/ParentPageHero.tsx"].includes(file)) {
+    if (!["src/app/families/international-gcse/page.tsx", "src/components/parents/ParentPageHero.tsx"].includes(file)) {
       assert.doesNotMatch(source, /next\/image|<img\b|<Image\b/, file);
     }
     assert.doesNotMatch(
@@ -358,11 +359,11 @@ test("parent pages are their own: set images only (the /parents and GCSE heroes,
   assert.equal(parents.parentsGcsePage.why.image.src, "/images/curriculum/implementation-support.webp");
   assert.ok(exists("public" + parents.parentsGcsePage.why.image.src));
   assert.match(read("src/components/curriculum/ImplementationSupportSection.tsx"), /implementation-support\.webp/);
-  // The /parents and /parents/international-gcse heroes' background images, their paths, alt text and
+  // The /families and /families/international-gcse heroes' background images, their paths, alt text and
   // crops in parents.ts; the Online Academy hero has an empty slot (null: the violet shape) for now.
   const heroImages = [
-    ["src/app/parents/page.tsx", parents.parentsHome.hero.image, "/images/parents/parents-hero.webp", "A student smiling while learning on a laptop at home, with a model wind turbine and notebooks on the desk."],
-    ["src/app/parents/international-gcse/page.tsx", parents.parentsGcsePage.hero.image, "/images/parents/parents-gcse-hero.webp", "A student concentrating as he writes in a notebook, with a laptop and books on the desk."],
+    ["src/app/families/page.tsx", parents.parentsHome.hero.image, "/images/parents/parents-hero.webp", "A student smiling while learning on a laptop at home, with a model wind turbine and notebooks on the desk."],
+    ["src/app/families/international-gcse/page.tsx", parents.parentsGcsePage.hero.image, "/images/parents/parents-gcse-hero.webp", "A student concentrating as he writes in a notebook, with a laptop and books on the desk."],
   ];
   for (const [page, image, src, alt] of heroImages) {
     assert.equal(image.src, src);
@@ -391,7 +392,7 @@ test("parent colour: violet in one theme block, the schools side green", () => {
   assert.doesNotMatch(read("src/components/layout/Logo.tsx"), /fill="#26C794"/);
   // The schools defaults.
   assert.match(css, /--color-accent: #21d199;[\s\S]*--color-on-accent: #16213d;[\s\S]*--color-accent-on-dark: #21d199;/);
-  assert.match(read("src/app/parents/layout.tsx"), /data-theme="parents"/);
+  assert.match(read("src/app/families/layout.tsx"), /data-theme="parents"/);
   assert.match(read("src/components/ui/Button.tsx"), /bg-accent text-on-accent/);
   assert.match(read("src/components/layout/AudienceSwitch.tsx"), /bg-accent font-medium text-on-accent/);
   // No hard-coded greens on the parent side; navy sections use the on-dark accent.
@@ -399,7 +400,7 @@ test("parent colour: violet in one theme block, the schools side green", () => {
   assert.match(read("src/components/parents/ParentSectionHeading.tsx"), /dark \? "text-accent-on-dark" : "text-accent"/);
 });
 
-test("eight learning areas: the logo's dots on /parents, tiles that open a panel on /parents/online-academy", () => {
+test("eight learning areas: the logo's dots on /families, tiles that open a panel on /families/online-academy", () => {
   const areas = parents.parentLearningAreas;
   assert.equal(areas.eyebrow, "WHAT YOUR CHILD CAN EXPLORE");
   assert.equal(`${areas.headingStart} ${areas.headingItalic}`, "Eight learning areas to explore");
@@ -429,8 +430,8 @@ test("eight learning areas: the logo's dots on /parents, tiles that open a panel
   assert.equal(areas.areas[3].detail, "Focus, routines, sleep and nutrition – the habits behind doing their best.");
   assert.deepEqual(areas.areas[1].skills, ["Communication", "Collaboration", "Decision-making"]);
   // The homepage has the logo's dots beside a panel; the Online Academy page has the tiles.
-  assert.match(read("src/app/parents/page.tsx"), /<ParentLearningAreas tone="mint" variant="dots" \/>/);
-  assert.match(read("src/app/parents/online-academy/page.tsx"), /<ParentLearningAreas tone="paper" variant="tiles" \/>/);
+  assert.match(read("src/app/families/page.tsx"), /<ParentLearningAreas tone="mint" variant="dots" \/>/);
+  assert.match(read("src/app/families/online-academy/page.tsx"), /<ParentLearningAreas tone="paper" variant="tiles" \/>/);
   assert.ok(!exists("src/components/parents/ParentLearningAreaWheel.tsx"));
   const dots = read("src/components/parents/ParentLearningAreaDots.tsx");
   // The logo mark's arrangement: two on top, four across the middle, two below on the right.
@@ -445,21 +446,23 @@ test("eight learning areas: the logo's dots on /parents, tiles that open a panel
   assert.match(tiles, /useState\(0\)/);
 });
 
-test("/parents: hero, our mission, International GCSE, Online Academy, eight skills", () => {
+test("/families: hero, our mission, International GCSE, Online Academy, eight skills", () => {
   const { hero, gcse, onlineAcademy } = parents.parentsHome;
-  assert.equal(hero.eyebrow, "FOR PARENTS");
+  assert.equal(hero.eyebrow, "FOR FAMILIES");
+  assert.equal(parents.parentsHome.metaTitle, "Learning that prepares your child for life | 8billionideas for families");
+  assert.equal(parents.parentsContactPage.metaTitle, "Contact us | 8billionideas for families");
   assert.equal(`${hero.headingStart} ${hero.headingItalic}`, "Learning that prepares your child for life – wherever you are");
   assert.equal(
     hero.lead,
     "Help your child build the skills, confidence and qualifications they need for the future – with flexible online learning and an internationally recognised qualification they can take from home."
   );
-  assert.deepEqual(hero.secondaryCta, { label: "Explore the International GCSE", href: "/parents/international-gcse" });
+  assert.deepEqual(hero.secondaryCta, { label: "Explore the International GCSE", href: "/families/international-gcse" });
   // Our mission (from /about, word for word) in place of the trust strip, December 2026: a slim
   // two-column transition section – the eyebrow on the left, the line on the right with a thin violet rule
   // beside it and its final phrase in italic violet; paper, no box or dividers, less padding than the
   // sections around it. No logo mark, not centred.
   assert.equal(parents.parentsHome.trust, undefined);
-  const home = read("src/app/parents/page.tsx");
+  const home = read("src/app/families/page.tsx");
   assert.match(home, /\{aboutMission\.headingStart\} \{aboutMission\.headingItalic\}\{" "\}\s*<em className="text-accent">\{missionEnd\}<\/em>\./);
   assert.match(home, /const missionEnd = aboutMission\.headingEnd\.replace\(\/\\\.\$\/, ""\);/);
   assert.match(home, /<section className="bg-paper py-content" aria-labelledby="our-mission">\s*<Container>\s*<div className="grid grid-cols-1 gap-eyebrow md:grid-cols-4 md:gap-8">/);
@@ -477,7 +480,7 @@ test("/parents: hero, our mission, International GCSE, Online Academy, eight ski
   assert.doesNotMatch(home, /size="large"/);
   assert.equal(`${gcse.headingStart} ${gcse.headingItalic}`, "A qualification your child can take, even if their school doesn’t offer it");
   assert.deepEqual(gcse.facts, ["Developed and awarded by OxfordAQA", "Two practical projects over two years", "Studied from home", "No exams"]);
-  assert.equal(gcse.cta.href, "/parents/international-gcse");
+  assert.equal(gcse.cta.href, "/families/international-gcse");
   assert.equal(`${onlineAcademy.headingStart} ${onlineAcademy.headingItalic}`, "Online learning that fits around family life");
   assert.deepEqual(onlineAcademy.cards.map((card) => card.title), [
     "Learn from anywhere",
@@ -485,7 +488,7 @@ test("/parents: hero, our mission, International GCSE, Online Academy, eight ski
     "Support along the way",
     "A route to a qualification",
   ]);
-  assert.equal(onlineAcademy.cta.href, "/parents/online-academy");
+  assert.equal(onlineAcademy.cta.href, "/families/online-academy");
   const skills = parents.parentSkills;
   assert.equal(`${skills.headingStart} ${skills.headingItalic}`, "Eight skills your child will build");
   assert.deepEqual(skills.skills.map((skill) => skill.title), [
@@ -516,14 +519,14 @@ test("/parents: hero, our mission, International GCSE, Online Academy, eight ski
   assert.match(card, /col-start-1 row-start-1/);
   assert.match(card, /motion-reduce:/);
   assert.match(read("src/components/parents/ParentSkills.tsx"), /<ParentSkillCard/);
-  sectionOrder("src/app/parents/page.tsx", ["<ParentPageHero", "aboutMission.eyebrow", "{gcse.facts.map", "<ParentCards", "<ParentLearningAreas", "<ParentSkills", "<ParentEnquiryBand"]);
+  sectionOrder("src/app/families/page.tsx", ["<ParentPageHero", "aboutMission.eyebrow", "{gcse.facts.map", "<ParentCards", "<ParentLearningAreas", "<ParentSkills", "<ParentEnquiryBand"]);
 });
 
-test("/parents/international-gcse: studying from home first, why it matters with its image, the projects, theme tabs, the assessment bar", () => {
+test("/families/international-gcse: studying from home first, why it matters with its image, the projects, theme tabs, the assessment bar", () => {
   const page = parents.parentsGcsePage;
   assert.equal(`${page.hero.headingStart} ${page.hero.headingItalic}`, "The International GCSE your child can take from home");
   assert.equal(page.hero.secondaryCta.href, "#how-the-qualification-works");
-  assert.match(read("src/app/parents/international-gcse/page.tsx"), /id=\{qualification\.id\}/);
+  assert.match(read("src/app/families/international-gcse/page.tsx"), /id=\{qualification\.id\}/);
   assert.deepEqual(page.why.cards.map((card) => card.title), ["Internationally recognised", "Real issues, real projects", "Skills that last", "Available wherever you live"]);
   assert.equal(page.why.cards[1].text, "Your child explores issues that matter to them through two practical projects.");
   // /qualifications' approved wording.
@@ -538,7 +541,7 @@ test("/parents/international-gcse: studying from home first, why it matters with
   assert.deepEqual(page.assessed.parts.map((part) => part.weighting), [60, 40]);
   for (const part of page.assessed.parts) assert.ok(qualifications.includes(part.text), part.title);
   assert.ok(qualifications.includes(`weighting: "${page.assessed.parts[0].weighting}%"`));
-  const gcsePage = read("src/app/parents/international-gcse/page.tsx");
+  const gcsePage = read("src/app/families/international-gcse/page.tsx");
   assert.match(gcsePage, /role="img"/);
   // The themes: tabs (/qualifications' names and example research questions), the first selected.
   assert.match(gcsePage, /<ParentThemeTabs/);
@@ -549,7 +552,7 @@ test("/parents/international-gcse: studying from home first, why it matters with
   }
   assert.ok(!exists("src/components/parents/ParentThemeCards.tsx"));
   // The order, top to bottom (the FAQs shown again, December 2026).
-  sectionOrder("src/app/parents/international-gcse/page.tsx", [
+  sectionOrder("src/app/families/international-gcse/page.tsx", [
     "<ParentPageHero",
     "fromHome.headingStart",
     "why.headingStart",
@@ -595,12 +598,12 @@ test("/parents/international-gcse: studying from home first, why it matters with
   );
 });
 
-test("/parents/online-academy: who it's for, how learning works, eight skills, a route to a qualification, FAQs", () => {
+test("/families/online-academy: who it's for, how learning works, eight skills, a route to a qualification, FAQs", () => {
   const page = parents.parentsOnlineAcademyPage;
   assert.equal(`${page.hero.headingStart} ${page.hero.headingItalic}`, "Online learning that fits around your family");
   assert.equal(page.hero.secondaryCta.href, "#how-learning-works");
   assert.equal(page.hero.image, null);
-  assert.match(read("src/app/parents/online-academy/page.tsx"), /image=\{hero\.image\}/);
+  assert.match(read("src/app/families/online-academy/page.tsx"), /image=\{hero\.image\}/);
   assert.deepEqual(page.whoFor.cards.map((card) => card.title), [
     "Families who want flexibility",
     "Children ready for more",
@@ -609,7 +612,7 @@ test("/parents/online-academy: who it's for, how learning works, eight skills, a
   ]);
   assert.deepEqual(page.howLearning.steps.map((step) => step.title), ["Online sessions", "Projects and challenges", "Support and feedback"]);
   for (const item of [...page.whoFor.cards, ...page.howLearning.steps]) assert.equal(item.text.split(". ").length, 2, item.title);
-  assert.equal(page.qualification.cta.href, "/parents/international-gcse");
+  assert.equal(page.qualification.cta.href, "/families/international-gcse");
   // The progression timeline (DRAFT – confirm with the team): four stages, no closing line.
   assert.deepEqual(page.qualification.timeline.map((stage) => `${stage.ages} – ${stage.title}`), [
     "Ages 5–11 – Online Academy: Critical Curriculum",
@@ -623,7 +626,7 @@ test("/parents/online-academy: who it's for, how learning works, eight skills, a
     assert.match(timeline, pattern);
   }
   // The step numbers are small labels; the headings lead.
-  assert.match(read("src/app/parents/online-academy/page.tsx"), /text-\[12px\] font-medium uppercase tracking-\[0\.25em\] text-accent-strong/);
+  assert.match(read("src/app/families/online-academy/page.tsx"), /text-\[12px\] font-medium uppercase tracking-\[0\.25em\] text-accent-strong/);
   assert.deepEqual(page.faq.items.map((item) => item.question), [
     "What ages is it for?",
     "What will my child learn?",
@@ -635,16 +638,16 @@ test("/parents/online-academy: who it's for, how learning works, eight skills, a
     "What happens after we enquire?",
     "How do we get started?",
   ]);
-  sectionOrder("src/app/parents/online-academy/page.tsx", ["<ParentPageHero", "whoFor.cards", "howLearning.steps", "<ParentLearningAreas", "<ParentSkills", "<ParentTimeline", "qualification.cta", "<Faq", "<ParentEnquiryBand"]);
+  sectionOrder("src/app/families/online-academy/page.tsx", ["<ParentPageHero", "whoFor.cards", "howLearning.steps", "<ParentLearningAreas", "<ParentSkills", "<ParentTimeline", "qualification.cta", "<Faq", "<ParentEnquiryBand"]);
 });
 
-test("/parents/contact: Get in touch with the form on the page; /parents/about without the mission", () => {
+test("/families/contact: Get in touch with the form on the page; /families/about without the mission", () => {
   assert.equal(parents.parentsContactPage.heading, "Get in touch");
-  const contact = read("src/app/parents/contact/page.tsx");
+  const contact = read("src/app/families/contact/page.tsx");
   assert.match(contact, /<ParentEnquiryForm/);
   assert.match(contact, /enquire=\{false\}/);
-  // /parents/about turns the mission band off (it's under the /parents hero); /about keeps it.
-  assert.match(read("src/app/parents/about/page.tsx"), /return <AboutContent showMission=\{false\} \/>;/);
+  // /families/about turns the mission band off (it's under the /families hero); /about keeps it.
+  assert.match(read("src/app/families/about/page.tsx"), /return <AboutContent showMission=\{false\} \/>;/);
   assert.match(read("src/app/about/page.tsx"), /<AboutContent \/>/);
   const aboutContent = read("src/components/about/AboutContent.tsx");
   assert.match(aboutContent, /showMission = true/);
@@ -656,25 +659,38 @@ test("/parents/contact: Get in touch with the form on the page; /parents/about w
   assert.doesNotMatch(css, /btn-outline|audience-pill-outline|font-weight: 500|font-weight: 600/);
   assert.doesNotMatch(read("src/components/ui/Button.tsx"), /btn-outline/);
   for (const file of PARENT_COMPONENTS) assert.doesNotMatch(read(file), /border-2 border-accent bg-white|ring-1 ring-accent|border-t-2/, file);
-  assert.match(read("src/app/parents/about/page.tsx"), /robots: \{ index: false, follow: false \}/);
+  assert.match(read("src/app/families/about/page.tsx"), /robots: \{ index: false, follow: false \}/);
 });
 
-test("camps are hidden: out of the parent nav, /parents/camps is the 404, the code kept", async () => {
+test("camps are hidden: out of the parent nav, /families/camps is the 404, the code kept", async () => {
   const camps = await import("../src/content/camps.ts");
   assert.equal(camps.SHOW_PARENT_CAMPS, false);
-  assert.match(read("src/app/parents/camps/page.tsx"), /if \(!SHOW_PARENT_CAMPS\) notFound\(\);/);
+  assert.match(read("src/app/families/camps/page.tsx"), /if \(!SHOW_PARENT_CAMPS\) notFound\(\);/);
   assert.ok(!nav.parentNavItems.some((item) => /camp/i.test(item.label + item.href)));
   assert.ok(read("src/components/camps/CampThemes.tsx").length > 0);
 });
 
 test("all parent copy is marked for sign-off", () => {
-  const source = read("src/content/parents.ts");
+  const source = read("src/content/families.ts");
   assert.match(source.slice(0, 400), /DRAFT – to be signed off\. All of the copy below\./);
 });
 
 test("copy: typographic apostrophes, no em dashes", () => {
   assert.doesNotMatch(parentCopy(), /'/);
-  for (const file of [...PARENT_PAGES, ...PARENT_COMPONENTS, "src/content/parents.ts", "src/lib/parent-enquiry.ts", "src/lib/countries.ts"]) {
+  for (const file of [...PARENT_PAGES, ...PARENT_COMPONENTS, "src/content/families.ts", "src/lib/parent-enquiry.ts", "src/lib/countries.ts"]) {
     assert.doesNotMatch(read(file), /—/, file);
+  }
+});
+
+test("the section is Families: /families routes, no /parents links left", () => {
+  assert.ok(existsSync(new URL("../src/app/families/page.tsx", import.meta.url)));
+  assert.ok(!existsSync(new URL("../src/app/parents", import.meta.url)));
+  // Every route string under src points at /families (the components folder and image paths keep "parents").
+  const files = readdirSync(new URL("../src", import.meta.url), { recursive: true }).filter((f) => /\.(tsx?|css)$/.test(f));
+  for (const file of files) {
+    assert.doesNotMatch(read(`src/${file}`), /(?<![\w/@.\\-])\/parents(?![\w-])/, file);
+  }
+  for (const path of ["/families", "/families/international-gcse", "/families/online-academy", "/families/contact"]) {
+    assert.match(read("src/app/sitemap.ts"), new RegExp(`"${path}"`));
   }
 });

@@ -10,12 +10,12 @@ import ParentThemeTabs from "@/components/parents/ParentThemeTabs";
 import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
 import { gcse } from "@/content/gcse";
 import { PILLARS, type PillarName } from "@/content/curriculumMapping";
-import { parentsGcsePage } from "@/content/parents";
+import { parentsGcsePage } from "@/content/families";
 
 export const metadata: Metadata = {
   title: parentsGcsePage.metaTitle,
   description: parentsGcsePage.metaDescription,
-  alternates: { canonical: "/parents/international-gcse" },
+  alternates: { canonical: "/families/international-gcse" },
 };
 
 // /qualifications' project themes and example research questions (it has no theme descriptions), in
@@ -28,7 +28,7 @@ const WHY_ICONS: Record<string, LucideIcon> = { Award, House, Lightbulb, Message
 // "Your child's school doesn't need to offer it": the three points' icons.
 const POINT_ICONS: Record<string, LucideIcon> = { Award, House, Users };
 
-// /parents/international-gcse, top to bottom (Cam, December 2026): the hero, "Your child's school
+// /families/international-gcse, top to bottom (Cam, December 2026): the hero, "Your child's school
 // doesn't need to offer it", why it matters (light mint, with an image), how the qualification works
 // (navy), the project themes (tabs), how it's assessed (light mint), FAQs and the closing enquiry band
 // ("Interested in" set to the International GCSE).

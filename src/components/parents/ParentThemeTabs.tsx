@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 
-// /parents/international-gcse, "Topics your child can explore": the project themes as tabs. From
+// /families/international-gcse, "Topics your child can explore": the project themes as tabs. From
 // 768px a vertical list of theme names on the left (the selected one in the accent colour with a left
 // border) and the selected theme's panel on the right; below that, a row of pills that scrolls sideways
 // above the panel. The panel is only as tall as its content, top-aligned with the list (December 2026),

@@ -1,4 +1,4 @@
-// The body of the About us page, shared by /about and /parents/about (the parent side shows the same
+// The body of the About us page, shared by /about and /families/about (the parent side shows the same
 // page inside its own header and nav). One source of truth: change it here.
 import Image from "next/image";
 
@@ -47,7 +47,7 @@ const WHY_WE_CARE_PHOTOS: { src: string; alt: string; position?: string }[] = [
   },
 ];
 
-// showMission: /parents/about turns the mission band off (it's under the /parents hero instead); /about
+// showMission: /families/about turns the mission band off (it's under the /families hero instead); /about
 // keeps it.
 export default function AboutContent({ showMission = true }: { showMission?: boolean } = {}) {
   return (

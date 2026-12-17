@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { parentEnquiryPage } from "@/content/parents";
+import { parentEnquiryPage } from "@/content/families";
 
 // Opens the parent enquiry pop-up from any "Enquire now" button (EnquireButton), including the one in
 // the header. In the root layout, like the demo pop-up's provider, so the header can reach it; the

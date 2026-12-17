@@ -9,7 +9,7 @@ import ParentLearningAreas from "@/components/parents/ParentLearningAreas";
 import ParentSkills from "@/components/parents/ParentSkills";
 import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
 import ParentTimeline from "@/components/parents/ParentTimeline";
-import { parentsOnlineAcademyPage } from "@/content/parents";
+import { parentsOnlineAcademyPage } from "@/content/families";
 
 // Who it's for: the four cards' icons.
 const WHO_ICONS: Record<string, LucideIcon> = { Globe, GraduationCap, House, Sparkles };
@@ -17,10 +17,10 @@ const WHO_ICONS: Record<string, LucideIcon> = { Globe, GraduationCap, House, Spa
 export const metadata: Metadata = {
   title: parentsOnlineAcademyPage.metaTitle,
   description: parentsOnlineAcademyPage.metaDescription,
-  alternates: { canonical: "/parents/online-academy" },
+  alternates: { canonical: "/families/online-academy" },
 };
 
-// /parents/online-academy: the hero (full height, a violet shape until it has a photo), who it's for (four
+// /families/online-academy: the hero (full height, a violet shape until it has a photo), who it's for (four
 // cards, 2×2), how learning works (light mint, three numbered steps), the eight learning areas (tiles
 // that open a panel), the eight skills (light mint, flip cards), a route to a qualification (navy, with the
 // progression timeline), FAQs and the closing enquiry band ("Interested in" set to the Online Academy).

@@ -17,7 +17,7 @@ import {
   type CampIncludeIcon,
 } from "@/content/camps";
 
-// /parents/camps: holiday camps for children aged 5–11 – hero, what every camp includes, the camp
+// /families/camps: holiday camps for children aged 5–11 – hero, what every camp includes, the camp
 // themes (cards, not clickable), a typical week, and upcoming camps with the camps team's email. All copy and the image slots are in
 // src/content/camps.ts.
 export const metadata: Metadata = {

@@ -18,7 +18,7 @@
        small highlights (eyebrows, active nav state, decorative borders,
        icons), not for primary buttons or headlines. It remains safe as
        text, a link color, or white-on-fill.
-     The parent side (/parents…) swaps the accent for violet – see "Parent colour" below. */
+     The parent side (/families…) swaps the accent for violet – see "Parent colour" below. */
   --color-brand: #6840fc;
   --color-accent: #21d199;
   /* The accent's companion colours, so a theme can change all of them together:
@@ -50,10 +50,10 @@
   --content-gap: 2rem;
 }
 
-/* Parent colour (Cam, December 2026): every /parents page (its layout renders data-theme="parents")
+/* Parent colour (Cam, December 2026): every /families page (its layout renders data-theme="parents")
    uses violet instead of the accent green – headings' italic phrases, eyebrows, buttons (white text),
    hover outlines, ticks, numbers, focus rings, the FAQ arrows and the enquiry form – including the
-   nav, the "For parents" pill, the footer, the enquiry pop-up and the logo's dots (header and footer;
+   nav, the "For families" pill, the footer, the enquiry pop-up and the logo's dots (header and footer;
    the wordmark is unchanged). The schools side stays green. To
    switch the parent side back to green, delete this block.
    Contrast: white on #6840fc 5.6:1; #6840fc on paper 5.6:1. #6840fc on ink is only 2.8:1, so text

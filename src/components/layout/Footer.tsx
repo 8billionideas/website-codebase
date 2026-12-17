@@ -60,7 +60,7 @@ export default function Footer() {
   const { email, phone, social, legal } = siteConfig;
   const parents = isParentsPath(usePathname() ?? "");
   // Partners with a link, except Money Masters while it's offline (SHOW_MONEY_MASTERS). The parent
-  // pages (/parents…) link to no partner pages, so the Partnerships column isn't shown there.
+  // pages (/families…) link to no partner pages, so the Partnerships column isn't shown there.
   const partners = parents
     ? []
     : footerPartners.filter(

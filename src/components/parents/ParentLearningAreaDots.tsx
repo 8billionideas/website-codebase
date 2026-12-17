@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import { parentLearningAreas } from "@/content/parents";
+import { parentLearningAreas } from "@/content/families";
 
 // The 8billionideas logo mark's eight dots (public/images/logo.svg), centres in a 214 × 149 box with the
 // same arrangement and spacing: two on top, four across the middle, two below on the right. Area 1 is the
@@ -20,7 +20,7 @@ const BOX = { x: -12, y: -12, width: 214, height: 149 };
 // Each dot's diameter, as a share of the box width (the logo's dots, radius 17 in this box).
 const DOT_SIZE = `${((34 / BOX.width) * 100).toFixed(2)}%`;
 
-// /parents: the eight learning areas as the logo's dots (an idea from the dot interaction on
+// /families: the eight learning areas as the logo's dots (an idea from the dot interaction on
 // /gec-academy), with a compact panel beside them from 768px (below them on mobile). The selected dot is
 // violet and slightly larger; the others are a light violet. Hovering a dot previews its area (violet,
 // its name in a small label above it, the panel switching to it) until the pointer leaves; clicking or

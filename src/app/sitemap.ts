@@ -3,7 +3,7 @@ import { caseStudies } from "@/lib/case-studies";
 import { SITE_URL } from "@/lib/site-config";
 
 // Indexable pages only: not the noindex partner pages (/minerva, /money-masters, /gec-academy), the
-// noindex parent pages (/parents/about, canonical /about; the hidden /parents/camps) or the unlinked
+// noindex parent pages (/families/about, canonical /about; the hidden /families/camps) or the unlinked
 // placeholder routes (/courses, /critical-curriculum, /delivery-support, /find-out-more).
 const PATHS = [
   "/",
@@ -19,10 +19,10 @@ const PATHS = [
   "/roar",
   "/cv-workshop",
   "/privacy-policy",
-  "/parents",
-  "/parents/international-gcse",
-  "/parents/online-academy",
-  "/parents/contact",
+  "/families",
+  "/families/international-gcse",
+  "/families/online-academy",
+  "/families/contact",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

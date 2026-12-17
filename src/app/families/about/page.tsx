@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import AboutContent from "@/components/about/AboutContent";
 
-// /parents/about: the About us page (the same content as /about) inside the parent header and nav, without
-// the mission band (it's under the /parents hero).
+// /families/about: the About us page (the same content as /about) inside the parent header and nav, without
+// the mission band (it's under the /families hero).
 // Not indexed; the canonical is /about.
 export const metadata: Metadata = {
   title: "About Us | 8billionideas",

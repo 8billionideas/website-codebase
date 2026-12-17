@@ -85,7 +85,7 @@ function Label({ htmlFor, children }: { htmlFor?: string; children: ReactNode })
 }
 
 // pageName: the page name HubSpot records with the enquiry (defaults to the page title); the parent
-// side sends "Parents – Contact us" so parents' enquiries can be told apart.
+// side sends "Families – Contact us" so parents' enquiries can be told apart.
 export default function ContactSection({ pageName }: { pageName?: string } = {}) {
   const uid = useId();
   const id = (name: string) => `${uid}-${name}`;

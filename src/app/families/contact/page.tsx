@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Container from "@/components/layout/Container";
 import ParentPageHero from "@/components/parents/ParentPageHero";
 import ParentEnquiryForm from "@/components/parents/ParentEnquiryForm";
-import { parentsContactPage } from "@/content/parents";
+import { parentsContactPage } from "@/content/families";
 
 export const metadata: Metadata = {
   title: parentsContactPage.metaTitle,
   description: parentsContactPage.metaDescription,
-  alternates: { canonical: "/parents/contact" },
+  alternates: { canonical: "/families/contact" },
 };
 
-// /parents/contact: "Get in touch" with the parent enquiry form on the page (the same form as the
+// /families/contact: "Get in touch" with the parent enquiry form on the page (the same form as the
 // "Enquire now" pop-up; "Interested in" starts empty).
 export default function ParentsContactPage() {
   return (

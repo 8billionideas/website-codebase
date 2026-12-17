@@ -1,5 +1,5 @@
-// The content of /gec-academy, also shown on /parents/online-academy for parents in the regions that
-// map to GEC Academy (src/content/parents.ts).
+// The content of /gec-academy, also shown on /families/online-academy for parents in the regions that
+// map to GEC Academy (src/content/families.ts).
 import Image from "next/image";
 import { Download } from "lucide-react";
 import Container from "@/components/layout/Container";

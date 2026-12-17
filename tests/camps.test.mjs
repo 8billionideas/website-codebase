@@ -1,4 +1,4 @@
-// /parents/camps (parents branch): the copy in src/content/camps.ts, the DRAFT markers, the theme
+// /families/camps (parents branch): the copy in src/content/camps.ts, the DRAFT markers, the theme
 // cards (not clickable) and the contact email.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -8,7 +8,7 @@ import * as camps from "../src/content/camps.ts";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const FILES = [
   "src/content/camps.ts",
-  "src/app/parents/camps/page.tsx",
+  "src/app/families/camps/page.tsx",
   "src/components/camps/CampThemes.tsx",
   "src/components/camps/CampImageSlot.tsx",
 ];
@@ -24,7 +24,7 @@ test("hero copy, buttons to the themes and the contact section", () => {
   );
   assert.deepEqual(campsHero.primaryCta, { label: "Explore our camps", href: "#camp-themes" });
   assert.deepEqual(campsHero.secondaryCta, { label: "Get in touch", href: "#camps-contact" });
-  const page = read("src/app/parents/camps/page.tsx");
+  const page = read("src/app/families/camps/page.tsx");
   assert.match(page, /<em className="text-accent">\{campsHero\.headingEnd\}<\/em>/);
   assert.match(page, /id="camp-themes"/);
   assert.match(page, /id="camps-contact"/);
@@ -120,13 +120,13 @@ test("contact: camps@ as plain text (no mailto), and no phone number", () => {
   assert.equal(camps.CAMPS_EMAIL, "camps@8billionideas.com");
   assert.equal(camps.CAMPS_PHONE, undefined);
   assert.equal(camps.campsContact.phoneLabel, undefined);
-  const page = read("src/app/parents/camps/page.tsx");
+  const page = read("src/app/families/camps/page.tsx");
   assert.match(page, /\{CAMPS_EMAIL\}/);
   assert.doesNotMatch(page, /href=\{?["`]mailto/);
   for (const file of FILES) assert.doesNotMatch(read(file), /tel:|\+971|Phone/, file);
   assert.match(
     read("CLAUDE.md"),
-    /\/parents\/camps \(parents branch, currently hidden\), which shows camps@8billionideas\.com as plain text \(no mailto links\) as its only contact option/
+    /\/families\/camps \(parents branch, currently hidden\), which shows camps@8billionideas\.com as plain text \(no mailto links\) as its only contact option/
   );
 });
 

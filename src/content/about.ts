@@ -5,7 +5,7 @@ export const about: PageContent = {
   description: "More information coming soon.",
 };
 
-// "Our mission", word for word: the band on /about (AboutContent) and the section under the /parents
+// "Our mission", word for word: the band on /about (AboutContent) and the section under the /families
 // hero. One source of truth.
 export const aboutMission = {
   eyebrow: "OUR MISSION",

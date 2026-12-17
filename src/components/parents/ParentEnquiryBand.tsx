@@ -1,8 +1,8 @@
 import Container from "@/components/layout/Container";
 import EnquireButton from "@/components/parents/EnquireButton";
-import { parentEnquiryBand } from "@/content/parents";
+import { parentEnquiryBand } from "@/content/families";
 
-// The closing band on /parents, /parents/international-gcse and /parents/online-academy: a full-width
+// The closing band on /families, /families/international-gcse and /families/online-academy: a full-width
 // ink band (centred, like the schools pages' closing band) whose "Enquire now" opens the enquiry
 // pop-up, with "Interested in" set by the page.
 export default function ParentEnquiryBand() {

@@ -1,9 +1,9 @@
 import Container from "@/components/layout/Container";
 import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
 import ParentSkillCard from "@/components/parents/ParentSkillCard";
-import { parentSkills } from "@/content/parents";
+import { parentSkills } from "@/content/families";
 
-// "Eight skills your child will build", on /parents (paper) and /parents/online-academy (light mint):
+// "Eight skills your child will build", on /families (paper) and /families/online-academy (light mint):
 // eight numbered flip cards (ParentSkillCard: "You'll notice it when…" on the back), four across from
 // 1024px, two from 768px, one below.
 export default function ParentSkills({ tone = "paper" }: { tone?: "mint" | "paper" }) {

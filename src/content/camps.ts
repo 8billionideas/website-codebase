@@ -1,4 +1,4 @@
-// /parents/camps (parents branch): all the copy for the camps page. Items marked
+// /families/camps (parents branch): all the copy for the camps page. Items marked
 // "DRAFT – confirm with camps team" are to be checked before launch.
 //
 // Images: every image slot shows a neutral placeholder until its photo is ready. To add a photo, put
@@ -7,7 +7,7 @@
 // Contact: camps@8billionideas.com is the only contact option, shown on this page only, as plain
 // selectable text (no mailto), by agreement (Cam, December 2026); see the email rule in CLAUDE.md.
 
-// /parents/camps is hidden for now (the site's 404, and not in the parent nav), by the CEO's direction
+// /families/camps is hidden for now (the site's 404, and not in the parent nav), by the CEO's direction
 // (December 2026). All the camps code and copy are kept; set to true (and add Camps back to
 // parentNavItems in src/content/nav.ts) to bring the page back.
 export const SHOW_PARENT_CAMPS = false;

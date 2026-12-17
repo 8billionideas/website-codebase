@@ -8,7 +8,7 @@ import ParentCards from "@/components/parents/ParentCards";
 import ParentLearningAreas from "@/components/parents/ParentLearningAreas";
 import ParentSkills from "@/components/parents/ParentSkills";
 import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
-import { parentsHome } from "@/content/parents";
+import { parentsHome } from "@/content/families";
 import { aboutMission } from "@/content/about";
 
 // The mission's final phrase ("to change the world"), italic here; the full stop stays upright.
@@ -17,10 +17,10 @@ const missionEnd = aboutMission.headingEnd.replace(/\.$/, "");
 export const metadata: Metadata = {
   title: parentsHome.metaTitle,
   description: parentsHome.metaDescription,
-  alternates: { canonical: "/parents" },
+  alternates: { canonical: "/families" },
 };
 
-// /parents: the hero and our mission, the International GCSE (navy), the Online Academy, the eight
+// /families: the hero and our mission, the International GCSE (navy), the Online Academy, the eight
 // learning areas (light mint, the logo's dots), the eight skills (flip cards) and the closing enquiry band.
 // The hero has the page's one photo.
 export default function ParentsPage() {

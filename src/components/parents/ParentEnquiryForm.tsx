@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Check, ChevronDown } from "lucide-react";
 import Button from "@/components/ui/Button";
 import CountryCombobox from "@/components/parents/CountryCombobox";
-import { parentEnquiry, type ParentInterest } from "@/content/parents";
+import { parentEnquiry, type ParentInterest } from "@/content/families";
 import { isParentEnquiryConfigured, PARENT_ENQUIRY_FORM_ID, submitHubspotForm } from "@/lib/hubspot";
 import { trackEvent } from "@/lib/analytics";
 import { matchCountry } from "@/lib/countries";
@@ -21,7 +21,7 @@ import {
 import { siteConfig } from "@/lib/site-config";
 
 // The parent enquiry form: in the pop-up from every "Enquire now" button (ParentEnquiryProvider) and
-// inline on /parents/contact. Validation, styling and sending as the /contact form
+// inline on /families/contact. Validation, styling and sending as the /contact form
 // (src/components/contact/ContactSection.tsx) – errors on blur and on submit, focus on the first
 // invalid field, a hidden honeypot, then the shared HubSpot helper. The HubSpot fields and message
 // lines are set in src/lib/parent-enquiry.ts.
@@ -83,7 +83,7 @@ export default function ParentEnquiryForm({
   pageName,
 }: {
   initialInterest: ParentInterest | "";
-  // The page it's sent from, for HubSpot ("Parents – Home enquiry").
+  // The page it's sent from, for HubSpot ("Families – Home enquiry").
   pageName: string;
 }) {
   const uid = useId();

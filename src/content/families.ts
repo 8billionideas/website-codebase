@@ -1,4 +1,4 @@
-// The parent-facing side (/parents): one 8billionideas experience built around the International GCSE
+// The parent-facing side (/families): one 8billionideas experience built around the International GCSE
 // and the Online Academy, with enquiries coming straight to 8billionideas. Written and structured for
 // families, in the school site's design language (no photos, no school sections).
 //
@@ -21,7 +21,7 @@ const AFTER_ENQUIRY_ANSWER =
 
 export const ENQUIRE_NOW = "Enquire now";
 
-// The closing band on /parents, /parents/international-gcse and /parents/online-academy. Its button
+// The closing band on /families, /families/international-gcse and /families/online-academy. Its button
 // opens the enquiry pop-up (with "Interested in" set by the page).
 export const parentEnquiryBand = {
   heading: "Find the right learning pathway for your child.",
@@ -29,7 +29,7 @@ export const parentEnquiryBand = {
   cta: ENQUIRE_NOW,
 };
 
-// "Eight skills your child will build": on /parents and /parents/online-academy.
+// "Eight skills your child will build": on /families and /families/online-academy.
 export const parentSkills = {
   eyebrow: "SKILLS FOR LIFE",
   headingStart: "Eight skills",
@@ -84,8 +84,8 @@ export const parentSkills = {
 // The two FAQ answers shared by both product pages.
 const FEES_ANSWER = "Fees depend on your child’s route – we’ll talk you through them on a call.";
 
-// The eight learning areas, before "Eight skills your child will build" on /parents (a two-column list:
-// name and line) and /parents/online-academy (ParentLearningAreaTiles: tiles that open a panel with
+// The eight learning areas, before "Eight skills your child will build" on /families (a two-column list:
+// name and line) and /families/online-academy (ParentLearningAreaTiles: tiles that open a panel with
 // the area's detail and the skills it builds most – DRAFT, to be signed off). The Critical
 // Curriculum's eight pillars, written for parents; icons as on the schools homepage's pillar cards.
 export const parentLearningAreas = {
@@ -154,16 +154,16 @@ export const parentLearningAreas = {
   ],
 };
 
-// /parents
+// /families
 export const parentsHome = {
   hero: {
-    eyebrow: "FOR PARENTS",
+    eyebrow: "FOR FAMILIES",
     headingStart: "Learning that prepares your child for life –",
     headingItalic: "wherever you are",
     // DRAFT (December 2026).
     lead: "Help your child build the skills, confidence and qualifications they need for the future – with flexible online learning and an internationally recognised qualification they can take from home.",
     primaryCta: ENQUIRE_NOW,
-    secondaryCta: { label: "Explore the International GCSE", href: "/parents/international-gcse" },
+    secondaryCta: { label: "Explore the International GCSE", href: "/families/international-gcse" },
     // The hero's background image (from ~/Downloads, December 2026). Swap the path and alt here.
     image: {
       src: "/images/parents/parents-hero.webp",
@@ -178,7 +178,7 @@ export const parentsHome = {
     headingItalic: "even if their school doesn’t offer it",
     // Reworded so it doesn't repeat the four facts beside it word for word.
     text: "The International GCSE Global Skills Projects is a skills-based, project-led qualification. Your child investigates topics that interest them and is assessed on their project work – and can take it through one of our virtual school partners.",
-    cta: { label: "Find out more", href: "/parents/international-gcse", ariaLabel: "Find out more about the International GCSE" },
+    cta: { label: "Find out more", href: "/families/international-gcse", ariaLabel: "Find out more about the International GCSE" },
     facts: ["Developed and awarded by OxfordAQA", "Two practical projects over two years", "Studied from home", "No exams"],
   },
   onlineAcademy: {
@@ -193,14 +193,14 @@ export const parentsHome = {
       { icon: "MessageCircle", title: "Support along the way", text: "Guidance and feedback to help your child stay on track." },
       { icon: "GraduationCap", title: "A route to a qualification", text: "Work towards the International GCSE Global Skills Projects." },
     ],
-    cta: { label: "Find out more", href: "/parents/online-academy", ariaLabel: "Find out more about the Online Academy" },
+    cta: { label: "Find out more", href: "/families/online-academy", ariaLabel: "Find out more about the Online Academy" },
   },
-  metaTitle: "Learning that prepares your child for life | 8billionideas for parents",
+  metaTitle: "Learning that prepares your child for life | 8billionideas for families",
   metaDescription:
     "8billionideas helps families access the International GCSE Global Skills Projects and flexible online learning from home, through our virtual school partners.",
 };
 
-// /parents/international-gcse
+// /families/international-gcse
 export const parentsGcsePage = {
   hero: {
     eyebrow: "INTERNATIONAL GCSE",
@@ -211,7 +211,7 @@ export const parentsGcsePage = {
     lead: "A skills-based, project-led qualification, developed and awarded by OxfordAQA.",
     primaryCta: ENQUIRE_NOW,
     secondaryCta: { label: "How it works", href: "#how-the-qualification-works" },
-    // The hero's background image (from ~/Downloads, December 2026), as on /parents. Swap the path and
+    // The hero's background image (from ~/Downloads, December 2026), as on /families. Swap the path and
     // alt here; position as on parentsHome.hero.image.
     image: {
       src: "/images/parents/parents-gcse-hero.webp",
@@ -362,7 +362,7 @@ export const parentsGcsePage = {
     "A skills-based, project-led qualification, developed and awarded by OxfordAQA – and your child’s school doesn’t need to offer it.",
 };
 
-// /parents/online-academy
+// /families/online-academy
 export const parentsOnlineAcademyPage = {
   hero: {
     eyebrow: "ONLINE ACADEMY",
@@ -435,7 +435,7 @@ export const parentsOnlineAcademyPage = {
     // The page's first mention of the qualification, with OxfordAQA.
     // Not "work towards" again: the heading says it.
     text: "The Online Academy can lead on to the International GCSE Global Skills Projects, developed and awarded by OxfordAQA.",
-    cta: { label: "Find out more", href: "/parents/international-gcse", ariaLabel: "Find out more about the International GCSE" },
+    cta: { label: "Find out more", href: "/families/international-gcse", ariaLabel: "Find out more about the International GCSE" },
     // The progression timeline (December 2026). DRAFT – confirm with the team. /qualifications gives year
     // groups, not ages: a foundation route (Year 7, then the qualification in Years 8–9), an accelerated
     // route (Year 9) and a traditional route (Years 10–11).
@@ -498,17 +498,17 @@ export const parentsOnlineAcademyPage = {
     "Engaging online learning from home, helping your child build confidence, creativity and real-world skills – wherever you live.",
 };
 
-// /parents/contact
+// /families/contact
 export const parentsContactPage = {
   eyebrow: "CONTACT US",
   heading: "Get in touch",
   lead: "Tell us a little about your child and where you’re based, and a member of our team will be in touch to discuss the next steps.",
-  metaTitle: "Contact us | 8billionideas for parents",
+  metaTitle: "Contact us | 8billionideas for families",
   metaDescription:
     "Tell us a little about your child and where you’re based, and a member of the 8billionideas team will be in touch to discuss the next steps.",
 };
 
-// The enquiry form: in the pop-up from every "Enquire now" button and inline on /parents/contact
+// The enquiry form: in the pop-up from every "Enquire now" button and inline on /families/contact
 // (src/components/parents/ParentEnquiryForm.tsx). The privacy lines, marketing checkbox and the
 // sending-failed message are the /contact form's.
 export const parentEnquiry = {
@@ -558,15 +558,15 @@ export const parentEnquiry = {
     "By clicking submit below, you consent to allow 8billionideas to store and process the personal information submitted above to provide you the content requested.",
 };
 
-// The page each enquiry comes from, for HubSpot's page name ("Parents – International GCSE enquiry"),
+// The page each enquiry comes from, for HubSpot's page name ("Families – International GCSE enquiry"),
 // and the interest the form starts with (none on the pages about both).
 export const parentEnquiryPages: Record<string, { name: string; interest: ParentInterest | "" }> = {
-  "/parents": { name: "Home", interest: "" },
-  "/parents/international-gcse": { name: "International GCSE", interest: "international-gcse" },
-  "/parents/online-academy": { name: "Online Academy", interest: "online-academy" },
-  "/parents/about": { name: "About us", interest: "" },
-  "/parents/contact": { name: "Contact us", interest: "" },
+  "/families": { name: "Home", interest: "" },
+  "/families/international-gcse": { name: "International GCSE", interest: "international-gcse" },
+  "/families/online-academy": { name: "Online Academy", interest: "online-academy" },
+  "/families/about": { name: "About us", interest: "" },
+  "/families/contact": { name: "Contact us", interest: "" },
 };
 
 export const parentEnquiryPage = (pathname: string): { name: string; interest: ParentInterest | "" } =>
-  parentEnquiryPages[pathname.replace(/\/$/, "")] ?? { name: "Parents", interest: "" };
+  parentEnquiryPages[pathname.replace(/\/$/, "")] ?? { name: "Families", interest: "" };

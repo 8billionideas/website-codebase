@@ -1,9 +1,9 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import { parentsOnlineAcademyPage } from "@/content/parents";
+import { parentsOnlineAcademyPage } from "@/content/families";
 
-// /parents/online-academy, the navy "Work towards the International GCSE" band: the progression timeline
+// /families/online-academy, the navy "Work towards the International GCSE" band: the progression timeline
 // (DRAFT – confirm with the team). Four stages, across from 768px and down the left below, each a dot on
 // a connecting line with its ages and title; the line fills in violet up to the stage that's showing.
 // Hovering a stage with a mouse previews it; clicking, tapping or focusing selects it. The showing stage's

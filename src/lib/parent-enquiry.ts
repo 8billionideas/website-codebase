@@ -1,6 +1,6 @@
-import { parentEnquiry, type ParentInterest } from "@/content/parents";
+import { parentEnquiry, type ParentInterest } from "@/content/families";
 
-// A parent enquiry (the pop-up from every "Enquire now" button, and the form on /parents/contact), as the
+// A parent enquiry (the pop-up from every "Enquire now" button, and the form on /families/contact), as the
 // HubSpot fields it's sent with. For now it goes to the Contact form (PARENT_ENQUIRY_FORM_ID in
 // src/lib/hubspot.ts): first name, last name and email as contact properties, the form's "What can we
 // help with?" dropdown, and every other answer as clear lines in the message. Kept free of browser
@@ -45,9 +45,9 @@ export const PARENT_HELP_TOPIC_VALUES: Record<ParentInterest, string> = {
 
 export const parentEnquiryName = (interest: ParentInterest) => `Parent enquiry – ${parentEnquiry.interests[interest]}`;
 
-// The page name HubSpot records, from the page the enquiry was sent on: "Parents – Home enquiry",
-// "Parents – International GCSE enquiry", "Parents – Contact us enquiry"…
-export const parentEnquiryPageName = (pageName: string) => `Parents – ${pageName} enquiry`;
+// The page name HubSpot records, from the page the enquiry was sent on: "Families – Home enquiry",
+// "Families – International GCSE enquiry", "Families – Contact us enquiry"…
+export const parentEnquiryPageName = (pageName: string) => `Families – ${pageName} enquiry`;
 
 // GA4: the interest only (no personal data).
 export const PARENT_ENQUIRY_GA = { form_name: "parent_enquiry" } as const;

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
 // Lets a layout-level section opt out on specific pages (routes: exact paths; prefixes: a path and
-// everything under it, e.g. "/parents").
+// everything under it, e.g. "/families").
 export default function HideOnRoutes({
   routes,
   prefixes = [],

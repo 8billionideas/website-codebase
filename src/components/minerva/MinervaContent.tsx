@@ -1,5 +1,5 @@
-// The content of /minerva, also shown on /parents/online-academy for parents in the regions that
-// map to Minerva Virtual Academy (src/content/parents.ts).
+// The content of /minerva, also shown on /families/online-academy for parents in the regions that
+// map to Minerva Virtual Academy (src/content/families.ts).
 import Image from "next/image";
 import {
   Activity,

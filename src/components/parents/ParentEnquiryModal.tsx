@@ -3,7 +3,7 @@
 import { useId, useRef } from "react";
 import ModalShell from "@/components/layout/ModalShell";
 import ParentEnquiryForm from "@/components/parents/ParentEnquiryForm";
-import { parentEnquiry, type ParentInterest } from "@/content/parents";
+import { parentEnquiry, type ParentInterest } from "@/content/families";
 
 // The enquiry pop-up from every "Enquire now" button on the parent side: the /careers pop-out's
 // ModalShell (a centred dialog from 640px, a nearly full-height bottom sheet below), titled "Tell us a

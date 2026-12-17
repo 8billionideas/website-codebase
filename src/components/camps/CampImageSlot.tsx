@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ImageIcon } from "lucide-react";
 import type { CampImage } from "@/content/camps";
 
-// An image slot on /parents/camps: the photo once it's ready (src/content/camps.ts), until then a
+// An image slot on /families/camps: the photo once it's ready (src/content/camps.ts), until then a
 // neutral mint placeholder with a small image icon. The parent element sets the size and corners.
 export default function CampImageSlot({
   image,

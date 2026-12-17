@@ -222,7 +222,7 @@ function DemoButton({
 
 export default function Navbar() {
   const pathname = usePathname();
-  // Any /parents route shows the parent navigation: the logo to /parents, and "Enquire now" (the parent
+  // Any /families route shows the parent navigation: the logo to /families, and "Enquire now" (the parent
   // enquiry pop-up) instead of Login and Request a demo.
   const parents = isParentsPath(pathname);
   const items = parents ? parentNavItems : navItems;
@@ -260,7 +260,7 @@ export default function Navbar() {
   return (
     // Own stacking context above page content (hero layers use z-10), below modals (z-50).
     <header className="relative z-40 border-b border-surface bg-paper">
-      {/* "For schools | For parents": a 40px ink bar across the top of every page, the switch on the
+      {/* "For schools | For families": a 40px ink bar across the top of every page, the switch on the
           right of the content width from md and centred below. It's always visible, so the mobile
           menu doesn't repeat it. */}
       <div className="bg-ink">
@@ -272,7 +272,7 @@ export default function Navbar() {
         {/* The nav is always solid paper, so it always uses the light-background logo. The link
             keeps the old logo's box height (36px, 52px from md) so the nav height is unchanged;
             the SVG inside matches the old logo's visible size. */}
-        <Link href={parents ? "/parents" : "/"} className="flex h-9 shrink-0 items-center md:h-[52px]" onClick={closeMobile}>
+        <Link href={parents ? "/families" : "/"} className="flex h-9 shrink-0 items-center md:h-[52px]" onClick={closeMobile}>
           <Logo className="h-5 w-auto md:h-[30px]" />
         </Link>
 

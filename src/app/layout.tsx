@@ -21,7 +21,7 @@ const poppins = Poppins({
   display: "swap",
 });
 
-// Indexable by default; /minerva, /money-masters, /gec-academy and /parents/about set their own noindex. Each page
+// Indexable by default; /minerva, /money-masters, /gec-academy and /families/about set their own noindex. Each page
 // sets its canonical path (relative to metadataBase).
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -55,11 +55,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Navbar />
             <main className="flex-1">{children}</main>
             {/* /resources and /contact have their own closing sections instead; /money-masters, /minerva,
-                /roar, /cv-workshop, /gec-academy, /careers and the parent pages (/parents/…) end with
+                /roar, /cv-workshop, /gec-academy, /careers and the parent pages (/families/…) end with
                 the footer. */}
             <HideOnRoutes
               routes={["/resources", "/contact", "/money-masters", "/minerva", "/roar", "/cv-workshop", "/gec-academy", "/careers"]}
-              prefixes={["/parents"]}
+              prefixes={["/families"]}
             >
               <BookDemoSection />
             </HideOnRoutes>

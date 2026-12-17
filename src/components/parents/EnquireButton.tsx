@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import Button, { type ButtonProps } from "@/components/ui/Button";
 import { useParentEnquiry } from "@/components/parents/ParentEnquiryProvider";
-import { ENQUIRE_NOW } from "@/content/parents";
+import { ENQUIRE_NOW } from "@/content/families";
 
 // "Enquire now": the shared green Button, opening the parent enquiry pop-up. onBeforeOpen runs first
 // (e.g. closing the mobile menu); returnFocusTo says where focus goes when the pop-up closes (the

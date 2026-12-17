@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { audienceSwitch } from "@/content/nav";
 
-// "For schools | For parents": two pills on the ink bar across the top of every page (Navbar).
-// The current side (any /parents route is Parents) is solid accent with on-accent text (green with ink
+// "For schools | For families": two pills on the ink bar across the top of every page (Navbar).
+// The current side (any /families route is Families) is solid accent with on-accent text (green with ink
 // on the schools side, violet with white on the parent side); the other is an outline in the accent's
 // on-dark colour with white text, tinted on hover.
 export default function AudienceSwitch({ parents }: { parents: boolean }) {

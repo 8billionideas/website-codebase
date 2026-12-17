@@ -17,6 +17,7 @@ The marketing website for 8billionideas: *The Critical Curriculum* (eight pillar
 
 - `main` – the live site, on https://www.8billionideas.com. Every push to `main` deploys to Production.
 - `go-live-prep` – has been merged into `main`. It brought the canonical domain (`https://www.8billionideas.com`) for canonical URLs, `sitemap.xml` and `robots.txt`; indexing switched on (except /minerva, /money-masters and /gec-academy); redirects from the old site's URLs; the hosting notes in `CLAUDE.md`; an updated `.env.example`. The branch is kept on GitHub for reference; there's no need to work on it.
+- `parents` – a draft, not merged: the Families section for parents (/families, /families/international-gcse, /families/online-academy, /families/about and /families/contact, with a "For schools | For families" toggle in the header). Its enquiries go to HubSpot with page names such as "Families – Home enquiry". Not to be merged into `main` without Cam's approval.
 
 ## Run it locally
 

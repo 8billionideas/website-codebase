@@ -30,21 +30,21 @@ export const navItems: NavItem[] = [
   },
 ];
 
-// The header on /parents and every page under it (the logo links to /parents there, and "Enquire now"
+// The header on /families and every page under it (the logo links to /families there, and "Enquire now"
 // opens the parent enquiry pop-up). Camps is hidden while SHOW_PARENT_CAMPS (src/content/camps.ts) is
 // false.
 export const parentNavItems: NavItem[] = [
-  { label: "International GCSE", href: "/parents/international-gcse" },
-  { label: "Online Academy", href: "/parents/online-academy" },
-  { label: "About us", href: "/parents/about" },
-  { label: "Contact us", href: "/parents/contact" },
+  { label: "International GCSE", href: "/families/international-gcse" },
+  { label: "Online Academy", href: "/families/online-academy" },
+  { label: "About us", href: "/families/about" },
+  { label: "Contact us", href: "/families/contact" },
 ];
 
-// The "For schools | For parents" switch in the header.
+// The "For schools | For families" switch in the header.
 export const audienceSwitch = {
   label: "Choose a site",
   schools: { label: "For schools", href: "/" },
-  parents: { label: "For parents", href: "/parents" },
+  parents: { label: "For families", href: "/families" },
 };
 
-export const isParentsPath = (pathname: string) => pathname === "/parents" || pathname.startsWith("/parents/");
+export const isParentsPath = (pathname: string) => pathname === "/families" || pathname.startsWith("/families/");

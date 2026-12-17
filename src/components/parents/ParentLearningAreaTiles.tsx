@@ -2,12 +2,12 @@
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { Activity, Briefcase, Coins, Cpu, Heart, Leaf, Lightbulb, Users, type LucideIcon } from "lucide-react";
-import { parentLearningAreas } from "@/content/parents";
+import { parentLearningAreas } from "@/content/families";
 
 // The schools homepage pillar cards' icons.
 const ICONS: Record<string, LucideIcon> = { Activity, Briefcase, Coins, Cpu, Heart, Leaf, Lightbulb, Users };
 
-// /parents/online-academy: the eight learning areas as compact tiles (four across from 768px, two
+// /families/online-academy: the eight learning areas as compact tiles (four across from 768px, two
 // below). Choosing a tile (click, Enter or Space) outlines and tints it and opens its panel directly
 // below the grid: the area's name, what your child does and the skills it builds most. Arrow keys move
 // between tiles (up and down by a row); the first is selected to start.

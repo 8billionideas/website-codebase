@@ -4,7 +4,7 @@ import Container from "@/components/layout/Container";
 
 // The homepage hero's frame: the full-width classroom photo with its ink overlays (an even overlay
 // below lg, a left-to-right fade from lg) and the left-aligned content container. Used by the homepage
-// hero (Hero.tsx) and the /parents/online-academy hero, so both stay identical in layout.
+// hero (Hero.tsx) and the /families/online-academy hero, so both stay identical in layout.
 export const HERO_IMAGE = {
   src: "/images/hero-students.webp",
   alt: "Secondary students discussing a project around a classroom table",

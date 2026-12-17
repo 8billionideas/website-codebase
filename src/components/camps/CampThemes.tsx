@@ -1,7 +1,7 @@
 import CampImageSlot from "@/components/camps/CampImageSlot";
 import type { CampTheme } from "@/content/camps";
 
-// The camp theme cards on /parents/camps: image slot, title, age tag and summary. Not clickable (no
+// The camp theme cards on /families/camps: image slot, title, age tag and summary. Not clickable (no
 // pop-out, no hover lift or outline; Cam, December 2026). The Little Architects pop-out content is kept,
 // unused, in src/content/camps.ts (littleArchitectsDetails).
 export default function CampThemes({ themes }: { themes: CampTheme[] }) {
