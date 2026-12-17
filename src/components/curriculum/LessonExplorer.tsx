@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import DemoTrigger from "@/components/demo/DemoTrigger";
 import LevelModeToggle from "@/components/shared/LevelModeToggle";
+import { useParentEnquiry } from "@/components/parents/ParentEnquiryProvider";
 import { PILLARS, type PillarName } from "@/content/curriculumMapping";
 import {
   SHOW_MISSING_AS_COMING_SOON,
@@ -49,6 +50,31 @@ const STACKED = "[grid-area:1/1] transition-[opacity,visibility] duration-200 mo
 const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper";
 const LABEL = "text-[12px] uppercase leading-[1.5] tracking-[0.2em] text-ink";
+
+// On /parents/online-academy the "Get in touch" links open the parent enquiry pop-up instead of the
+// Request a demo one.
+const ParentsContext = createContext(false);
+const LINK_CLASS = "font-normal text-ink underline decoration-ink/30 underline-offset-2 hover:decoration-accent";
+
+function ParentEnquiryLink({ children }: { children: ReactNode }) {
+  const openEnquiry = useParentEnquiry();
+  return (
+    <button type="button" aria-haspopup="dialog" onClick={(e) => openEnquiry(e.currentTarget)} className={LINK_CLASS}>
+      {children}
+    </button>
+  );
+}
+
+function ContactLink({ children }: { children: ReactNode }) {
+  const parents = useContext(ParentsContext);
+  return parents ? (
+    <ParentEnquiryLink>{children}</ParentEnquiryLink>
+  ) : (
+    <DemoTrigger trackingLocation="lesson_explorer" className={LINK_CLASS}>
+      {children}
+    </DemoTrigger>
+  );
+}
 
 const isHidden = (programme: Programme) => programme.type === "proposed" && !SHOW_PROPOSED_SEQUENCES;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -129,9 +155,7 @@ function ProgrammePanel({
           <h3 className="mt-3 text-[28px] font-light leading-[1.2] text-ink">{copy.proposed.heading}</h3>
           <p className="mt-3 max-w-[640px] text-[17px] leading-[1.6] text-ink/70">
             {copy.proposed.pre}
-            <DemoTrigger trackingLocation="lesson_explorer" className="font-normal text-ink underline decoration-ink/30 underline-offset-2 hover:decoration-accent">
-              {copy.proposed.linkLabel}
-            </DemoTrigger>
+            <ContactLink>{copy.proposed.linkLabel}</ContactLink>
             {copy.proposed.post}
           </p>
         </>
@@ -169,12 +193,7 @@ function NoticeText({ heading, pre, linkLabel, post }: { heading: string; pre: s
       <h3 className="mt-3 text-[28px] font-light leading-[1.2] text-ink">{heading}</h3>
       <p className="mt-3 max-w-[640px] text-[17px] leading-[1.6] text-ink/70">
         {pre}
-        <DemoTrigger
-          trackingLocation="lesson_explorer"
-          className="font-normal text-ink underline decoration-ink/30 underline-offset-2 hover:decoration-accent"
-        >
-          {linkLabel}
-        </DemoTrigger>
+        <ContactLink>{linkLabel}</ContactLink>
         {post}
       </p>
     </>
@@ -195,7 +214,22 @@ function ComingSoonPanel({ year, pillar, mode }: { year: number; pillar: PillarN
 
 // /curriculum: "Lesson explorer" – pick a year group and pillar to see that programme's
 // lessons (or grouped overview). Follows the site-wide Years/Grades setting.
-export default function LessonExplorer() {
+// Without the "Coming soon" pillars (/parents/online-academy's six).
+const SIX_PILLARS = PILLARS.filter((p) => !COMING_SOON.has(p));
+
+export default function LessonExplorer({
+  heading,
+  hideComingSoonPillars = false,
+  parents = false,
+}: {
+  // /parents/online-academy's own heading copy (the /curriculum wording by default).
+  heading?: { eyebrow: string; headingLine1: string; headingLine2: string; intro: string };
+  hideComingSoonPillars?: boolean;
+  // The "Get in touch" links open the parent enquiry pop-up.
+  parents?: boolean;
+} = {}) {
+  const pillarList = hideComingSoonPillars ? SIX_PILLARS : PILLARS;
+  const text = heading ?? copy;
   const [year, setYear] = useState(DEFAULT_LESSON_EXPLORER_YEAR);
   const [pillar, setPillar] = useState<PillarName>(() =>
     isAvailable(DEFAULT_LESSON_EXPLORER_YEAR, DEFAULT_PILLAR)
@@ -237,15 +271,15 @@ export default function LessonExplorer() {
   }`;
 
   return (
-    <>
+    <ParentsContext.Provider value={parents}>
       <div className="text-center">
-        <p className="text-[12px] uppercase tracking-[0.25em] text-accent">{copy.eyebrow}</p>
+        <p className="text-[12px] uppercase tracking-[0.25em] text-accent">{text.eyebrow}</p>
         <h2 className="mx-auto mt-eyebrow max-w-[1000px] text-balance text-[30px] font-light leading-[1.15] tracking-[-0.01em] text-ink md:text-[48px]">
-          {copy.headingLine1}
+          {text.headingLine1}
           <br />
-          <em className="text-accent">{copy.headingLine2}</em>
+          <em className="text-accent">{text.headingLine2}</em>
         </h2>
-        <p className="mx-auto mt-lead max-w-[760px] text-balance text-[18px] leading-[1.6] text-ink/70">{copy.intro}</p>
+        <p className="mx-auto mt-lead max-w-[760px] text-balance text-[18px] leading-[1.6] text-ink/70">{text.intro}</p>
       </div>
 
       {/* Selectors: side by side with a divider from xl, stacked below. */}
@@ -305,9 +339,11 @@ export default function LessonExplorer() {
           <div
             role="radiogroup"
             aria-labelledby="lesson-explorer-pillar-label"
-            className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-4 xl:grid-cols-[repeat(4,auto)]"
+            className={`mt-4 grid grid-cols-2 gap-2 ${
+              hideComingSoonPillars ? "lg:grid-cols-3 xl:grid-cols-[repeat(3,auto)]" : "lg:grid-cols-4 xl:grid-cols-[repeat(4,auto)]"
+            }`}
           >
-            {PILLARS.map((p, i) => {
+            {pillarList.map((p, i) => {
               const missing = isMissing(year, p);
               const comingSoon = COMING_SOON.has(p) || missing;
               const available = isSelectable(year, p);
@@ -328,9 +364,9 @@ export default function LessonExplorer() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => available && setPillar(p)}
                   onKeyDown={(e) => {
-                    const next = nextIndex(e, i, PILLARS.length, (j) => isSelectable(year, PILLARS[j]));
+                    const next = nextIndex(e, i, pillarList.length, (j) => isSelectable(year, pillarList[j]));
                     if (next === null) return;
-                    setPillar(PILLARS[next]);
+                    setPillar(pillarList[next]);
                     pillarRefs.current[next]?.focus();
                   }}
                   className={`flex min-h-11 flex-col items-center justify-center rounded-full px-3 py-2 text-center text-[15px] leading-[1.25] transition-colors motion-reduce:transition-none ${FOCUS_RING} ${
@@ -381,6 +417,6 @@ export default function LessonExplorer() {
           </div>
         )}
       </div>
-    </>
+    </ParentsContext.Provider>
   );
 }

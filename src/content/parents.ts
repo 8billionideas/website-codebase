@@ -14,13 +14,6 @@ export type ParentInterest = "international-gcse" | "online-academy" | "not-sure
 
 export const ENQUIRE_NOW = "Enquire now";
 
-// The three steps, on /parents ("How it works") and /parents/online-academy ("How do I get started?").
-export const parentSteps = [
-  { number: "01", title: "Explore the options" },
-  { number: "02", title: "Tell us about your child" },
-  { number: "03", title: "We’ll recommend the right route and introduce you to the right virtual school partner" },
-];
-
 // The closing band on /parents, /parents/international-gcse and /parents/online-academy. Its button
 // opens the enquiry pop-up (with "Interested in" set by the page).
 export const parentEnquiryBand = {
@@ -29,203 +22,192 @@ export const parentEnquiryBand = {
   cta: ENQUIRE_NOW,
 };
 
+// "How it works", on /parents and /parents/online-academy: the schools' closing band (BookDemoSection)
+// with this copy and an "Enquire now" button. The email address is plain text, not a link.
+export const parentHowItWorks = {
+  eyebrow: "GET IN TOUCH",
+  headingLead: "How it",
+  headingEmphasis: "works",
+  line: "Get in touch with us at hello@8billionideas.com and we’ll set up a call to take you through everything – the options, how it works and the next steps for your child.",
+};
+
+// The International GCSE section on /parents and /parents/online-academy: the homepage's
+// qualification section (QualificationSection) with this copy. The school delivery cards and the
+// champion schools strip are left out.
+export const parentQualification = {
+  eyebrow: "A RECOGNISED QUALIFICATION",
+  headingLine1: "Your child can take the International GCSE,",
+  headingLine2: "even if their school doesn’t offer it",
+  body: "Your child can work towards the OxfordAQA International GCSE Global Skills Projects: an International GCSE earned through two practical projects exploring topics such as sustainability, technology and entrepreneurship.",
+  introLead: "A recognised qualification,",
+  introEmphasis: "studied from home",
+  // The agreed key message, word for word.
+  introText:
+    "Your child doesn’t need to attend a school that offers the Global Skills GCSE to study the qualification. Through 8billionideas, families can explore how their child can access the qualification remotely through one of our virtual school partners.",
+  claims: ["Full International GCSE", "Project-based learning and assessment", "No written examination"],
+  lockupCaptions: ["Qualification & assessment expertise", "Teaching and learning partner"] as [string, string],
+  cta: { label: "Explore the International GCSE", href: "/parents/international-gcse" },
+};
+
+// The six pillars carousel's heading (the homepage's PillarCarousel, without the "Coming soon"
+// pillars), on /parents and /parents/online-academy.
+export const parentPillars = {
+  eyebrow: "THE ONLINE ACADEMY",
+  headingLine1: "What your child learns through",
+  headingLine2: "the Online Academy",
+  subheading:
+    "The Online Academy is built around six pillars, designed to give young people the toolkit for a successful, balanced life. Your child learns from home, wherever you live, through one of our virtual school partners.",
+};
+
 // /parents
 export const parentsHome = {
-  eyebrow: "FOR PARENTS",
-  // headingStart, then headingItalic in italic accent green.
+  // The homepage hero (HeroFrame): heading, then headingItalic in italic accent green.
   headingStart: "Online learning and an internationally recognised qualification,",
   headingItalic: "wherever you are",
   // The page's first mention of the qualification, so its full name.
-  lead: "8billionideas helps families access flexible online learning and the OxfordAQA International GCSE Global Skills Projects.",
-  // Behind the heading, fading to paper. An approved site photo (adults only; also the /contact hero).
-  image: {
-    src: "/images/contact/hero-v2.webp",
-    alt: "People working at laptops around a long table in a bright, plant-filled office",
-  },
+  lead: "8billionideas helps families access flexible online learning and the OxfordAQA International GCSE Global Skills Projects, wherever they live.",
   primaryCta: ENQUIRE_NOW,
-  secondaryCta: "Explore the options",
-  options: [
-    {
-      id: "international-gcse",
-      heading: "International GCSE",
-      points: [
-        "A recognised International GCSE, earned through two practical projects",
-        "Your child’s school doesn’t need to offer it",
-        "Can be completed from home",
-        "Developed and awarded by OxfordAQA",
-      ],
-      cta: "Find out more",
-      ctaLabel: "Find out more about the International GCSE",
-      href: "/parents/international-gcse",
-    },
-    {
-      id: "online-academy",
-      heading: "Online Academy",
-      // "Flexible", not "live": live sessions are on one partner's page only. "Supported by
-      // experienced teachers" is left out: neither partner's page says it.
-      points: [
-        "Learn from home, wherever you live",
-        "Flexible online learning",
-        "Builds confidence, creativity and real-world skills",
-      ],
-      cta: "Find out more",
-      ctaLabel: "Find out more about the Online Academy",
-      href: "/parents/online-academy",
-    },
-  ],
-  howItWorksHeading: "How it works",
+  secondaryCta: { label: "Explore the International GCSE", href: "/parents/international-gcse" },
+  // The homepage's skills section, with a button to the Online Academy.
+  skills: {
+    eyebrow: "BUILT FOR LIFE",
+    headingLine1: "8 transferable skills",
+    headingLine2: "that grow with your child",
+    intro:
+      "We believe the skills young people develop are just as important as the knowledge they gain. That’s why these eight skills run through everything your child learns, giving them the opportunity to build on their learning and become more confident using it in different situations.",
+  },
+  skillsCta: { label: "Explore the Online Academy", href: "/parents/online-academy" },
   metaTitle: "Online learning and the International GCSE for your child | 8billionideas",
   metaDescription:
     "8billionideas helps families access flexible online learning and the OxfordAQA International GCSE Global Skills Projects, wherever they live.",
 };
 
-// /parents/international-gcse: from /qualifications, rewritten for parents.
+// /parents/international-gcse: the /qualifications sections, rewritten for parents.
 export const parentsGcsePage = {
-  // The page's first mention of the qualification, so its full name.
-  eyebrow: "OXFORDAQA INTERNATIONAL GCSE GLOBAL SKILLS PROJECTS",
-  headingStart: "Your child can take the International GCSE",
-  headingItalic: "Global Skills Projects",
-  lead: "Even if their school doesn’t offer it, your child can complete this skills-based, project-led qualification with us.",
-  whatIsIt: {
-    heading: "What is the International GCSE Global Skills Projects?",
-    // /qualifications' hero, word for word.
-    text: "Students earn an International GCSE through two practical projects exploring topics such as sustainability, technology and entrepreneurship. OxfordAQA develops and awards the qualification, with 8billionideas acting as OxfordAQA’s teaching and learning partner for Global Skills Projects.",
+  // The /qualifications hero. The page's first mention of the qualification, so its full name.
+  hero: {
+    eyebrow: "OXFORDAQA INTERNATIONAL GCSE GLOBAL SKILLS PROJECTS",
+    headingLine1: "A recognised International GCSE,",
+    headingLine2: "wherever your child learns",
+    subline:
+      "Your child doesn’t need to attend a school that offers it. Students earn an International GCSE through two practical projects exploring topics such as sustainability, technology and entrepreneurship, and can study from home through one of our virtual school partners. OxfordAQA develops and awards the qualification, with 8billionideas acting as OxfordAQA’s teaching and learning partner for Global Skills Projects.",
   },
+  // /qualifications "Why schools choose it" (WhySchoolsChooseIt).
   why: {
-    heading: "Why might my child want to study it?",
+    eyebrow: "WHY IT MATTERS",
+    headingLine1: "Give your child another way to learn",
+    headingLine2: "and achieve a recognised qualification",
     intro:
-      "Not every student learns or demonstrates their abilities in the same way. The qualification combines practical, project-based learning with a recognised International GCSE.",
-    points: [
+      "Not every student learns or demonstrates their abilities in the same way. This qualification combines practical, project-based learning with a recognised International GCSE, alongside the subjects your child already studies.",
+    offersHeading: "What this offers your child",
+    featured: {
+      title: "A recognised qualification for practical learning",
+      text: "Your child can work towards an International GCSE through research and projects, rather than treating this type of learning as an extracurricular activity.",
+    },
+    benefits: [
       {
-        title: "A recognised qualification for practical learning",
-        text: "Your child works towards an International GCSE through research and projects.",
+        icon: "Star",
+        title: "Internationally recognised",
+        text: "The qualification is developed and awarded by OxfordAQA, so your child’s project work leads to a recognised International GCSE.",
       },
       {
+        icon: "Users",
+        title: "Skills universities and employers value",
+        text: "Your child practises research, communication, collaboration and problem-solving alongside their other studies.",
+      },
+      {
+        icon: "FileText",
         title: "A different approach to assessment",
-        text: "With no written examination, your child shows what they understand through independent and collaborative project work.",
+        text: "With no written examination, your child demonstrates their understanding through independent and collaborative project work.",
       },
       {
-        title: "Skills alongside academic subjects",
-        text: "A chance to practise research, communication, collaboration and problem-solving alongside their other studies.",
-      },
-      {
-        title: "Learning connected to the real world",
-        text: "Projects connect learning to real-world topics and challenges.",
+        icon: "House",
+        title: "Their school doesn’t need to offer it",
+        text: "Your child can study the qualification from home through one of our virtual school partners.",
       },
     ],
   },
-  topics: {
-    heading: "What skills and topics does it cover?",
-    text: "Your child can explore a wide range of real-world topics, from sustainability and technology to entrepreneurship and wellbeing, and develop their own questions to investigate.",
-    themesLabel: "Project themes",
-    // /qualifications' project themes.
-    themes: [
-      "Entrepreneurship",
-      "Careers",
-      "Wellbeing",
-      "Leadership",
-      "Performance",
-      "Financial Literacy",
-      "Sustainability",
-      "Technology",
-    ],
-    stepsLabel: "Throughout the qualification, students",
-    steps: ["Research", "Plan", "Create", "Present", "Reflect"],
+  // /qualifications "How the qualification works" (HowQualificationWorks): the two projects and how
+  // they're assessed.
+  qualification: {
+    eyebrow: "HOW THE QUALIFICATION WORKS",
+    headingLine1: "Students demonstrate their learning",
+    headingLine2: "through independent and group projects",
+    intro:
+      "The qualification is assessed through two projects rather than a traditional written exam. Your child explores real-world topics, researches their ideas, works independently and collaboratively, and demonstrates what they’ve learned through practical work.",
   },
-  assessed: {
-    heading: "How is it assessed?",
-    text: "There are no exams. The qualification is assessed through two projects rather than a traditional written exam, so your child demonstrates what they’ve learned through practical work.",
+  // /qualifications "Project themes" (ProjectThemes), with its clickable research questions.
+  projectThemes: {
+    eyebrow: "PROJECT THEMES",
+    headingLine1: "Explore the topics your child can",
+    headingLine2: "investigate through their projects",
+    intro:
+      "Your child can explore a wide range of real-world topics, from sustainability and technology to entrepreneurship and wellbeing. These themes offer inspiration for developing their own questions, investigating issues that interest them and shaping their projects.",
   },
-  howItWorks: {
-    heading: "How does the qualification work?",
-    text: "Your child completes two projects over two years.",
-    projects: [
-      {
-        eyebrow: "YEAR 1 · 60%",
-        title: "Individual Project",
-        text: "Students choose a topic to investigate, carry out research and develop an individual project that demonstrates their understanding, ideas and ability to work independently.",
-        image: {
-          src: "/images/gcse/project-individual-photo.webp",
-          position: "70% center",
-          alt: "A student writing notes beside a laptop while researching a project",
-        },
-      },
-      {
-        eyebrow: "YEAR 2 · 40%",
-        title: "Group Sustainability Action Project",
-        text: "Students work together to explore a sustainability issue, plan a response and put their ideas into action through a collaborative project.",
-        image: {
-          src: "/images/gcse/project-group-photo.webp",
-          position: "85% center",
-          alt: "Two students working together on a garden project outdoors",
-        },
-      },
-    ],
-  },
-  fromHome: {
-    heading: "Can my child complete it from home?",
-    text: "Yes. Your child can access the qualification remotely through one of our virtual school partners, so they can study from home, wherever you live.",
-  },
-  school: {
-    heading: "Does my child’s school need to offer it?",
-    // The agreed key message, word for word.
-    text: "Your child doesn’t need to attend a school that offers the Global Skills GCSE to study the qualification. Through 8billionideas, families can explore how their child can access the qualification remotely through one of our virtual school partners.",
+  // /qualifications "The platform" (PlatformBand).
+  platform: {
+    eyebrow: "THE PLATFORM",
+    headingLine1: "Your child’s learning,",
+    headingLine2: "all in one place",
+    body: "Students have their own access to the 8billionideas platform, bringing lessons, resources and project work together in one place, so your child can find their materials, complete activities and keep track of their next steps.",
   },
   metaTitle: "The International GCSE Global Skills Projects for your child | 8billionideas",
   metaDescription:
     "Your child doesn’t need to attend a school that offers it: they can study the OxfordAQA International GCSE Global Skills Projects remotely through one of our virtual school partners.",
 };
 
-// /parents/online-academy: one 8billionideas offering, from the /minerva and /gec-academy content with
-// everything partner-specific taken out (platforms, hours, timetables, prices, year groups).
+// /parents/online-academy: the homepage and /curriculum sections, rewritten for parents, with the
+// partner-neutral content from the /minerva and /gec-academy pages (platforms, hours, timetables,
+// prices and year groups taken out).
 export const parentsOnlineAcademyPage = {
-  eyebrow: "ONLINE ACADEMY",
+  // The homepage hero (HeroFrame).
   headingStart: "Flexible online learning,",
   headingItalic: "wherever you are",
-  lead: "Engaging online programmes that help young people build confidence, creativity and real-world skills.",
-  whatIsIt: {
-    heading: "What is the Online Academy?",
-    text: "The 8billionideas Online Academy is a structured online programme that helps young people build confidence, creativity and real-world skills. It’s offered through our virtual school partners, so your child can learn from home, wherever you live.",
-  },
-  homeLearning: {
-    heading: "How does home learning work?",
-    text: "Your child accesses their course materials online. Learning is designed for flexibility: students work independently, complete tasks and watch tutorials. All they need to get started is a device with internet access.",
-  },
-  experience: {
-    heading: "What does a typical learning experience look like?",
-    points: [
-      "Structured content and activities",
-      "Tutorials to watch and tasks to complete",
-      "Practical projects and challenges",
-      "A portfolio of work your child builds as they go",
+  lead: "Engaging online programmes that help young people build confidence, creativity and real-world skills, from home, through one of our virtual school partners.",
+  // The homepage "How learning works" band (HowLearningWorks).
+  learningFromHome: {
+    eyebrow: "LEARNING FROM HOME",
+    headingLine1: "A structured online programme,",
+    headingLine2: "designed for flexibility.",
+    stages: [
+      {
+        number: "01",
+        title: "What is the Online Academy?",
+        text: "A structured online programme that helps young people build confidence, creativity and real-world skills. It’s offered through our virtual school partners, so your child can learn from home, wherever you live.",
+      },
+      {
+        number: "02",
+        title: "How does home learning work?",
+        text: "Your child accesses their course materials online, works independently, watches tutorials and completes tasks. All they need to get started is a device with internet access.",
+      },
+      {
+        number: "03",
+        title: "What does a typical learning experience look like?",
+        text: "Structured content and activities, practical projects and challenges, and a portfolio of work your child builds as they go.",
+      },
+      {
+        number: "04",
+        title: "How are students supported?",
+        text: "Parents receive periodic updates, and students have a portfolio of work they can share with you at the end of each module.",
+      },
     ],
   },
-  support: {
-    heading: "How are students supported?",
-    text: "Parents receive periodic updates, and students have a portfolio of work they can share with you at the end of each module.",
+  // The homepage "Progressively building skills at every stage" section (Progression).
+  progression: {
+    eyebrow: "A PROGRESSIVE JOURNEY",
+    headingLine1: "Skills that grow",
+    headingLine2Lead: "",
+    headingLine2: "with your child",
+    intro:
+      "See how our four areas of learning develop as your child grows, with each stage building on the last to strengthen their knowledge, confidence and independence.",
+    tabsLabel: "Areas of learning",
   },
-  curriculum: {
-    heading: "What does the curriculum include?",
-    intro: "The Online Academy is built around six pillars, designed to give young people the toolkit for a successful, balanced life.",
-    // The approved pillar names and order; the lines are the /gec-academy curriculum's.
-    pillars: [
-      { name: "Entrepreneurship", text: "Build an idea into something real." },
-      { name: "Leadership", text: "Lead others, and yourself." },
-      { name: "Wellbeing", text: "Look after your own and others’ wellbeing." },
-      { name: "Performance", text: "Understand how health and performance connect." },
-      { name: "Careers", text: "Prepare for a changing working world." },
-      { name: "Financial Literacy", text: "Make confident decisions about money." },
-    ],
-  },
-  qualifications: {
-    heading: "What qualifications can students work towards?",
-    // The page's first mention of the qualification, so its full name.
-    text: "Students can also work towards the OxfordAQA International GCSE Global Skills Projects: a recognised International GCSE, earned through two practical projects.",
-    link: "Find out about the International GCSE",
-    href: "/parents/international-gcse",
-  },
-  getStarted: {
-    heading: "How do I get started?",
+  // The /curriculum Lesson Explorer, with the six pillars.
+  lessonExplorer: {
+    eyebrow: "REAL COURSES",
+    headingLine1: "Explore the programmes",
+    headingLine2: "your child could study",
+    intro: "Choose a year group and pillar to see a programme and how the learning builds from one lesson to the next.",
   },
   faq: {
     heading: "Common questions",

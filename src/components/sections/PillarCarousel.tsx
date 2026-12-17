@@ -92,12 +92,22 @@ function BoxContent({ card, mode }: { card: PillarCarouselCard; mode: LevelMode 
 }
 
 // The cards in the shared pillar order (src/content/curriculumMapping.ts PILLARS).
-const cards = [...pillarCarousel.cards].sort(
+const allCards = [...pillarCarousel.cards].sort(
   (x, y) => PILLARS.indexOf(x.name as PillarName) - PILLARS.indexOf(y.name as PillarName)
 );
+// Without the "Coming soon" pillars (the parent pages' six).
+const availableCards = allCards.filter((c) => !c.comingSoon);
 
-export default function PillarCarousel() {
-  const { eyebrow, headingLine1, headingLine2, subheading } = pillarCarousel;
+export interface PillarCarouselProps {
+  // The parent pages' own heading copy (the homepage's by default).
+  copy?: { eyebrow: string; headingLine1: string; headingLine2: string; subheading: string };
+  // Leaves out the "Coming soon" pillars.
+  hideComingSoon?: boolean;
+}
+
+export default function PillarCarousel({ copy, hideComingSoon = false }: PillarCarouselProps = {}) {
+  const { eyebrow, headingLine1, headingLine2, subheading } = copy ?? pillarCarousel;
+  const cards = hideComingSoon ? availableCards : allCards;
   const [index, setIndex] = useState(0);
   const card = cards[index];
   const total = cards.length;

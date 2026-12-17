@@ -9,6 +9,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
+import type { ReactNode } from "react";
 import Container from "@/components/layout/Container";
 import { skills, skillsSection, type SkillIcon } from "@/content/skills";
 
@@ -24,8 +25,15 @@ const ICONS: Record<SkillIcon, LucideIcon> = {
 };
 
 // Homepage Section 3: "8 transferable skills".
-export default function SkillsFramework() {
-  const { eyebrow, headingLine1, headingLine2, intro } = skillsSection;
+// The parent pages pass their own copy and a button under the cards.
+export default function SkillsFramework({
+  copy,
+  children,
+}: {
+  copy?: typeof skillsSection;
+  children?: ReactNode;
+} = {}) {
+  const { eyebrow, headingLine1, headingLine2, intro } = copy ?? skillsSection;
 
   return (
     <section className="bg-paper py-section">
@@ -62,6 +70,7 @@ export default function SkillsFramework() {
             );
           })}
         </ul>
+        {children && <div className="mt-content">{children}</div>}
       </Container>
     </section>
   );

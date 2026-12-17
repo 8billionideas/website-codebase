@@ -2,8 +2,9 @@ import Container from "@/components/layout/Container";
 import { howLearningWorks } from "@/content/skills";
 
 // Full-width ink band between homepage Sections 3 and 4 (no section number).
-export default function HowLearningWorks() {
-  const { eyebrow, headingLine1, headingLine2, stages } = howLearningWorks;
+// /parents/online-academy passes its own copy ("Learning from home").
+export default function HowLearningWorks({ copy }: { copy?: typeof howLearningWorks } = {}) {
+  const { eyebrow, headingLine1, headingLine2, stages } = copy ?? howLearningWorks;
 
   return (
     <section className="relative isolate overflow-hidden bg-ink py-section">

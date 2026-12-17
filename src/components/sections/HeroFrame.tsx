@@ -13,12 +13,19 @@ export const HERO_IMAGE = {
 export const HERO_HEADING = "max-w-[620px] text-display font-light text-white text-balance";
 export const HERO_LEAD = "mt-6 max-w-[620px] text-[18px] leading-[1.6] text-white/85 xl:max-w-[560px]";
 
-export default function HeroFrame({ children }: { children: ReactNode }) {
+// image: the parent pages can pass their own photo (the homepage's by default).
+export default function HeroFrame({
+  children,
+  image = HERO_IMAGE,
+}: {
+  children: ReactNode;
+  image?: { src: string; alt: string };
+}) {
   return (
     <section className="relative flex min-h-[560px] items-center overflow-hidden md:min-h-[640px]">
       <Image
-        src={HERO_IMAGE.src}
-        alt={HERO_IMAGE.alt}
+        src={image.src}
+        alt={image.alt}
         fill
         priority
         sizes="100vw"

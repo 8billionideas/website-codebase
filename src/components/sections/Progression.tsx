@@ -3,7 +3,7 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import Container from "@/components/layout/Container";
 import LevelModeToggle, { LevelText } from "@/components/shared/LevelModeToggle";
-import { progressionAreas, progressionBands, skillsProgressionSection as copy } from "@/content/skills-progression";
+import { progressionAreas, progressionBands, skillsProgressionSection } from "@/content/skills-progression";
 
 const PANEL_ID = "skills-progression-panel";
 const tabId = (index: number) => `skills-progression-tab-${index}`;
@@ -68,7 +68,9 @@ function Dot({ stage }: { stage: number }) {
 
 // Homepage: "Progressively building skills at every stage" – pick an area of learning to see how
 // it develops across the five stages of school.
-export default function Progression() {
+// /parents/online-academy passes its own heading copy.
+export default function Progression({ copy: copyOverride }: { copy?: typeof skillsProgressionSection } = {}) {
+  const copy = copyOverride ?? skillsProgressionSection;
   const [selected, setSelected] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
