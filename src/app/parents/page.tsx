@@ -7,7 +7,6 @@ import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
 import ParentCards from "@/components/parents/ParentCards";
 import ParentLearningAreas from "@/components/parents/ParentLearningAreas";
 import ParentSkills from "@/components/parents/ParentSkills";
-import ParentHowItWorks from "@/components/parents/ParentHowItWorks";
 import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
 import { parentsHome } from "@/content/parents";
 
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 // /parents: the hero and trust strip, the International GCSE (navy), the Online Academy, the eight
-// learning areas (light mint), the eight skills, How it works (navy) and the closing enquiry band.
+// learning areas (light mint), the eight skills and the closing enquiry band.
 // Text-led: no photos.
 export default function ParentsPage() {
   const { hero, trust, gcse, onlineAcademy } = parentsHome;
@@ -102,8 +101,6 @@ export default function ParentsPage() {
       <ParentLearningAreas tone="mint" />
 
       <ParentSkills tone="paper" />
-
-      <ParentHowItWorks />
 
       <ParentEnquiryBand />
     </>

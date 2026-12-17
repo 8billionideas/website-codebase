@@ -7,7 +7,6 @@ import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
 import ParentCards from "@/components/parents/ParentCards";
 import ParentLearningAreas from "@/components/parents/ParentLearningAreas";
 import ParentSkills from "@/components/parents/ParentSkills";
-import ParentHowItWorks from "@/components/parents/ParentHowItWorks";
 import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
 import { parentsOnlineAcademyPage } from "@/content/parents";
 
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 // /parents/online-academy: the hero, who it's for, how learning works (light mint), the eight learning
-// areas, the eight skills (light mint), a route to a qualification (navy), FAQs, How it works (navy) and the closing enquiry band
+// areas (tiles that open a panel), the eight skills (light mint), a route to a qualification (navy), FAQs and the closing enquiry band
 // ("Interested in" set to the Online Academy). Text-led: no photos.
 export default function ParentsOnlineAcademyPage() {
   const { hero, whoFor, howLearning, qualification, faq } = parentsOnlineAcademyPage;
@@ -55,7 +54,7 @@ export default function ParentsOnlineAcademyPage() {
         </Container>
       </section>
 
-      <ParentLearningAreas tone="paper" />
+      <ParentLearningAreas tone="paper" interactive />
 
       <ParentSkills tone="mint" />
 
@@ -75,8 +74,6 @@ export default function ParentsOnlineAcademyPage() {
       </section>
 
       <Faq headline={faq.heading} faqs={faq.items} tone="surface" spacing="tight" />
-
-      <ParentHowItWorks />
 
       <ParentEnquiryBand />
     </>

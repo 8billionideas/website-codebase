@@ -21,14 +21,6 @@ export const parentEnquiryBand = {
   cta: ENQUIRE_NOW,
 };
 
-// "How it works": the navy band on all three pages, before the closing band. The email address is
-// plain text, not a link.
-export const parentHowItWorks = {
-  heading: "How it works",
-  text: "Get in touch with us at hello@8billionideas.com and we’ll set up a call to take you through everything – the options, how it works and the next steps for your child.",
-  cta: ENQUIRE_NOW,
-};
-
 // "Eight skills your child will build": on /parents and /parents/online-academy.
 export const parentSkills = {
   eyebrow: "SKILLS FOR LIFE",
@@ -50,26 +42,74 @@ export const parentSkills = {
 // The two FAQ answers shared by both product pages.
 const FEES_ANSWER = "Fees depend on your child’s route – we’ll talk you through them on a call.";
 
-// "Eight learning areas, one set of skills": after the Online Academy on /parents, and after "How
-// learning works" on /parents/online-academy (ParentLearningAreas). The Critical Curriculum's eight
-// pillars, written for parents; Sustainability and Technology are coming soon.
+// The eight learning areas, before "Eight skills your child will build" on /parents (a two-column list:
+// name and line) and /parents/online-academy (ParentLearningAreaTiles: tiles that open a panel with
+// the area's detail and the skills it builds most – DRAFT, to be signed off). The Critical
+// Curriculum's eight pillars, written for parents; icons as on the schools homepage's pillar cards.
 export const parentLearningAreas = {
   eyebrow: "WHAT YOUR CHILD CAN EXPLORE",
-  headingStart: "Eight learning areas,",
-  headingItalic: "one set of skills",
-  lead: "Through the Online Academy, your child explores eight learning areas. Each one builds the same eight skills – so everything they learn connects.",
-  comingSoon: "Coming soon",
+  headingStart: "Eight learning areas",
+  headingItalic: "to explore",
+  lead: "Through the Online Academy, your child explores eight learning areas, each building skills they’ll use for life.",
+  skillsLabel: "Skills it builds most",
   areas: [
-    { name: "Entrepreneurship", text: "Spotting opportunities and turning ideas into action." },
-    { name: "Leadership", text: "Leading with confidence and bringing others with them." },
-    { name: "Wellbeing", text: "Understanding themselves and looking after their mind and body." },
-    { name: "Performance", text: "Building habits for focus, energy and doing their best." },
-    { name: "Careers", text: "Discovering future jobs and the skills they’ll need." },
-    { name: "Financial Literacy", text: "Making smart decisions about money." },
-    { name: "Sustainability", text: "Understanding the planet and how to protect it.", comingSoon: true },
-    { name: "Technology", text: "Using and understanding the technology shaping the world.", comingSoon: true },
+    {
+      name: "Entrepreneurship",
+      icon: "Lightbulb",
+      text: "Spotting opportunities and turning ideas into action.",
+      detail: "Your child learns to spot problems worth solving, develop ideas and pitch them with confidence.",
+      skills: ["Creative thinking", "Problem-solving", "Communication"],
+    },
+    {
+      name: "Leadership",
+      icon: "Users",
+      text: "Leading with confidence and bringing others with them.",
+      detail: "From teamwork to public speaking, your child learns how to lead, listen and bring others with them.",
+      skills: ["Communication", "Collaboration", "Decision-making"],
+    },
+    {
+      name: "Wellbeing",
+      icon: "Heart",
+      text: "Understanding themselves and looking after their mind and body.",
+      detail: "Your child explores emotions, resilience and healthy habits that help them feel their best.",
+      skills: ["Self-awareness", "Resilience"],
+    },
+    {
+      name: "Performance",
+      icon: "Activity",
+      text: "Building habits for focus, energy and doing their best.",
+      detail: "Focus, routines, sleep and nutrition – the habits behind doing their best.",
+      skills: ["Self-awareness", "Resilience", "Decision-making"],
+    },
+    {
+      name: "Careers",
+      icon: "Briefcase",
+      text: "Discovering future jobs and the skills they’ll need.",
+      detail: "Your child discovers future jobs, understands their strengths and prepares for the world of work.",
+      skills: ["Self-awareness", "Decision-making", "Communication"],
+    },
+    {
+      name: "Financial Literacy",
+      icon: "Coins",
+      text: "Making smart decisions about money.",
+      detail: "Budgeting, saving, earning and making smart money decisions for real life.",
+      skills: ["Decision-making", "Critical thinking", "Problem-solving"],
+    },
+    {
+      name: "Sustainability",
+      icon: "Leaf",
+      text: "Understanding the planet and how to protect it.",
+      detail: "Understanding the challenges facing our planet and designing solutions for a better future.",
+      skills: ["Critical thinking", "Creative thinking", "Collaboration"],
+    },
+    {
+      name: "Technology",
+      icon: "Cpu",
+      text: "Using and understanding the technology shaping the world.",
+      detail: "How technology works, how to use it well and how it’s shaping the world around them.",
+      skills: ["Critical thinking", "Problem-solving", "Creative thinking"],
+    },
   ],
-  linkLine: "Every area builds the eight skills below.",
 };
 
 // /parents
@@ -129,6 +169,12 @@ export const parentsGcsePage = {
     secondaryCta: { label: "How it works", href: "#how-the-qualification-works" },
   },
   why: {
+    // An approved image already on the site (the /curriculum implementation support band): adults only.
+    // Swap the path and alt text here to change it.
+    image: {
+      src: "/images/curriculum/implementation-support.webp",
+      alt: "A partnership manager smiling as she talks with two teachers around a table",
+    },
     headingStart: "Why it matters",
     headingItalic: "for your child",
     cards: [
@@ -176,6 +222,8 @@ export const parentsGcsePage = {
   // (gcse.projectThemes.pillars), shown as a list (/qualifications has no theme descriptions).
   topics: {
     eyebrow: "PROJECT THEMES",
+    themesLabel: "Project themes",
+    questionLabel: "Example research question",
     headingStart: "Topics your child",
     headingItalic: "can explore",
     // /qualifications' project themes intro, with "students" as "your child" ("Students can explore…").
@@ -211,6 +259,8 @@ export const parentsGcsePage = {
     // The agreed key message, word for word.
     text: "Your child doesn’t need to attend a school that offers the Global Skills GCSE to study the qualification. Through 8billionideas, families can explore how their child can access the qualification remotely through one of our virtual school partners.",
   },
+  // Not shown at the moment: the page's order (December 2026) ends with how it's assessed and the
+  // closing band. Kept so the FAQs can be put back with one line on the page.
   faq: {
     heading: "Frequently asked questions",
     items: [

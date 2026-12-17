@@ -1,27 +1,27 @@
-import { ArrowDown } from "lucide-react";
 import Container from "@/components/layout/Container";
 import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
 import ParentTextList from "@/components/parents/ParentTextList";
+import ParentLearningAreaTiles from "@/components/parents/ParentLearningAreaTiles";
 import { parentLearningAreas } from "@/content/parents";
 
-// "Eight learning areas, one set of skills", just before "Eight skills your child will build" on
-// /parents (light mint) and /parents/online-academy (paper): a two-column text list, then a line
-// leading into the skills.
-export default function ParentLearningAreas({ tone = "mint" }: { tone?: "mint" | "paper" }) {
-  const { eyebrow, headingStart, headingItalic, lead, areas, comingSoon, linkLine } = parentLearningAreas;
+// "Eight learning areas to explore", just before "Eight skills your child will build": on /parents
+// (light mint) a two-column text list; on /parents/online-academy (paper, interactive) tiles that open
+// a panel with each area's detail and the skills it builds most.
+export default function ParentLearningAreas({
+  tone = "mint",
+  interactive = false,
+}: {
+  tone?: "mint" | "paper";
+  interactive?: boolean;
+}) {
+  const { eyebrow, headingStart, headingItalic, lead, areas } = parentLearningAreas;
   return (
     <section className={`${tone === "mint" ? "bg-accent/[0.06]" : "bg-paper"} py-section-tight`}>
       <Container>
         <ParentSectionHeading eyebrow={eyebrow} headingStart={headingStart} headingItalic={headingItalic} lead={lead} />
         <div className="mt-content">
-          <ParentTextList
-            items={areas.map((area) => ({ name: area.name, text: area.text, tag: area.comingSoon ? comingSoon : undefined }))}
-          />
+          {interactive ? <ParentLearningAreaTiles /> : <ParentTextList items={areas.map(({ name, text }) => ({ name, text }))} />}
         </div>
-        <p className="mt-6 flex items-center gap-2 text-[16px] leading-[1.5] text-ink">
-          <ArrowDown className="h-4 w-4 shrink-0 text-accent-strong" strokeWidth={1.5} aria-hidden="true" />
-          {linkLine}
-        </p>
       </Container>
     </section>
   );

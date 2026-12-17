@@ -1,5 +1,6 @@
 // The 8billionideas logo, inline so it stays sharp at any size and the wordmark can change
-// colour. Source: public/images/logo.svg. The eight dots are always the brand green (#26C794);
+// colour. Source: public/images/logo.svg. The eight dots are the brand green (#26C794) – violet on the
+// parent side (the --color-logo-dots token in globals.css);
 // the wordmark follows `variant`: navy (#16234C) on light backgrounds, white on dark ones.
 // Size it by height (e.g. className="h-8 w-auto"); the width follows the 173:39 viewBox.
 const DOTS = [
@@ -46,7 +47,7 @@ export default function Logo({
       className={`${variant === "dark" ? "text-white" : "text-[#16234C]"} ${className}`}
     >
       {DOTS.map((d) => (
-        <path key={d} d={d} fill="#26C794" />
+        <path key={d} d={d} className="fill-logo-dots" />
       ))}
       {WORDMARK.map((d) => (
         <path key={d} d={d} fill="currentColor" />

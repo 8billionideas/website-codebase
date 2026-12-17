@@ -1,13 +1,11 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { Check, FileText } from "lucide-react";
+import Image from "next/image";
+import { Award, Check, FileText, House, Lightbulb, MessageCircle, type LucideIcon } from "lucide-react";
 import Container from "@/components/layout/Container";
-import Faq from "@/components/sections/Faq";
 import ParentPageHero from "@/components/parents/ParentPageHero";
 import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
-import ParentCards from "@/components/parents/ParentCards";
-import ParentTextList from "@/components/parents/ParentTextList";
-import ParentHowItWorks from "@/components/parents/ParentHowItWorks";
+import ParentThemeTabs from "@/components/parents/ParentThemeTabs";
 import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
 import { gcse } from "@/content/gcse";
 import { PILLARS, type PillarName } from "@/content/curriculumMapping";
@@ -25,11 +23,14 @@ const themes = [...gcse.projectThemes.pillars].sort(
   (x, y) => PILLARS.indexOf(x.name as PillarName) - PILLARS.indexOf(y.name as PillarName)
 );
 
-// /parents/international-gcse: the hero, why it matters, how the qualification works (navy), the
-// project themes, how it's assessed (light mint), studying from home, FAQs, How it works (navy) and the
-// closing enquiry band ("Interested in" set to the International GCSE). Text-led: no photos.
+const WHY_ICONS: Record<string, LucideIcon> = { Award, House, Lightbulb, MessageCircle };
+
+// /parents/international-gcse, top to bottom (Cam, December 2026): the hero, "Your child's school
+// doesn't need to offer it", why it matters (light mint, with an image), how the qualification works
+// (navy), the project themes (tabs), how it's assessed (light mint) and the closing enquiry band
+// ("Interested in" set to the International GCSE). The FAQs (copy kept in parents.ts) aren't shown.
 export default function ParentsInternationalGcsePage() {
-  const { hero, why, qualification, topics, assessed, fromHome, faq } = parentsGcsePage;
+  const { hero, why, qualification, topics, assessed, fromHome } = parentsGcsePage;
   // The assessment bar's two parts, as wide as their weightings (the descriptions below line up with
   // them from 768px).
   const columns = { "--parts": assessed.parts.map((part) => `${part.weighting}fr`).join(" ") } as CSSProperties;
@@ -43,11 +44,46 @@ export default function ParentsInternationalGcsePage() {
         secondary={hero.secondaryCta}
       />
 
+      {/* Studying from home: the heading on the left and the key message on the right from 1024px. */}
       <section className="bg-paper pt-lead pb-section-tight">
-        <Container>
-          <ParentSectionHeading headingStart={why.headingStart} headingItalic={why.headingItalic} />
-          <div className="mt-content">
-            <ParentCards cards={why.cards} />
+        <Container className="grid grid-cols-1 gap-lead lg:grid-cols-2 lg:items-end lg:gap-16">
+          <ParentSectionHeading eyebrow={fromHome.eyebrow} headingStart={fromHome.headingStart} headingItalic={fromHome.headingItalic} />
+          <p className="text-[18px] leading-[1.6] text-ink/70">{fromHome.text}</p>
+        </Container>
+      </section>
+
+      {/* Why it matters: the image beside the four points from 1024px (the image on top below). */}
+      <section className="bg-accent/[0.06] py-section-tight">
+        <Container className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+          {/* The photo fades to white on its left and bottom, so it's cropped in on the people (top right). */}
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl lg:aspect-[4/5]">
+            {/* Zoomed in 1.45×, so "sizes" asks for a larger file than the frame. */}
+            <Image
+              src={why.image.src}
+              alt={why.image.alt}
+              fill
+              sizes="(min-width: 1280px) 820px, (min-width: 1024px) 66vw, 145vw"
+              className="origin-[80%_15%] scale-[1.45] object-cover object-[80%_20%] mix-blend-multiply"
+            />
+          </div>
+          <div>
+            <ParentSectionHeading headingStart={why.headingStart} headingItalic={why.headingItalic} />
+            <ul className="mt-8 list-none divide-y divide-ink/10 border-y border-ink/10 p-0">
+              {why.cards.map((card) => {
+                const Icon = WHY_ICONS[card.icon] ?? Lightbulb;
+                return (
+                  <li key={card.title} className="flex gap-5 py-5">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/10">
+                      <Icon className="h-6 w-6 text-accent-strong" strokeWidth={1.5} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="text-[21px] font-normal leading-[1.3] text-ink md:text-[23px]">{card.title}</h3>
+                      <p className="mt-1 text-[16px] leading-[1.55] text-ink/70 md:text-[17px]">{card.text}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </Container>
       </section>
@@ -85,7 +121,11 @@ export default function ParentsInternationalGcsePage() {
             lead={topics.lead}
           />
           <div className="mt-content">
-            <ParentTextList items={themes.map((theme) => ({ name: theme.name, text: theme.question }))} />
+            <ParentThemeTabs
+              themes={themes.map(({ name, question }) => ({ name, question }))}
+              label={topics.themesLabel}
+              questionLabel={topics.questionLabel}
+            />
           </div>
         </Container>
       </section>
@@ -129,18 +169,6 @@ export default function ParentsInternationalGcsePage() {
           </div>
         </Container>
       </section>
-
-      {/* Studying from home: the heading on the left and the key message on the right from 1024px. */}
-      <section className="bg-paper py-section-tight">
-        <Container className="grid grid-cols-1 gap-lead lg:grid-cols-2 lg:items-end lg:gap-16">
-          <ParentSectionHeading eyebrow={fromHome.eyebrow} headingStart={fromHome.headingStart} headingItalic={fromHome.headingItalic} />
-          <p className="text-[18px] leading-[1.6] text-ink/70">{fromHome.text}</p>
-        </Container>
-      </section>
-
-      <Faq headline={faq.heading} faqs={faq.items} tone="surface" spacing="tight" />
-
-      <ParentHowItWorks />
 
       <ParentEnquiryBand />
     </>
