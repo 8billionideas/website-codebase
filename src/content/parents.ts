@@ -125,6 +125,8 @@ export const parentsHome = {
     image: {
       src: "/images/parents/parents-hero.webp",
       alt: "A student smiling while learning on a laptop at home, with a model wind turbine and notebooks on the desk.",
+      // Crops (CSS object-position): the band below the text under 1024px, and the background from 1024px.
+      position: { band: "74% 35%", background: "100% 55%" },
     },
   },
   // The approved headline figures, written as in sentences.
@@ -172,6 +174,13 @@ export const parentsGcsePage = {
     lead: "A skills-based, project-led qualification, developed and awarded by OxfordAQA.",
     primaryCta: ENQUIRE_NOW,
     secondaryCta: { label: "How it works", href: "#how-the-qualification-works" },
+    // The hero's background image (from ~/Downloads, December 2026), as on /parents. Swap the path and
+    // alt here; position as on parentsHome.hero.image.
+    image: {
+      src: "/images/parents/parents-gcse-hero.webp",
+      alt: "A student concentrating as he writes in a notebook, with a laptop and books on the desk.",
+      position: { band: "78% 30%", background: "100% 30%" },
+    },
   },
   why: {
     // An approved image already on the site (the /curriculum implementation support band): adults only.

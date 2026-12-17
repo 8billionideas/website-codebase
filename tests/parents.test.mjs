@@ -313,7 +313,7 @@ const sectionOrder = (page, names) => {
 };
 const THREE_PAGES = PARENT_PAGES.slice(0, 3);
 
-test("parent pages are their own: two set images (the /parents hero, the GCSE page), no school sections, no How it works band", () => {
+test("parent pages are their own: set images only (the /parents and GCSE heroes, the GCSE page), no school sections, no How it works band", () => {
   for (const file of [...THREE_PAGES, ...PARENT_COMPONENTS]) {
     const source = code(file);
     if (!["src/app/parents/international-gcse/page.tsx", "src/components/parents/ParentPageHero.tsx"].includes(file)) {
@@ -341,14 +341,20 @@ test("parent pages are their own: two set images (the /parents hero, the GCSE pa
   assert.equal(parents.parentsGcsePage.why.image.src, "/images/curriculum/implementation-support.webp");
   assert.ok(exists("public" + parents.parentsGcsePage.why.image.src));
   assert.match(read("src/components/curriculum/ImplementationSupportSection.tsx"), /implementation-support\.webp/);
-  // The /parents hero's background image, its path and alt text in parents.ts; only /parents passes one.
-  const heroImage = parents.parentsHome.hero.image;
-  assert.equal(heroImage.src, "/images/parents/parents-hero.webp");
-  assert.ok(exists("public" + heroImage.src));
-  assert.ok(statSync(new URL(`../public${heroImage.src}`, import.meta.url)).size < 400 * 1024);
-  assert.equal(heroImage.alt, "A student smiling while learning on a laptop at home, with a model wind turbine and notebooks on the desk.");
-  assert.match(read("src/app/parents/page.tsx"), /image=\{hero\.image\}/);
-  for (const page of THREE_PAGES.slice(1)) assert.doesNotMatch(read(page), /image=\{hero/, page);
+  // The /parents and /parents/international-gcse heroes' background images, their paths, alt text and
+  // crops in parents.ts; the Online Academy hero has none.
+  const heroImages = [
+    ["src/app/parents/page.tsx", parents.parentsHome.hero.image, "/images/parents/parents-hero.webp", "A student smiling while learning on a laptop at home, with a model wind turbine and notebooks on the desk."],
+    ["src/app/parents/international-gcse/page.tsx", parents.parentsGcsePage.hero.image, "/images/parents/parents-gcse-hero.webp", "A student concentrating as he writes in a notebook, with a laptop and books on the desk."],
+  ];
+  for (const [page, image, src, alt] of heroImages) {
+    assert.equal(image.src, src);
+    assert.equal(image.alt, alt);
+    assert.ok(statSync(new URL(`../public${image.src}`, import.meta.url)).size < 400 * 1024, src);
+    assert.ok(image.position.band && image.position.background, src);
+    assert.match(read(page), /image=\{hero\.image\}/, page);
+  }
+  assert.doesNotMatch(read("src/app/parents/online-academy/page.tsx"), /image=\{hero/);
   assert.equal(parents.parentEnquiryBand.heading, "Find the right learning pathway for your child.");
   assert.equal(
     parents.parentEnquiryBand.text,

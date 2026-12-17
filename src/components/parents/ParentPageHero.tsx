@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Container from "@/components/layout/Container";
 import EnquireButton from "@/components/parents/EnquireButton";
@@ -6,10 +7,11 @@ import Button from "@/components/ui/Button";
 // The hero on every parent page: paper, no image, eyebrow, heading (its final phrase, if given, in
 // italic in the accent colour) and a lead – left-aligned, as on the rest of the site – with an "Enquire now"
 // button unless it's turned off, and an optional outline button beside it (a link or an in-page jump).
-// With an image (/parents), from 1024px the photo fills the right 70% (62% up to 1279px) of a taller hero behind the text
+// With an image (/parents and /parents/international-gcse), from 1024px the photo fills the right 70% (62% up to 1279px) of a taller hero behind the text
 // (it fades to white on its left, multiplied into the paper, and a mask fades its left edge in so there's
 // no seam – the text sits on the faded side with no overlay; anchored right, so the desk's bottle and
-// books fall in the faded part); below 1024px it's a band under the text, cropped to the student.
+// books fall in the faded part); below 1024px it's a band under the text, cropped to the student. Each
+// image brings its own crops (object-position) for the band and the background.
 export default function ParentPageHero({
   eyebrow,
   headingStart,
@@ -25,7 +27,7 @@ export default function ParentPageHero({
   lead: string;
   enquire?: boolean;
   secondary?: { label: string; href: string };
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; position: { band: string; background: string } };
 }) {
   const content = (
     <>
@@ -62,7 +64,7 @@ export default function ParentPageHero({
   }
   return (
     <section className="relative isolate overflow-hidden bg-paper">
-      <Container className="relative z-10 pt-section pb-8 lg:flex lg:min-h-[620px] lg:items-center lg:py-20">
+      <Container className="relative z-10 pt-section pb-8 lg:flex lg:min-h-[640px] lg:items-center lg:py-20">
         <div className="lg:max-w-[540px]">{content}</div>
       </Container>
       <div className="relative h-[300px] sm:h-[380px] md:h-[460px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[62%] xl:w-[70%] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]">
@@ -72,7 +74,8 @@ export default function ParentPageHero({
           fill
           preload
           sizes="(min-width: 1280px) 70vw, (min-width: 1024px) 62vw, 100vw"
-          className="object-cover object-[74%_35%] mix-blend-multiply lg:object-[100%_55%]"
+          style={{ "--band": image.position.band, "--background": image.position.background } as CSSProperties}
+          className="object-cover object-(--band) mix-blend-multiply lg:object-(--background)"
         />
       </div>
     </section>

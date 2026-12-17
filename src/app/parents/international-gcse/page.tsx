@@ -42,10 +42,12 @@ export default function ParentsInternationalGcsePage() {
         headingItalic={hero.headingItalic}
         lead={hero.lead}
         secondary={hero.secondaryCta}
+        image={hero.image}
       />
 
-      {/* Studying from home: the heading on the left and the key message on the right from 1024px. */}
-      <section className="bg-paper pt-lead pb-section-tight">
+      {/* Studying from home: the heading on the left and the key message on the right from 1024px (the
+          full tight spacing above, clear of the hero image). */}
+      <section className="bg-paper py-section-tight">
         <Container className="grid grid-cols-1 gap-lead lg:grid-cols-2 lg:items-end lg:gap-16">
           <ParentSectionHeading eyebrow={fromHome.eyebrow} headingStart={fromHome.headingStart} headingItalic={fromHome.headingItalic} />
           <p className="text-[18px] leading-[1.6] text-ink/70">{fromHome.text}</p>
