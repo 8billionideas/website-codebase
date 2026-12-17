@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 };
 
 // /parents: the hero and trust strip, the International GCSE (navy), the Online Academy, the eight
-// learning areas (light mint), the eight skills and the closing enquiry band.
-// Text-led: no photos.
+// learning areas (light mint, a wheel), the eight skills (flip cards) and the closing enquiry band.
+// The hero has the page's one photo.
 export default function ParentsPage() {
   const { hero, trust, gcse, onlineAcademy } = parentsHome;
   return (
@@ -32,15 +32,12 @@ export default function ParentsPage() {
         image={hero.image}
       />
 
-      {/* Trust strip: one row from 768px (thin dividers between), stacked below. */}
+      {/* Trust strip: one centred line between thin rules (December 2026). */}
       <section className="bg-paper pb-section-tight" aria-label="About 8billionideas">
         <Container>
-          <ul className="grid list-none grid-cols-1 border-y border-ink/10 p-0 md:grid-cols-3 md:divide-x md:divide-ink/10">
+          <ul className="list-none border-y border-ink/10 p-0">
             {trust.map((item) => (
-              <li
-                key={item}
-                className="border-ink/10 py-5 text-[16px] leading-[1.45] text-ink not-last:border-b md:border-b-0 md:px-6 md:py-6 md:first:pl-0 md:last:pr-0"
-              >
+              <li key={item} className="py-5 text-center text-[16px] leading-[1.45] text-ink md:py-6 md:text-[17px]">
                 {item}
               </li>
             ))}
@@ -99,7 +96,7 @@ export default function ParentsPage() {
         </Container>
       </section>
 
-      <ParentLearningAreas tone="mint" />
+      <ParentLearningAreas tone="mint" variant="wheel" />
 
       <ParentSkills tone="paper" />
 

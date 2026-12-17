@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Award, Check, FileText, House, Lightbulb, MessageCircle, type LucideIcon } from "lucide-react";
+import { Award, Check, FileText, House, Lightbulb, MessageCircle, Users, type LucideIcon } from "lucide-react";
 import Container from "@/components/layout/Container";
 import ParentPageHero from "@/components/parents/ParentPageHero";
 import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
@@ -24,6 +24,8 @@ const themes = [...gcse.projectThemes.pillars].sort(
 );
 
 const WHY_ICONS: Record<string, LucideIcon> = { Award, House, Lightbulb, MessageCircle };
+// "Your child's school doesn't need to offer it": the three points' icons.
+const POINT_ICONS: Record<string, LucideIcon> = { Award, House, Users };
 
 // /parents/international-gcse, top to bottom (Cam, December 2026): the hero, "Your child's school
 // doesn't need to offer it", why it matters (light mint, with an image), how the qualification works
@@ -45,12 +47,34 @@ export default function ParentsInternationalGcsePage() {
         image={hero.image}
       />
 
-      {/* Studying from home: the heading on the left and the key message on the right from 1024px (the
-          full tight spacing above, clear of the hero image). */}
-      <section className="bg-paper py-section-tight">
-        <Container className="grid grid-cols-1 gap-lead lg:grid-cols-2 lg:items-end lg:gap-16">
-          <ParentSectionHeading eyebrow={fromHome.eyebrow} headingStart={fromHome.headingStart} headingItalic={fromHome.headingItalic} />
-          <p className="text-[18px] leading-[1.6] text-ink/70">{fromHome.text}</p>
+      {/* Studying from home, given room: the standard section spacing, a heading a step up, and from
+          1024px the heading and key message on the left with three points stacked on the right (all
+          stacked below). */}
+      <section className="bg-paper py-section">
+        <Container className="grid grid-cols-1 gap-12 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-20">
+          <div>
+            <p className="mb-eyebrow text-[12px] uppercase tracking-[0.25em] text-accent">{fromHome.eyebrow}</p>
+            <h2 className="max-w-[760px] text-balance text-[36px] font-light leading-[1.12] tracking-[-0.01em] text-ink md:text-[56px]">
+              {fromHome.headingStart} <em className="text-accent">{fromHome.headingItalic}</em>
+            </h2>
+            <p className="mt-lead max-w-[680px] text-[19px] leading-[1.6] text-ink/75 md:text-[21px]">{fromHome.text}</p>
+          </div>
+          <ul className="list-none space-y-8 p-0">
+            {fromHome.points.map((point) => {
+              const Icon = POINT_ICONS[point.icon] ?? Award;
+              return (
+                <li key={point.title} className="flex gap-5">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/10">
+                    <Icon className="h-6 w-6 text-accent" strokeWidth={1.5} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="text-[20px] font-normal leading-[1.3] text-ink">{point.title}</h3>
+                    <p className="mt-1.5 text-[16px] leading-[1.6] text-ink/70">{point.text}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </Container>
       </section>
 

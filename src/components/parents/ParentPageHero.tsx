@@ -3,6 +3,7 @@ import Image from "next/image";
 import Container from "@/components/layout/Container";
 import EnquireButton from "@/components/parents/EnquireButton";
 import Button from "@/components/ui/Button";
+import type { ParentHeroImage } from "@/content/parents";
 
 // The hero on every parent page: paper, no image, eyebrow, heading (its final phrase, if given, in
 // italic in the accent colour) and a lead – left-aligned, as on the rest of the site – with an "Enquire now"
@@ -11,7 +12,8 @@ import Button from "@/components/ui/Button";
 // (it fades to white on its left, multiplied into the paper, and a mask fades its left edge in so there's
 // no seam – the text sits on the faded side with no overlay; anchored right, so the desk's bottle and
 // books fall in the faded part); below 1024px it's a band under the text, cropped to the student. Each
-// image brings its own crops (object-position) for the band and the background.
+// image brings its own crops (object-position) for the band and the background. image={null} (the
+// Online Academy, until it has a photo) gives the same 640px hero with a soft violet shape on the right.
 export default function ParentPageHero({
   eyebrow,
   headingStart,
@@ -27,7 +29,7 @@ export default function ParentPageHero({
   lead: string;
   enquire?: boolean;
   secondary?: { label: string; href: string };
-  image?: { src: string; alt: string; position: { band: string; background: string } };
+  image?: ParentHeroImage | null;
 }) {
   const content = (
     <>
@@ -55,7 +57,7 @@ export default function ParentPageHero({
     </>
   );
 
-  if (!image) {
+  if (image === undefined) {
     return (
       <section className="bg-paper pt-section pb-content">
         <Container>{content}</Container>
@@ -64,20 +66,31 @@ export default function ParentPageHero({
   }
   return (
     <section className="relative isolate overflow-hidden bg-paper">
-      <Container className="relative z-10 pt-section pb-8 lg:flex lg:min-h-[640px] lg:items-center lg:py-20">
+      <Container
+        className={`relative z-10 pt-section lg:flex lg:min-h-[640px] lg:items-center lg:py-20 ${image ? "pb-8" : "pb-content"}`}
+      >
         <div className="lg:max-w-[540px]">{content}</div>
       </Container>
-      <div className="relative h-[300px] sm:h-[380px] md:h-[460px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[62%] xl:w-[70%] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          preload
-          sizes="(min-width: 1280px) 70vw, (min-width: 1024px) 62vw, 100vw"
-          style={{ "--band": image.position.band, "--background": image.position.background } as CSSProperties}
-          className="object-cover object-(--band) mix-blend-multiply lg:object-(--background)"
-        />
-      </div>
+      {image === null ? (
+        // The photos' violet arcs, as a soft shape: a faint glow and two thin rings, from 1024px.
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden w-[60%] lg:block">
+          <div className="absolute top-1/2 right-[-12%] aspect-square w-[85%] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--color-accent)_16%,transparent)_0%,color-mix(in_oklab,var(--color-accent)_6%,transparent)_45%,transparent_70%)]" />
+          <div className="absolute top-1/2 right-[2%] aspect-square w-[58%] -translate-y-1/2 rounded-full border border-accent/25" />
+          <div className="absolute top-[18%] right-[30%] aspect-square w-[26%] rounded-full bg-accent/[0.08]" />
+        </div>
+      ) : (
+        <div className="relative h-[300px] sm:h-[380px] md:h-[460px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[62%] xl:w-[70%] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            preload
+            sizes="(min-width: 1280px) 70vw, (min-width: 1024px) 62vw, 100vw"
+            style={{ "--band": image.position.band, "--background": image.position.background } as CSSProperties}
+            className="object-cover object-(--band) mix-blend-multiply lg:object-(--background)"
+          />
+        </div>
+      )}
     </section>
   );
 }

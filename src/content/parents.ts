@@ -11,6 +11,10 @@
 
 export type ParentInterest = "international-gcse" | "online-academy" | "not-sure";
 
+// A hero background image (ParentPageHero): its crops are CSS object-position values for the band below
+// the text (under 1024px) and the background (from 1024px).
+export type ParentHeroImage = { src: string; alt: string; position: { band: string; background: string } };
+
 export const ENQUIRE_NOW = "Enquire now";
 
 // The closing band on /parents, /parents/international-gcse and /parents/online-academy. Its button
@@ -27,15 +31,49 @@ export const parentSkills = {
   headingStart: "Eight skills",
   headingItalic: "your child will build",
   lead: "The skills that help young people thrive – at school, at university and in work.",
+  // The back of each flip card (DRAFT, December 2026).
+  noticeLabel: "You’ll notice it when…",
   skills: [
-    { title: "Critical thinking", text: "Questions what they read and hear, and forms their own views." },
-    { title: "Problem-solving", text: "Works through challenges instead of giving up." },
-    { title: "Creative thinking", text: "Comes up with original ideas and new ways of doing things." },
-    { title: "Communication", text: "Explains ideas clearly and speaks with confidence." },
-    { title: "Collaboration", text: "Works well with others, online and in person." },
-    { title: "Decision-making", text: "Weighs up options and makes considered choices." },
-    { title: "Self-awareness", text: "Understands their strengths and how they learn best." },
-    { title: "Resilience", text: "Bounces back from setbacks and keeps going." },
+    {
+      title: "Critical thinking",
+      text: "Questions what they read and hear, and forms their own views.",
+      notice: "They start asking ‘why?’ and checking where information comes from.",
+    },
+    {
+      title: "Problem-solving",
+      text: "Works through challenges instead of giving up.",
+      notice: "They break a big problem into steps and work through it.",
+    },
+    {
+      title: "Creative thinking",
+      text: "Comes up with original ideas and new ways of doing things.",
+      notice: "They come up with ideas you wouldn’t have thought of.",
+    },
+    {
+      title: "Communication",
+      text: "Explains ideas clearly and speaks with confidence.",
+      notice: "They explain their thinking clearly and speak up with confidence.",
+    },
+    {
+      title: "Collaboration",
+      text: "Works well with others, online and in person.",
+      notice: "They listen to others and share the work fairly.",
+    },
+    {
+      title: "Decision-making",
+      text: "Weighs up options and makes considered choices.",
+      notice: "They weigh up the options before they choose.",
+    },
+    {
+      title: "Self-awareness",
+      text: "Understands their strengths and how they learn best.",
+      notice: "They know what they’re good at and where they want to improve.",
+    },
+    {
+      title: "Resilience",
+      text: "Bounces back from setbacks and keeps going.",
+      notice: "They see a mistake as part of learning, not the end of it.",
+    },
   ],
 };
 
@@ -118,7 +156,8 @@ export const parentsHome = {
     eyebrow: "FOR PARENTS",
     headingStart: "Learning that prepares your child for life –",
     headingItalic: "wherever you are",
-    lead: "8billionideas helps families access the International GCSE Global Skills Projects and flexible online learning from home, through our virtual school partners.",
+    // DRAFT (December 2026).
+    lead: "Help your child build the skills, confidence and qualifications they need for the future – with flexible online learning and an internationally recognised qualification they can take from home.",
     primaryCta: ENQUIRE_NOW,
     secondaryCta: { label: "Explore the International GCSE", href: "/parents/international-gcse" },
     // The hero's background image (from ~/Downloads, December 2026). Swap the path and alt here.
@@ -129,12 +168,9 @@ export const parentsHome = {
       position: { band: "74% 35%", background: "100% 55%" },
     },
   },
-  // The approved headline figures, written as in sentences.
-  trust: [
-    "More than 350 schools",
-    "More than 1 million students",
-    "OxfordAQA’s teaching and learning partner for Global Skills Projects",
-  ],
+  // One centred line (December 2026). The school and student figures are gone; no other approved fact
+  // that's true for every partner was found that doesn't repeat the International GCSE facts below it.
+  trust: ["OxfordAQA’s teaching and learning partner for Global Skills Projects"],
   gcse: {
     eyebrow: "THE INTERNATIONAL GCSE",
     headingStart: "A qualification your child can take,",
@@ -272,6 +308,16 @@ export const parentsGcsePage = {
     headingItalic: "doesn’t need to offer it",
     // The agreed key message, word for word.
     text: "Your child doesn’t need to attend a school that offers the Global Skills GCSE to study the qualification. Through 8billionideas, families can explore how their child can access the qualification remotely through one of our virtual school partners.",
+    // DRAFT (December 2026).
+    points: [
+      { icon: "House", title: "Studied from home", text: "Your child takes the qualification remotely, wherever you live." },
+      {
+        icon: "Users",
+        title: "Supported by a virtual school partner",
+        text: "We’ll arrange access through one of our virtual school partners.",
+      },
+      { icon: "Award", title: "The same qualification", text: "Developed and awarded by OxfordAQA." },
+    ],
   },
   // Not shown at the moment: the page's order (December 2026) ends with how it's assessed and the
   // closing band. Kept so the FAQs can be put back with one line on the page.
@@ -307,6 +353,9 @@ export const parentsOnlineAcademyPage = {
     lead: "Engaging online learning from home, helping your child build confidence, creativity and real-world skills – wherever you live.",
     primaryCta: ENQUIRE_NOW,
     secondaryCta: { label: "How it works", href: "#how-learning-works" },
+    // Image slot: null shows the full-height hero with a soft violet shape on the right. To add a photo,
+    // give it { src, alt, position: { band, background } } as on parentsHome.hero.image.
+    image: null as ParentHeroImage | null,
   },
   whoFor: {
     headingStart: "Who it’s",
@@ -314,10 +363,28 @@ export const parentsOnlineAcademyPage = {
     // Partner-neutral, from the Online Academy option on the partner pages ("Best for students who
     // want to build skills without committing to the International GCSE pathway").
     lead: "For children who want to build skills for the future – whether or not they go on to the International GCSE.",
+    // DRAFT (December 2026).
     cards: [
-      { icon: "Globe", title: "Families who want flexibility", text: "Learning that works around your family’s routine." },
-      { icon: "Sparkles", title: "Children ready for more", text: "Practical, real-world learning alongside their studies." },
-      { icon: "GraduationCap", title: "Families looking for a qualification", text: "A route to the International GCSE, even if their school doesn’t offer it." },
+      {
+        icon: "Globe",
+        title: "Families who want flexibility",
+        text: "Learning from home, wherever you are in the world. Ideal for families who travel, relocate or simply want more choice in how their child learns.",
+      },
+      {
+        icon: "Sparkles",
+        title: "Children ready for more",
+        text: "For curious children who want to go beyond the classroom. They build practical, real-world skills alongside their usual studies.",
+      },
+      {
+        icon: "House",
+        title: "Home-schooling families",
+        text: "A structured, skills-based programme that complements home education. Your child learns through projects, challenges and discussion.",
+      },
+      {
+        icon: "GraduationCap",
+        title: "Families looking for a qualification",
+        text: "A route to the International GCSE Global Skills Projects, even if your child’s school doesn’t offer it. The qualification is developed and awarded by OxfordAQA.",
+      },
     ],
   },
   howLearning: {
@@ -327,10 +394,20 @@ export const parentsOnlineAcademyPage = {
     // Partner-neutral, from the Online Academy option on the partner pages ("Structured content and
     // activities"; "Development of confidence, creativity, and future-ready skills").
     lead: "Your child works through structured content and activities that develop confidence, creativity and future-ready skills.",
-    cards: [
-      { icon: "Monitor", title: "Online lessons", text: "Lessons your child takes part in online." },
-      { icon: "Lightbulb", title: "Projects and challenges", text: "Hands-on projects that put their learning into practice." },
-      { icon: "MessageCircle", title: "Support and feedback", text: "Guidance to help your child progress and stay on track." },
+    // Three numbered steps (DRAFT, December 2026).
+    steps: [
+      {
+        title: "Online sessions",
+        text: "Your child joins engaging online sessions from home. They explore new topics through discussion, activities and challenges.",
+      },
+      {
+        title: "Projects and challenges",
+        text: "Learning is put into practice through hands-on projects. Your child researches real issues, develops ideas and presents what they’ve created.",
+      },
+      {
+        title: "Support and feedback",
+        text: "Your child receives guidance and feedback along the way. It helps them reflect, improve and stay on track.",
+      },
     ],
   },
   qualification: {
@@ -341,6 +418,13 @@ export const parentsOnlineAcademyPage = {
     // Not "work towards" again: the heading says it.
     text: "The Online Academy can lead on to the International GCSE Global Skills Projects, developed and awarded by OxfordAQA.",
     cta: { label: "Find out more", href: "/parents/international-gcse", ariaLabel: "Find out more about the International GCSE" },
+    // DRAFT – confirm with the team. Matches /qualifications' traditional route (the qualification across
+    // Years 10 and 11); /qualifications also has a foundation route (Year 7, then the qualification in
+    // Years 8–9) and an accelerated route (Year 9). It states no ages.
+    pathway: [
+      { stage: "Key Stage 3 · Ages 11–14", text: "Build the skills through the Online Academy" },
+      { stage: "Years 10–11 · Ages 14–16", text: "Take the International GCSE Global Skills Projects" },
+    ],
   },
   faq: {
     heading: "Frequently asked questions",
