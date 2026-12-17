@@ -50,6 +50,28 @@ export const parentSkills = {
 // The two FAQ answers shared by both product pages.
 const FEES_ANSWER = "Fees depend on your child’s route – we’ll talk you through them on a call.";
 
+// "Eight learning areas, one set of skills": after the Online Academy on /parents, and after "How
+// learning works" on /parents/online-academy (ParentLearningAreas). The Critical Curriculum's eight
+// pillars, written for parents; Sustainability and Technology are coming soon.
+export const parentLearningAreas = {
+  eyebrow: "WHAT YOUR CHILD CAN EXPLORE",
+  headingStart: "Eight learning areas,",
+  headingItalic: "one set of skills",
+  lead: "Through the Online Academy, your child explores eight learning areas. Each one builds the same eight skills – so everything they learn connects.",
+  comingSoon: "Coming soon",
+  areas: [
+    { name: "Entrepreneurship", text: "Spotting opportunities and turning ideas into action." },
+    { name: "Leadership", text: "Leading with confidence and bringing others with them." },
+    { name: "Wellbeing", text: "Understanding themselves and looking after their mind and body." },
+    { name: "Performance", text: "Building habits for focus, energy and doing their best." },
+    { name: "Careers", text: "Discovering future jobs and the skills they’ll need." },
+    { name: "Financial Literacy", text: "Making smart decisions about money." },
+    { name: "Sustainability", text: "Understanding the planet and how to protect it.", comingSoon: true },
+    { name: "Technology", text: "Using and understanding the technology shaping the world.", comingSoon: true },
+  ],
+  linkLine: "Every area builds the eight skills below.",
+};
+
 // /parents
 export const parentsHome = {
   hero: {
@@ -70,18 +92,20 @@ export const parentsHome = {
     eyebrow: "THE INTERNATIONAL GCSE",
     headingStart: "A qualification your child can take,",
     headingItalic: "even if their school doesn’t offer it",
-    text: "The International GCSE Global Skills Projects is a skills-based, project-led qualification developed and awarded by OxfordAQA. Your child completes two practical projects over two years, and can study from home through one of our virtual school partners.",
+    // Reworded so it doesn't repeat the four facts beside it word for word.
+    text: "The International GCSE Global Skills Projects is a skills-based, project-led qualification. Your child investigates topics that interest them and is assessed on their project work – and can take it through one of our virtual school partners.",
     cta: { label: "Find out more", href: "/parents/international-gcse", ariaLabel: "Find out more about the International GCSE" },
     facts: ["Developed and awarded by OxfordAQA", "Two practical projects over two years", "Studied from home", "No exams"],
   },
   onlineAcademy: {
     eyebrow: "THE ONLINE ACADEMY",
-    headingStart: "Flexible online learning,",
-    headingItalic: "from home",
+    // Not "Flexible online learning, from home": the hero lead already says that.
+    headingStart: "Online learning",
+    headingItalic: "that fits around family life",
     text: "The Online Academy gives your child access to engaging online learning wherever you live – building the confidence, creativity and real-world skills they’ll use for life.",
     cards: [
       { icon: "Globe", title: "Learn from anywhere", text: "All your child needs is a computer and an internet connection." },
-      { icon: "Lightbulb", title: "Real-world skills", text: "Practical projects and challenges that build skills for the future." },
+      { icon: "Lightbulb", title: "Practical projects", text: "Projects and challenges that build skills for the future." },
       { icon: "MessageCircle", title: "Support along the way", text: "Guidance and feedback to help your child stay on track." },
       { icon: "GraduationCap", title: "A route to a qualification", text: "Work towards the International GCSE Global Skills Projects." },
     ],
@@ -99,7 +123,8 @@ export const parentsGcsePage = {
     headingStart: "The International GCSE your child can take",
     headingItalic: "from home",
     // Names OxfordAQA with the qualification on its first mention.
-    lead: "A skills-based, project-led qualification, developed and awarded by OxfordAQA – and your child’s school doesn’t need to offer it.",
+    // "Your child's school doesn't need to offer it" is the heading of its own section further down.
+    lead: "A skills-based, project-led qualification, developed and awarded by OxfordAQA.",
     primaryCta: ENQUIRE_NOW,
     secondaryCta: { label: "How it works", href: "#how-the-qualification-works" },
   },
@@ -107,10 +132,10 @@ export const parentsGcsePage = {
     headingStart: "Why it matters",
     headingItalic: "for your child",
     cards: [
-      { icon: "Award", title: "Internationally recognised", text: "Developed and awarded by OxfordAQA." },
-      { icon: "Lightbulb", title: "Learning by doing", text: "Your child explores real issues through two practical projects." },
+      { icon: "Award", title: "Internationally recognised", text: "An International GCSE from OxfordAQA." },
+      { icon: "Lightbulb", title: "Real issues, real projects", text: "Your child explores issues that matter to them through two practical projects." },
       { icon: "MessageCircle", title: "Skills that last", text: "Builds the thinking, communication and teamwork skills valued well beyond school." },
-      { icon: "House", title: "Studied from home", text: "Your child can take it through one of our virtual school partners." },
+      { icon: "House", title: "Available wherever you live", text: "Your child can study for it online through one of our virtual school partners." },
     ],
   },
   qualification: {
@@ -123,37 +148,61 @@ export const parentsGcsePage = {
         title: "Individual project",
         // /qualifications' Individual Project line (gcse.projectThemes.individual.line), word for word.
         text: "Students choose a topic that interests them and develop their own research question to investigate.",
+        // From /qualifications: the individual project (gcse.qualification.projects) and what students do
+        // throughout the qualification (Research, Plan, Create, Present, Reflect).
+        points: [
+          "Researches a topic of their own choice",
+          "Plans, creates, presents and reflects on their work",
+          "Produces an individual project that shows their understanding and ideas",
+          "Builds the ability to work independently",
+        ],
       },
       {
         label: "YEAR 2",
         title: "Group project",
         text: "Students work together on a student-led sustainability project, identifying a challenge that matters to them and developing solutions collaboratively.",
+        // From /qualifications: the group sustainability action project (gcse.qualification.projects and
+        // gcse.projectThemes.group).
+        points: [
+          "Explores a real-world sustainability issue as part of a team",
+          "Plans a response and puts their ideas into action",
+          "Produces a collaborative, student-led sustainability project",
+          "Builds teamwork by developing solutions together",
+        ],
       },
     ],
   },
   // The project themes and their example research questions come from /qualifications
-  // (gcse.projectThemes.pillars); each card opens to show its question.
+  // (gcse.projectThemes.pillars), shown as a list (/qualifications has no theme descriptions).
   topics: {
     eyebrow: "PROJECT THEMES",
     headingStart: "Topics your child",
     headingItalic: "can explore",
     // /qualifications' project themes intro, with "students" as "your child" ("Students can explore…").
     lead: "Your child can explore a wide range of real-world topics, from sustainability and technology to entrepreneurship and wellbeing.",
-    questionLabel: "Example research question",
   },
   // /qualifications' approved assessment wording (gcse.qualification), word for word.
   assessed: {
     headingStart: "How it’s",
     headingItalic: "assessed",
     text: "The Global Skills Projects qualification is assessed through two projects rather than a traditional written exam. Students explore real-world topics, research their ideas, work independently and collaboratively, and demonstrate what they’ve learned through practical work.",
-    points: [
+    // The two parts and their weightings, from gcse.qualification.projects, word for word.
+    parts: [
       {
-        title: "No written examination",
-        text: "Students are assessed through their project work, giving them the opportunity to demonstrate their learning in a different way.",
+        title: "Individual project",
+        weighting: 60,
+        text: "Students choose a topic to investigate, carry out research and develop an individual project that demonstrates their understanding, ideas and ability to work independently.",
       },
-      { title: "Individual project", text: "60%" },
-      { title: "Group sustainability action project", text: "40%" },
+      {
+        title: "Group sustainability action project",
+        weighting: 40,
+        text: "Students work together to explore a sustainability issue, plan a response and put their ideas into action through a collaborative project.",
+      },
     ],
+    noExam: {
+      title: "No written examination",
+      text: "Students are assessed through their project work, giving them the opportunity to demonstrate their learning in a different way.",
+    },
   },
   fromHome: {
     eyebrow: "STUDYING FROM HOME",
@@ -167,9 +216,8 @@ export const parentsGcsePage = {
     items: [
       {
         question: "Does my child’s school need to offer it?",
-        paragraphs: [
-          "No. Your child doesn’t need to attend a school that offers the Global Skills GCSE to study the qualification. Through 8billionideas, families can explore how their child can access the qualification remotely through one of our virtual school partners.",
-        ],
+        // Shortened: the full key message is the "Studying from home" section just above.
+        paragraphs: ["No. Families can access the qualification through 8billionideas, even if their child’s school doesn’t offer it."],
       },
       { question: "Can my child study from home?", paragraphs: ["Yes, through one of our virtual school partners."] },
       { question: "How long does it take?", paragraphs: ["Two years, with one project each year."] },
@@ -199,8 +247,11 @@ export const parentsOnlineAcademyPage = {
   whoFor: {
     headingStart: "Who it’s",
     headingItalic: "for",
+    // Partner-neutral, from the Online Academy option on the partner pages ("Best for students who
+    // want to build skills without committing to the International GCSE pathway").
+    lead: "For children who want to build skills for the future – whether or not they go on to the International GCSE.",
     cards: [
-      { icon: "Globe", title: "Families who want flexibility", text: "Learning from home, wherever you are in the world." },
+      { icon: "Globe", title: "Families who want flexibility", text: "Learning that works around your family’s routine." },
       { icon: "Sparkles", title: "Children ready for more", text: "Practical, real-world learning alongside their studies." },
       { icon: "GraduationCap", title: "Families looking for a qualification", text: "A route to the International GCSE, even if their school doesn’t offer it." },
     ],
@@ -209,8 +260,11 @@ export const parentsOnlineAcademyPage = {
     id: "how-learning-works",
     headingStart: "How learning",
     headingItalic: "works",
+    // Partner-neutral, from the Online Academy option on the partner pages ("Structured content and
+    // activities"; "Development of confidence, creativity, and future-ready skills").
+    lead: "Your child works through structured content and activities that develop confidence, creativity and future-ready skills.",
     cards: [
-      { icon: "Monitor", title: "Online lessons", text: "Engaging online sessions your child can join from home." },
+      { icon: "Monitor", title: "Online lessons", text: "Lessons your child takes part in online." },
       { icon: "Lightbulb", title: "Projects and challenges", text: "Hands-on projects that put their learning into practice." },
       { icon: "MessageCircle", title: "Support and feedback", text: "Guidance to help your child progress and stay on track." },
     ],
@@ -220,7 +274,8 @@ export const parentsOnlineAcademyPage = {
     headingStart: "Work towards",
     headingItalic: "the International GCSE",
     // The page's first mention of the qualification, with OxfordAQA.
-    text: "Through the Online Academy, your child can work towards the International GCSE Global Skills Projects, developed and awarded by OxfordAQA.",
+    // Not "work towards" again: the heading says it.
+    text: "The Online Academy can lead on to the International GCSE Global Skills Projects, developed and awarded by OxfordAQA.",
     cta: { label: "Find out more", href: "/parents/international-gcse", ariaLabel: "Find out more about the International GCSE" },
   },
   faq: {

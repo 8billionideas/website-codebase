@@ -3,7 +3,7 @@ import EnquireButton from "@/components/parents/EnquireButton";
 import Button from "@/components/ui/Button";
 
 // The hero on every parent page: paper, no image, eyebrow, heading (its final phrase, if given, in
-// italic accent green) and a lead – left-aligned, as on the rest of the site – with an "Enquire now"
+// italic in the accent colour) and a lead – left-aligned, as on the rest of the site – with an "Enquire now"
 // button unless it's turned off, and an optional outline button beside it (a link or an in-page jump).
 export default function ParentPageHero({
   eyebrow,

@@ -27,8 +27,8 @@ export interface ParentCard {
   text: string;
 }
 
-// A row of white cards (the site's card style: a light border, rounded corners and a green outline on
-// hover), each with a small icon, a title and a line of text. Four or three across from 1024px, two
+// A row of white cards (the site's card style: a light border, rounded corners and an accent outline on
+// hover; compact padding), each with a small icon, a title and a line of text. Four or three across from 1024px, two
 // from 768px, one below.
 export default function ParentCards({ cards, columns = 4 }: { cards: ParentCard[]; columns?: 3 | 4 }) {
   return (
@@ -42,11 +42,11 @@ export default function ParentCards({ cards, columns = 4 }: { cards: ParentCard[
         return (
           <li
             key={card.title}
-            className="rounded-xl border border-ink/10 bg-white p-6 transition-colors duration-200 hover:border-accent md:p-7"
+            className="rounded-xl border border-ink/10 bg-white p-5 transition-colors duration-200 hover:border-accent md:p-6"
           >
-            <Icon className="h-7 w-7 text-ink" strokeWidth={1.5} aria-hidden="true" />
-            <h3 className="mt-4 text-[19px] font-normal leading-[1.3] text-ink">{card.title}</h3>
-            <p className="mt-2 text-[15px] leading-[1.6] text-ink/70">{card.text}</p>
+            <Icon className="h-6 w-6 text-ink" strokeWidth={1.5} aria-hidden="true" />
+            <h3 className="mt-3 text-[19px] font-normal leading-[1.3] text-ink">{card.title}</h3>
+            <p className="mt-1.5 text-[15px] leading-[1.55] text-ink/70">{card.text}</p>
           </li>
         );
       })}

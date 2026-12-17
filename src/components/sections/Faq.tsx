@@ -34,6 +34,8 @@ interface FaqProps {
   // Drops answer links to this route, e.g. "/pricing" when shown on /pricing itself.
   hideLinksTo?: string;
   tone?: "surface" | "paper";
+  // "tight" uses the compact section spacing (the parent pages).
+  spacing?: "section" | "tight";
 }
 
 const TONE_BG = { surface: "bg-surface", paper: "bg-paper" } as const;
@@ -44,6 +46,7 @@ export default function Faq({
   includeSchema = true,
   hideLinksTo,
   tone = "surface",
+  spacing = "section",
 }: FaqProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const splitIndex = Math.ceil(faqs.length / 2);
@@ -125,7 +128,7 @@ export default function Faq({
   }
 
   return (
-    <section className={`${TONE_BG[tone]} py-section`}>
+    <section className={`${TONE_BG[tone]} ${spacing === "tight" ? "py-section-tight" : "py-section"}`}>
       <Container>
         <h2 className="text-h2 text-ink">{headline}</h2>
 

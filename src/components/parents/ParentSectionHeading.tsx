@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 
 // The site's section heading pattern for the parent pages: an optional eyebrow, a light-weight H2 whose
-// final phrase is italic accent green, and an optional lead. "dark" is for the navy bands.
+// final phrase is italic in the accent colour, and an optional lead. "dark" is for the navy bands (the
+// accent's lighter on-dark colour there, for contrast).
 export default function ParentSectionHeading({
   eyebrow,
   headingStart,
@@ -20,9 +21,10 @@ export default function ParentSectionHeading({
   id?: string;
 }) {
   const dark = tone === "dark";
+  const accentText = dark ? "text-accent-on-dark" : "text-accent";
   return (
     <div className={centred ? "mx-auto max-w-[760px] text-center" : ""}>
-      {eyebrow && <p className="mb-eyebrow text-[12px] uppercase tracking-[0.25em] text-accent">{eyebrow}</p>}
+      {eyebrow && <p className={`mb-eyebrow text-[12px] uppercase tracking-[0.25em] ${accentText}`}>{eyebrow}</p>}
       <h2
         id={id}
         className={`text-balance text-[32px] font-light leading-[1.15] tracking-[-0.01em] md:text-[48px] ${
@@ -33,7 +35,7 @@ export default function ParentSectionHeading({
         {headingItalic && (
           <>
             {" "}
-            <em className="text-accent">{headingItalic}</em>
+            <em className={accentText}>{headingItalic}</em>
           </>
         )}
       </h2>

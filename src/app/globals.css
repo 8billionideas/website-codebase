@@ -17,9 +17,17 @@
      - brand (violet) is a secondary/supporting accent — used sparingly for
        small highlights (eyebrows, active nav state, decorative borders,
        icons), not for primary buttons or headlines. It remains safe as
-       text, a link color, or white-on-fill. */
+       text, a link color, or white-on-fill.
+     The parent side (/parents…) swaps the accent for violet – see "Parent colour" below. */
   --color-brand: #6840fc;
   --color-accent: #21d199;
+  /* The accent's companion colours, so a theme can change all of them together:
+     - on-accent: text and icons on an accent fill (buttons, the active audience pill).
+     - accent-strong: the accent as small text on white (green is too light, so a darker green).
+     - accent-on-dark: the accent as text, icons and focus rings on ink/navy. */
+  --color-on-accent: #16213d;
+  --color-accent-strong: #0e7c5a;
+  --color-accent-on-dark: #21d199;
   --color-ink: #16213d;
   --color-paper: #fffdfa;
   --color-surface: #f4f2ef;
@@ -38,6 +46,20 @@
   --section-y: 4rem;
   --section-y-tight: 3rem;
   --content-gap: 2rem;
+}
+
+/* Parent colour (Cam, December 2026): every /parents page (its layout renders data-theme="parents")
+   uses violet instead of the accent green – headings' italic phrases, eyebrows, buttons (white text),
+   hover outlines, ticks, numbers, focus rings, the FAQ arrows and the enquiry form – including the
+   nav, the "For parents" pill, the footer and the enquiry pop-up. The schools side stays green. To
+   switch the parent side back to green, delete this block.
+   Contrast: white on #6840fc 5.6:1; #6840fc on paper 5.6:1. #6840fc on ink is only 2.8:1, so text
+   and icons on navy use the lighter #a996ff (6.4:1). */
+html:has([data-theme="parents"]) {
+  --color-accent: #6840fc;
+  --color-on-accent: #ffffff;
+  --color-accent-strong: #6840fc;
+  --color-accent-on-dark: #a996ff;
 }
 
 @media (min-width: 48rem) {
@@ -59,6 +81,9 @@
 @theme inline {
   --color-brand: var(--color-brand);
   --color-accent: var(--color-accent);
+  --color-on-accent: var(--color-on-accent);
+  --color-accent-strong: var(--color-accent-strong);
+  --color-accent-on-dark: var(--color-accent-on-dark);
   --color-ink: var(--color-ink);
   --color-paper: var(--color-paper);
   --color-surface: var(--color-surface);

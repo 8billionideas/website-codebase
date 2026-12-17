@@ -12,8 +12,8 @@ import { SHOW_MONEY_MASTERS } from "@/content/money-masters";
 import { isParentsPath } from "@/content/nav";
 
 const FOCUS_RING =
-  "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink";
-const COLUMN_LINK = `text-[16px] text-white/90 transition-colors hover:text-accent xl:whitespace-nowrap ${FOCUS_RING}`;
+  "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-on-dark focus-visible:ring-offset-2 focus-visible:ring-offset-ink";
+const COLUMN_LINK = `text-[16px] text-white/90 transition-colors hover:text-accent-on-dark xl:whitespace-nowrap ${FOCUS_RING}`;
 
 // Simple-icons style glyphs on a 24×24 grid, all filled with currentColor so they match.
 const SOCIAL_ICONS: Record<SocialNetwork, ReactNode> = {
@@ -48,7 +48,7 @@ function NewTabNote() {
 function FooterColumn({ heading, children }: { heading: string; children: ReactNode }) {
   return (
     <div>
-      <h2 className="text-[12px] font-normal uppercase tracking-[0.25em] text-accent">{heading}</h2>
+      <h2 className="text-[12px] font-normal uppercase tracking-[0.25em] text-accent-on-dark">{heading}</h2>
       <ul className="mt-5 flex list-none flex-col gap-3.5 p-0">{children}</ul>
     </div>
   );
@@ -105,7 +105,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`8billionideas on ${network}`}
-                    className={`block text-white/85 transition-colors hover:text-accent ${FOCUS_RING}`}
+                    className={`block text-white/85 transition-colors hover:text-accent-on-dark ${FOCUS_RING}`}
                   >
                     <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
                       {SOCIAL_ICONS[network]}

@@ -7,7 +7,7 @@ import { parentHowItWorks } from "@/content/parents";
 export default function ParentHowItWorks() {
   return (
     <>
-      <section className="bg-ink py-section">
+      <section className="bg-ink py-section-tight">
         <Container>
           <div className="mx-auto max-w-[760px] text-center">
             <h2 className="text-balance text-[34px] font-light leading-[1.15] tracking-[-0.01em] text-white md:text-[48px]">

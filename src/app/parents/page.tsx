@@ -5,6 +5,7 @@ import Button from "@/components/ui/Button";
 import ParentPageHero from "@/components/parents/ParentPageHero";
 import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
 import ParentCards from "@/components/parents/ParentCards";
+import ParentLearningAreas from "@/components/parents/ParentLearningAreas";
 import ParentSkills from "@/components/parents/ParentSkills";
 import ParentHowItWorks from "@/components/parents/ParentHowItWorks";
 import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
@@ -17,7 +18,8 @@ export const metadata: Metadata = {
 };
 
 // /parents: the hero and trust strip, the International GCSE (navy), the Online Academy, the eight
-// skills (light mint), How it works (navy) and the closing enquiry band. Text-led: no photos.
+// learning areas (light mint), the eight skills, How it works (navy) and the closing enquiry band.
+// Text-led: no photos.
 export default function ParentsPage() {
   const { hero, trust, gcse, onlineAcademy } = parentsHome;
   return (
@@ -31,7 +33,7 @@ export default function ParentsPage() {
       />
 
       {/* Trust strip: one row from 768px (thin dividers between), stacked below. */}
-      <section className="bg-paper pb-section" aria-label="About 8billionideas">
+      <section className="bg-paper pb-section-tight" aria-label="About 8billionideas">
         <Container>
           <ul className="grid list-none grid-cols-1 border-y border-ink/10 p-0 md:grid-cols-3 md:divide-x md:divide-ink/10">
             {trust.map((item) => (
@@ -47,7 +49,7 @@ export default function ParentsPage() {
       </section>
 
       {/* The International GCSE: two columns from 1024px, stacked below. */}
-      <section className="bg-ink py-section">
+      <section className="bg-ink py-section-tight">
         <Container className="grid grid-cols-1 gap-12 lg:grid-cols-[3fr_2fr] lg:items-center lg:gap-16">
           <div>
             <ParentSectionHeading
@@ -63,9 +65,9 @@ export default function ParentsPage() {
           </div>
           <ul className="list-none divide-y divide-white/10 border-y border-white/10 p-0">
             {gcse.facts.map((fact) => (
-              <li key={fact} className="flex items-center gap-4 py-5 text-[18px] leading-[1.4] text-white">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/15">
-                  <Check className="h-4 w-4 text-accent" strokeWidth={2} aria-hidden="true" />
+              <li key={fact} className="flex items-center gap-4 py-4 text-[18px] leading-[1.4] text-white">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-on-dark/15">
+                  <Check className="h-4 w-4 text-accent-on-dark" strokeWidth={2} aria-hidden="true" />
                 </span>
                 {fact}
               </li>
@@ -75,7 +77,7 @@ export default function ParentsPage() {
       </section>
 
       {/* The Online Academy. */}
-      <section className="bg-paper py-section">
+      <section className="bg-paper py-section-tight">
         <Container>
           <ParentSectionHeading
             eyebrow={onlineAcademy.eyebrow}
@@ -97,7 +99,9 @@ export default function ParentsPage() {
         </Container>
       </section>
 
-      <ParentSkills tone="mint" />
+      <ParentLearningAreas tone="mint" />
+
+      <ParentSkills tone="paper" />
 
       <ParentHowItWorks />
 

@@ -5,6 +5,7 @@ import Faq from "@/components/sections/Faq";
 import ParentPageHero from "@/components/parents/ParentPageHero";
 import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
 import ParentCards from "@/components/parents/ParentCards";
+import ParentLearningAreas from "@/components/parents/ParentLearningAreas";
 import ParentSkills from "@/components/parents/ParentSkills";
 import ParentHowItWorks from "@/components/parents/ParentHowItWorks";
 import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
@@ -16,8 +17,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/parents/online-academy" },
 };
 
-// /parents/online-academy: the hero, who it's for, how learning works (light mint), the eight skills,
-// a route to a qualification (navy), FAQs, How it works (navy) and the closing enquiry band
+// /parents/online-academy: the hero, who it's for, how learning works (light mint), the eight learning
+// areas, the eight skills (light mint), a route to a qualification (navy), FAQs, How it works (navy) and the closing enquiry band
 // ("Interested in" set to the Online Academy). Text-led: no photos.
 export default function ParentsOnlineAcademyPage() {
   const { hero, whoFor, howLearning, qualification, faq } = parentsOnlineAcademyPage;
@@ -31,9 +32,9 @@ export default function ParentsOnlineAcademyPage() {
         secondary={hero.secondaryCta}
       />
 
-      <section className="bg-paper pt-content pb-section">
+      <section className="bg-paper pt-lead pb-section-tight">
         <Container>
-          <ParentSectionHeading headingStart={whoFor.headingStart} headingItalic={whoFor.headingItalic} />
+          <ParentSectionHeading headingStart={whoFor.headingStart} headingItalic={whoFor.headingItalic} lead={whoFor.lead} />
           <div className="mt-content">
             <ParentCards cards={whoFor.cards} columns={3} />
           </div>
@@ -41,18 +42,24 @@ export default function ParentsOnlineAcademyPage() {
       </section>
 
       {/* The hero's "How it works" button jumps here. */}
-      <section id={howLearning.id} className="scroll-mt-20 bg-accent/[0.06] py-section">
+      <section id={howLearning.id} className="scroll-mt-20 bg-accent/[0.06] py-section-tight">
         <Container>
-          <ParentSectionHeading headingStart={howLearning.headingStart} headingItalic={howLearning.headingItalic} />
+          <ParentSectionHeading
+            headingStart={howLearning.headingStart}
+            headingItalic={howLearning.headingItalic}
+            lead={howLearning.lead}
+          />
           <div className="mt-content">
             <ParentCards cards={howLearning.cards} columns={3} />
           </div>
         </Container>
       </section>
 
-      <ParentSkills tone="paper" />
+      <ParentLearningAreas tone="paper" />
 
-      <section className="bg-ink py-section">
+      <ParentSkills tone="mint" />
+
+      <section className="bg-ink py-section-tight">
         <Container>
           <ParentSectionHeading
             eyebrow={qualification.eyebrow}
@@ -67,7 +74,7 @@ export default function ParentsOnlineAcademyPage() {
         </Container>
       </section>
 
-      <Faq headline={faq.heading} faqs={faq.items} tone="surface" />
+      <Faq headline={faq.heading} faqs={faq.items} tone="surface" spacing="tight" />
 
       <ParentHowItWorks />
 

@@ -2,8 +2,9 @@ import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { ArrowRight, Loader2 } from "lucide-react";
 
-// The one style for every button-style CTA on the site: green with ink text,
-// turning white (with a thin border and soft shadow) on hover. Inline text
+// The one style for every button-style CTA on the site: green with ink text (violet with white text
+// on the parent side – the on-accent colour in globals.css), turning white with ink text (with a thin
+// border and soft shadow) on hover. Inline text
 // links are not buttons and don't use this. variant="outline" (an ink outline on
 // a transparent background) is for a secondary choice shown beside a green
 // button at equal size, e.g. the cookie banner's Reject. variant="outline-dark" (a white outline
@@ -44,8 +45,8 @@ const SIZE_CLASSES: Record<Size, string> = {
 
 const VARIANT_CLASSES: Record<Variant, string> = {
   solid: [
-    "border-transparent bg-accent text-ink",
-    "not-disabled:hover:border-ink/15 not-disabled:hover:bg-white not-disabled:hover:shadow-[0_4px_14px_rgba(22,33,61,0.10)]",
+    "border-transparent bg-accent text-on-accent",
+    "not-disabled:hover:border-ink/15 not-disabled:hover:bg-white not-disabled:hover:text-ink not-disabled:hover:shadow-[0_4px_14px_rgba(22,33,61,0.10)]",
     "not-disabled:active:bg-white/90",
   ].join(" "),
   outline: "border-ink bg-transparent text-ink not-disabled:hover:bg-ink/[0.05] not-disabled:active:bg-ink/10",
