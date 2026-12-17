@@ -15,6 +15,10 @@ export type ParentInterest = "international-gcse" | "online-academy" | "not-sure
 // the text (under 1024px) and the background (from 1024px).
 export type ParentHeroImage = { src: string; alt: string; position: { band: string; background: string } };
 
+// "What happens after we enquire?", on the GCSE and Online Academy pages (DRAFT, December 2026).
+const AFTER_ENQUIRY_ANSWER =
+  "A member of our team will be in touch to arrange a call, talk through your child’s options and recommend the right route.";
+
 export const ENQUIRE_NOW = "Enquire now";
 
 // The closing band on /parents, /parents/international-gcse and /parents/online-academy. Its button
@@ -319,11 +323,17 @@ export const parentsGcsePage = {
       { icon: "Award", title: "The same qualification", text: "Developed and awarded by OxfordAQA." },
     ],
   },
-  // Not shown at the moment: the page's order (December 2026) ends with how it's assessed and the
-  // closing band. Kept so the FAQs can be put back with one line on the page.
+  // Shown again (December 2026), after how it's assessed. New questions DRAFT – confirm with the team;
+  // the others are unchanged.
   faq: {
     heading: "Frequently asked questions",
     items: [
+      {
+        question: "What ages is it for?",
+        paragraphs: [
+          "Most students start between the ages of 11 and 14, but it’s open to older students too. Students aged 11–12 can start with our foundation course before moving on to the qualification at 13–14.",
+        ],
+      },
       {
         question: "Does my child’s school need to offer it?",
         // Shortened: the full key message is the "Studying from home" section just above.
@@ -331,11 +341,21 @@ export const parentsGcsePage = {
       },
       { question: "Can my child study from home?", paragraphs: ["Yes, through one of our virtual school partners."] },
       { question: "How long does it take?", paragraphs: ["Two years, with one project each year."] },
+      { question: "How is it assessed?", paragraphs: ["Through your child’s two projects – there are no exams."] },
+      {
+        question: "Can my child take it alongside their other studies?",
+        paragraphs: ["Yes – it’s designed to sit alongside your child’s other studies, at school or at home."],
+      },
       {
         question: "Who awards the qualification?",
         paragraphs: ["OxfordAQA – with 8billionideas as OxfordAQA’s teaching and learning partner for Global Skills Projects."],
       },
+      {
+        question: "How much time does it take each week?",
+        paragraphs: ["It depends on your child’s route – we’ll talk you through the weekly commitment on a call."],
+      },
       { question: "How much does it cost?", paragraphs: [FEES_ANSWER] },
+      { question: "What happens after we enquire?", paragraphs: [AFTER_ENQUIRY_ANSWER] },
       { question: "How do we get started?", paragraphs: ["Get in touch and we’ll set up a call to talk you through the next steps."] },
     ],
   },
@@ -418,13 +438,23 @@ export const parentsOnlineAcademyPage = {
     // Not "work towards" again: the heading says it.
     text: "The Online Academy can lead on to the International GCSE Global Skills Projects, developed and awarded by OxfordAQA.",
     cta: { label: "Find out more", href: "/parents/international-gcse", ariaLabel: "Find out more about the International GCSE" },
-    // DRAFT – confirm with the team. Matches /qualifications' traditional route (the qualification across
-    // Years 10 and 11); /qualifications also has a foundation route (Year 7, then the qualification in
-    // Years 8–9) and an accelerated route (Year 9). It states no ages.
-    pathway: [
-      { stage: "Key Stage 3 · Ages 11–14", text: "Build the skills through the Online Academy" },
-      { stage: "Years 10–11 · Ages 14–16", text: "Take the International GCSE Global Skills Projects" },
+    // A three-stage timeline. DRAFT – confirm with the team. /qualifications gives year groups, not ages:
+    // a foundation route (Year 7, then the qualification in Years 8–9), an accelerated route (Year 9)
+    // and a traditional route (Years 10–11).
+    timeline: [
+      { ages: "Ages 11–12", title: "Foundation course", text: "Build the core skills and get ready for the qualification." },
+      {
+        ages: "Ages 13–14",
+        title: "International GCSE Global Skills Projects",
+        text: "Two practical projects over two years, developed and awarded by OxfordAQA.",
+      },
+      {
+        ages: "Ages 14+",
+        title: "Open to older students too",
+        text: "The qualification is suitable for older students as well – we’ll talk you through the options.",
+      },
     ],
+    timelineNote: "Most students start between the ages of 11 and 14.",
   },
   faq: {
     heading: "Frequently asked questions",
@@ -433,8 +463,28 @@ export const parentsOnlineAcademyPage = {
         question: "What ages is it for?",
         paragraphs: ["Programmes are available for a range of ages – we’ll talk you through the options for your child."],
       },
+      // New questions DRAFT (December 2026) – confirm with the team.
+      {
+        question: "What will my child learn?",
+        paragraphs: [
+          "Your child explores eight learning areas – from entrepreneurship and leadership to wellbeing and financial literacy – building eight skills they’ll use for life.",
+        ],
+      },
+      {
+        question: "Can we join from anywhere in the world?",
+        paragraphs: ["Yes. Tell us where you are and we’ll recommend the right virtual school partner for your family."],
+      },
+      {
+        question: "How much time does it take each week?",
+        paragraphs: ["It depends on your child’s route – we’ll talk you through it on a call."],
+      },
+      {
+        question: "Can it lead to a qualification?",
+        paragraphs: ["Yes – your child can work towards the International GCSE Global Skills Projects, developed and awarded by OxfordAQA."],
+      },
       { question: "What does my child need?", paragraphs: ["A computer or tablet and a reliable internet connection."] },
       { question: "How much does it cost?", paragraphs: [FEES_ANSWER] },
+      { question: "What happens after we enquire?", paragraphs: [AFTER_ENQUIRY_ANSWER] },
       { question: "How do we get started?", paragraphs: ["Get in touch and we’ll set up a call to talk you through everything."] },
     ],
   },

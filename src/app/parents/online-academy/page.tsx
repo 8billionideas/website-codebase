@@ -1,6 +1,5 @@
-import { Fragment } from "react";
 import type { Metadata } from "next";
-import { ArrowDown, ArrowRight, Globe, GraduationCap, House, Sparkles, type LucideIcon } from "lucide-react";
+import { Globe, GraduationCap, House, Sparkles, type LucideIcon } from "lucide-react";
 import Container from "@/components/layout/Container";
 import Button from "@/components/ui/Button";
 import Faq from "@/components/sections/Faq";
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
 // /parents/online-academy: the hero (full height, a violet shape until it has a photo), who it's for (four
 // cards, 2×2), how learning works (light mint, three numbered steps), the eight learning areas (tiles
 // that open a panel), the eight skills (light mint, flip cards), a route to a qualification (navy, with a
-// two-step pathway), FAQs and the closing enquiry band ("Interested in" set to the Online Academy).
+// three-stage timeline), FAQs and the closing enquiry band ("Interested in" set to the Online Academy).
 export default function ParentsOnlineAcademyPage() {
   const { hero, whoFor, howLearning, qualification, faq } = parentsOnlineAcademyPage;
   return (
@@ -65,8 +64,9 @@ export default function ParentsOnlineAcademyPage() {
       </section>
 
       {/* The hero's "How it works" button jumps here. */}
-      {/* How learning works: three numbered steps, side by side from 1024px with a thin rule above each,
-          stacked below. The hero's "How it works" button jumps here. */}
+      {/* How learning works: three steps, side by side from 1024px with a thin rule above each, stacked
+          below; the heading leads, the number is a small violet label. The hero's "How it works" button
+          jumps here. */}
       <section id={howLearning.id} className="scroll-mt-20 bg-accent/[0.06] py-section">
         <Container>
           <ParentSectionHeading
@@ -77,11 +77,11 @@ export default function ParentsOnlineAcademyPage() {
           <ol className="mt-content grid list-none grid-cols-1 gap-10 p-0 lg:grid-cols-3 lg:gap-12">
             {howLearning.steps.map((step, i) => (
               <li key={step.title} className="border-t border-accent/30 pt-6">
-                <p className="text-[56px] font-light leading-none tracking-[-0.02em] text-accent md:text-[72px]" aria-hidden="true">
+                <p className="text-[12px] font-medium uppercase tracking-[0.25em] text-accent-strong" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mt-5 text-[22px] font-normal leading-[1.3] text-ink md:text-[24px]">{step.title}</h3>
-                <p className="mt-2 max-w-[420px] text-[17px] leading-[1.65] text-ink/70">{step.text}</p>
+                <h3 className="mt-3 text-[26px] font-light leading-[1.2] text-ink md:text-[32px]">{step.title}</h3>
+                <p className="mt-3 max-w-[420px] text-[17px] leading-[1.65] text-ink/70">{step.text}</p>
               </li>
             ))}
           </ol>
@@ -101,24 +101,26 @@ export default function ParentsOnlineAcademyPage() {
             lead={qualification.text}
             tone="dark"
           />
-          {/* The two-step pathway (DRAFT – confirm with the team): side by side with an arrow from 768px,
-              stacked with a down arrow below. */}
-          <ol className="mt-content grid list-none grid-cols-1 items-stretch gap-3 p-0 md:grid-cols-[1fr_auto_1fr] md:gap-4">
-            {qualification.pathway.map((step, i) => (
-              <Fragment key={step.stage}>
-                {i > 0 && (
-                  <li aria-hidden="true" className="flex items-center justify-center text-accent-on-dark">
-                    <ArrowRight className="hidden h-6 w-6 md:block" strokeWidth={1.5} />
-                    <ArrowDown className="h-6 w-6 md:hidden" strokeWidth={1.5} />
-                  </li>
-                )}
-                <li className={`rounded-xl border p-6 md:p-7 ${i === 0 ? "border-white/15 bg-white/[0.04]" : "border-accent-on-dark/50 bg-accent-on-dark/10"}`}>
-                  <p className="text-[12px] uppercase tracking-[0.2em] text-accent-on-dark">{step.stage}</p>
-                  <p className="mt-2 text-[19px] leading-[1.4] text-white md:text-[20px]">{step.text}</p>
-                </li>
-              </Fragment>
+          {/* The three-stage timeline (DRAFT – confirm with the team): violet dots on a connecting line,
+              across from 768px (the line runs from each dot to the next column's), down the left below. */}
+          <ol className="mt-content grid list-none grid-cols-1 gap-8 p-0 md:grid-cols-3 md:gap-8">
+            {qualification.timeline.map((stage, i) => (
+              <li
+                key={stage.title}
+                className={`relative pl-9 md:pt-10 md:pl-0 ${
+                  i < qualification.timeline.length - 1
+                    ? "after:absolute after:top-5 after:-bottom-8 after:left-[7px] after:w-px after:bg-accent-on-dark/40 md:after:top-[7px] md:after:-right-8 md:after:bottom-auto md:after:left-5 md:after:h-px md:after:w-auto"
+                    : ""
+                }`}
+              >
+                <span aria-hidden="true" className="absolute top-1 left-0 h-[15px] w-[15px] rounded-full bg-accent-on-dark ring-4 ring-accent-on-dark/20 md:top-0" />
+                <p className="text-[12px] uppercase tracking-[0.2em] text-accent-on-dark">{stage.ages}</p>
+                <h3 className="mt-2 text-[20px] font-normal leading-[1.3] text-white md:text-[22px]">{stage.title}</h3>
+                <p className="mt-2 max-w-[360px] text-[16px] leading-[1.6] text-white/75">{stage.text}</p>
+              </li>
             ))}
           </ol>
+          <p className="mt-8 text-[16px] leading-[1.6] text-white/80">{qualification.timelineNote}</p>
           <Button href={qualification.cta.href} aria-label={qualification.cta.ariaLabel} arrow className="mt-content w-full sm:w-auto">
             {qualification.cta.label}
           </Button>

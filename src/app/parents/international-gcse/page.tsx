@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Award, Check, FileText, House, Lightbulb, MessageCircle, Users, type LucideIcon } from "lucide-react";
 import Container from "@/components/layout/Container";
+import Faq from "@/components/sections/Faq";
 import ParentPageHero from "@/components/parents/ParentPageHero";
 import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
 import ParentThemeTabs from "@/components/parents/ParentThemeTabs";
@@ -29,10 +30,10 @@ const POINT_ICONS: Record<string, LucideIcon> = { Award, House, Users };
 
 // /parents/international-gcse, top to bottom (Cam, December 2026): the hero, "Your child's school
 // doesn't need to offer it", why it matters (light mint, with an image), how the qualification works
-// (navy), the project themes (tabs), how it's assessed (light mint) and the closing enquiry band
-// ("Interested in" set to the International GCSE). The FAQs (copy kept in parents.ts) aren't shown.
+// (navy), the project themes (tabs), how it's assessed (light mint), FAQs and the closing enquiry band
+// ("Interested in" set to the International GCSE).
 export default function ParentsInternationalGcsePage() {
-  const { hero, why, qualification, topics, assessed, fromHome } = parentsGcsePage;
+  const { hero, why, qualification, topics, assessed, fromHome, faq } = parentsGcsePage;
   // The assessment bar's two parts, as wide as their weightings (the descriptions below line up with
   // them from 768px).
   const columns = { "--parts": assessed.parts.map((part) => `${part.weighting}fr`).join(" ") } as CSSProperties;
@@ -195,6 +196,9 @@ export default function ParentsInternationalGcsePage() {
           </div>
         </Container>
       </section>
+
+      {/* FAQs (shown again December 2026). */}
+      <Faq headline={faq.heading} faqs={faq.items} tone="surface" spacing="tight" />
 
       <ParentEnquiryBand />
     </>

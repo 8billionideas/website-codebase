@@ -5,7 +5,8 @@ import { useId, useRef, useState, type KeyboardEvent } from "react";
 // /parents/international-gcse, "Topics your child can explore": the project themes as tabs. From
 // 768px a vertical list of theme names on the left (the selected one in the accent colour with a left
 // border) and the selected theme's panel on the right; below that, a row of pills that scrolls sideways
-// above the panel. The panel fades and slides in when the theme changes. Arrow keys move between
+// above the panel. The panel is only as tall as its content, top-aligned with the list (December 2026),
+// and fades and slides in when the theme changes. Arrow keys move between
 // themes (and select them), Home and End jump to the first and last.
 export default function ParentThemeTabs({
   themes,
@@ -83,18 +84,18 @@ export default function ParentThemeTabs({
         role="tabpanel"
         aria-labelledby={`${baseId}-tab-${selected}`}
         tabIndex={0}
-        className="rounded-xl border border-ink/10 bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="self-start rounded-xl border border-ink/10 bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         {/* Keyed, so each theme's content fades and slides in. */}
         <div
           key={theme.name}
-          className="p-6 transition-[opacity,translate] duration-300 ease-out starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none md:p-10"
+          className="p-6 transition-[opacity,translate] duration-300 ease-out starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none md:p-8"
         >
           <p className="text-[14px] leading-[1.4] text-ink/55">
             {String(selected + 1).padStart(2, "0")} / {String(themes.length).padStart(2, "0")}
           </p>
-          <h3 className="mt-2 text-[28px] font-light leading-[1.2] text-ink md:text-[36px]">{theme.name}</h3>
-          <p className="mt-6 text-[12px] uppercase tracking-[0.2em] text-accent-strong">{questionLabel}</p>
+          <h3 className="mt-1 text-[26px] font-light leading-[1.2] text-ink md:text-[32px]">{theme.name}</h3>
+          <p className="mt-4 text-[12px] uppercase tracking-[0.2em] text-accent-strong">{questionLabel}</p>
           <p className="mt-2 max-w-[600px] text-[19px] leading-[1.5] text-ink/80 md:text-[22px]">{theme.question}</p>
         </div>
       </div>

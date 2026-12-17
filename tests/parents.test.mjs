@@ -44,7 +44,7 @@ const PARENT_COMPONENTS = [
   "src/components/parents/ParentSkillCard.tsx",
   "src/components/parents/ParentLearningAreas.tsx",
   "src/components/parents/ParentLearningAreaTiles.tsx",
-  "src/components/parents/ParentLearningAreaWheel.tsx",
+  "src/components/parents/ParentLearningAreaDots.tsx",
   "src/components/parents/ParentThemeTabs.tsx",
   "src/components/parents/ParentEnquiryBand.tsx",
   "src/components/parents/ParentEnquiryForm.tsx",
@@ -294,14 +294,12 @@ test("content rules: no partner names, prices, codes, unconfirmed claims or test
   // No prices (currency signs are only checked in the copy: "$" is code in the components). "How much
   // does it cost?" is answered without figures.
   assert.doesNotMatch(parentCopy(), /[£$€]|\d\s?(gbp|usd|aed)|\bper (student|year|month|term)\b|\bfee\b|\bpaid\b/i);
-  // No school language on the pages (the enquiry form keeps its "Child’s current year group" field), except
-  // the Online Academy's two-step pathway (Cam, December 2026: "Key Stage 3", "Years 10–11").
-  const { pathway, ...qualificationBand } = parents.parentsOnlineAcademyPage.qualification;
-  assert.deepEqual(pathway.map((step) => step.stage), ["Key Stage 3 · Ages 11–14", "Years 10–11 · Ages 14–16"]);
+  // No school language on the pages (the enquiry form keeps its "Child’s current year group" field); the
+  // Online Academy's timeline gives ages, not year groups.
   const pageCopy = JSON.stringify([
     parents.parentsHome,
     parents.parentsGcsePage,
-    { ...parents.parentsOnlineAcademyPage, qualification: qualificationBand },
+    parents.parentsOnlineAcademyPage,
     parents.parentSkills,
     parents.parentLearningAreas,
   ]);
@@ -392,7 +390,7 @@ test("parent colour: violet in one theme block, the schools side green", () => {
   assert.match(read("src/components/parents/ParentSectionHeading.tsx"), /dark \? "text-accent-on-dark" : "text-accent"/);
 });
 
-test("eight learning areas: a wheel on /parents, tiles that open a panel on /parents/online-academy", () => {
+test("eight learning areas: the logo's dots on /parents, tiles that open a panel on /parents/online-academy", () => {
   const areas = parents.parentLearningAreas;
   assert.equal(areas.eyebrow, "WHAT YOUR CHILD CAN EXPLORE");
   assert.equal(`${areas.headingStart} ${areas.headingItalic}`, "Eight learning areas to explore");
@@ -421,15 +419,16 @@ test("eight learning areas: a wheel on /parents, tiles that open a panel on /par
   }
   assert.equal(areas.areas[3].detail, "Focus, routines, sleep and nutrition – the habits behind doing their best.");
   assert.deepEqual(areas.areas[1].skills, ["Communication", "Collaboration", "Decision-making"]);
-  // The homepage has the wheel (pills below 768px); the Online Academy page has the tiles.
-  assert.match(read("src/app/parents/page.tsx"), /<ParentLearningAreas tone="mint" variant="wheel" \/>/);
+  // The homepage has the logo's dots beside a panel; the Online Academy page has the tiles.
+  assert.match(read("src/app/parents/page.tsx"), /<ParentLearningAreas tone="mint" variant="dots" \/>/);
   assert.match(read("src/app/parents/online-academy/page.tsx"), /<ParentLearningAreas tone="paper" variant="tiles" \/>/);
-  const wheel = read("src/components/parents/ParentLearningAreaWheel.tsx");
-  assert.equal((wheel.match(/role="tablist"/g) ?? []).length, 2);
-  assert.match(wheel, /onFocus: \(\) => setSelected\(i\)/);
-  assert.match(wheel, /ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1/);
-  assert.match(wheel, /md:hidden/);
-  assert.match(wheel, /motion-reduce:transition-none/);
+  assert.ok(!exists("src/components/parents/ParentLearningAreaWheel.tsx"));
+  const dots = read("src/components/parents/ParentLearningAreaDots.tsx");
+  // The logo mark's arrangement: two on top, four across the middle, two below on the right.
+  assert.match(dots, /\[60, 18\],\s*\[148, 18\],\s*\[18, 62\],\s*\[60, 62\],\s*\[104, 62\],\s*\[148, 62\],\s*\[104, 106\],\s*\[148, 106\]/);
+  for (const pattern of [/role="tablist"/, /role="tab"/, /role="tabpanel"/, /aria-label=\{a\.name\}/, /onFocus=\{\(\) => setSelected\(i\)\}/, /pointerType === "mouse"/, /ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1/, /motion-reduce:transition-none/, /useState\(0\)/]) {
+    assert.match(dots, pattern);
+  }
   const tiles = read("src/components/parents/ParentLearningAreaTiles.tsx");
   assert.match(tiles, /role="tablist"/);
   assert.match(tiles, /aria-selected=\{active\}/);
@@ -522,7 +521,7 @@ test("/parents/international-gcse: studying from home first, why it matters with
     assert.match(tabs, pattern);
   }
   assert.ok(!exists("src/components/parents/ParentThemeCards.tsx"));
-  // The order, top to bottom (no FAQs).
+  // The order, top to bottom (the FAQs shown again, December 2026).
   sectionOrder("src/app/parents/international-gcse/page.tsx", [
     "<ParentPageHero",
     "fromHome.headingStart",
@@ -530,9 +529,11 @@ test("/parents/international-gcse: studying from home first, why it matters with
     "qualification.headingStart",
     "<ParentThemeTabs",
     "assessed.headingStart",
+    "<Faq",
     "<ParentEnquiryBand",
   ]);
-  assert.doesNotMatch(gcsePage, /<Faq/);
+  // The topics panel is as tall as its content, top-aligned with the list.
+  assert.match(read("src/components/parents/ParentThemeTabs.tsx"), /className="self-start rounded-xl/);
   assert.equal(
     page.fromHome.text,
     "Your child doesn’t need to attend a school that offers the Global Skills GCSE to study the qualification. Through 8billionideas, families can explore how their child can access the qualification remotely through one of our virtual school partners."
@@ -546,14 +547,25 @@ test("/parents/international-gcse: studying from home first, why it matters with
   assert.match(gcsePage, /<section className="bg-paper py-section">\s*<Container className="grid grid-cols-1 gap-12 lg:grid-cols-\[7fr_5fr\]/);
   assert.match(gcsePage, /\{fromHome\.points\.map/);
   assert.deepEqual(page.faq.items.map((item) => item.question), [
+    "What ages is it for?",
     "Does my child’s school need to offer it?",
     "Can my child study from home?",
     "How long does it take?",
+    "How is it assessed?",
+    "Can my child take it alongside their other studies?",
     "Who awards the qualification?",
+    "How much time does it take each week?",
     "How much does it cost?",
+    "What happens after we enquire?",
     "How do we get started?",
   ]);
-  assert.equal(page.faq.items[4].paragraphs[0], "Fees depend on your child’s route – we’ll talk you through them on a call.");
+  const answer = (items, question) => items.find((item) => item.question === question).paragraphs[0];
+  assert.equal(answer(page.faq.items, "How much does it cost?"), "Fees depend on your child’s route – we’ll talk you through them on a call.");
+  assert.equal(answer(page.faq.items, "How is it assessed?"), "Through your child’s two projects – there are no exams.");
+  assert.equal(
+    answer(page.faq.items, "What happens after we enquire?"),
+    answer(parents.parentsOnlineAcademyPage.faq.items, "What happens after we enquire?")
+  );
 });
 
 test("/parents/online-academy: who it's for, how learning works, eight skills, a route to a qualification, FAQs", () => {
@@ -571,13 +583,27 @@ test("/parents/online-academy: who it's for, how learning works, eight skills, a
   assert.deepEqual(page.howLearning.steps.map((step) => step.title), ["Online sessions", "Projects and challenges", "Support and feedback"]);
   for (const item of [...page.whoFor.cards, ...page.howLearning.steps]) assert.equal(item.text.split(". ").length, 2, item.title);
   assert.equal(page.qualification.cta.href, "/parents/international-gcse");
+  // The three-stage timeline (DRAFT – confirm with the team).
+  assert.deepEqual(page.qualification.timeline.map((stage) => `${stage.ages} – ${stage.title}`), [
+    "Ages 11–12 – Foundation course",
+    "Ages 13–14 – International GCSE Global Skills Projects",
+    "Ages 14+ – Open to older students too",
+  ]);
+  assert.equal(page.qualification.timelineNote, "Most students start between the ages of 11 and 14.");
+  // The step numbers are small labels; the headings lead.
+  assert.match(read("src/app/parents/online-academy/page.tsx"), /text-\[12px\] font-medium uppercase tracking-\[0\.25em\] text-accent-strong/);
   assert.deepEqual(page.faq.items.map((item) => item.question), [
     "What ages is it for?",
+    "What will my child learn?",
+    "Can we join from anywhere in the world?",
+    "How much time does it take each week?",
+    "Can it lead to a qualification?",
     "What does my child need?",
     "How much does it cost?",
+    "What happens after we enquire?",
     "How do we get started?",
   ]);
-  sectionOrder("src/app/parents/online-academy/page.tsx", ["<ParentPageHero", "whoFor.cards", "howLearning.steps", "<ParentLearningAreas", "<ParentSkills", "qualification.pathway", "qualification.cta", "<Faq", "<ParentEnquiryBand"]);
+  sectionOrder("src/app/parents/online-academy/page.tsx", ["<ParentPageHero", "whoFor.cards", "howLearning.steps", "<ParentLearningAreas", "<ParentSkills", "qualification.timeline", "qualification.cta", "<Faq", "<ParentEnquiryBand"]);
 });
 
 test("/parents/contact: Get in touch with the form on the page; /parents/about unchanged", () => {

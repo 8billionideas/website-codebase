@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 // /parents: the hero and trust strip, the International GCSE (navy), the Online Academy, the eight
-// learning areas (light mint, a wheel), the eight skills (flip cards) and the closing enquiry band.
+// learning areas (light mint, the logo's dots), the eight skills (flip cards) and the closing enquiry band.
 // The hero has the page's one photo.
 export default function ParentsPage() {
   const { hero, trust, gcse, onlineAcademy } = parentsHome;
@@ -96,7 +96,7 @@ export default function ParentsPage() {
         </Container>
       </section>
 
-      <ParentLearningAreas tone="mint" variant="wheel" />
+      <ParentLearningAreas tone="mint" variant="dots" />
 
       <ParentSkills tone="paper" />
 
