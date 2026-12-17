@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import Container from "@/components/layout/Container";
-import { LogoMark } from "@/components/layout/Logo";
 import Button from "@/components/ui/Button";
 import ParentPageHero from "@/components/parents/ParentPageHero";
 import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
@@ -38,16 +37,17 @@ export default function ParentsPage() {
       />
 
       {/* Our mission, word for word from /about (aboutMission), in place of the trust strip (December
-          2026): a centred statement – the logo's dots, the eyebrow, then the line in the heading style
-          with its final phrase in italic violet. Paper, section-tight spacing, no rules or box. */}
-      <section className="bg-paper py-section-tight" aria-labelledby="our-mission">
+          2026): a slim transition section between the hero and the International GCSE – the eyebrow in a
+          quarter-width column, the line in the other three quarters at card-heading size, left-aligned
+          with a thin violet rule beside it and its final phrase in italic violet. Stacked below 768px.
+          Paper, no box or dividers, and less padding than the sections around it (py-content). */}
+      <section className="bg-paper py-content" aria-labelledby="our-mission">
         <Container>
-          <div className="mx-auto flex max-w-[760px] flex-col items-center text-center">
-            <LogoMark className="h-7 w-auto md:h-8" />
-            <p className="mt-5 text-[12px] uppercase tracking-[0.25em] text-accent">{aboutMission.eyebrow}</p>
+          <div className="grid grid-cols-1 gap-eyebrow md:grid-cols-4 md:gap-8">
+            <p className="text-[12px] uppercase tracking-[0.25em] text-accent md:pt-1">{aboutMission.eyebrow}</p>
             <h2
               id="our-mission"
-              className="mt-eyebrow text-balance text-[28px] font-light leading-[1.25] tracking-[-0.01em] text-ink md:text-[44px]"
+              className="max-w-[720px] border-l-2 border-accent pl-5 text-balance text-[22px] font-light leading-[1.35] tracking-[-0.01em] text-ink md:col-span-3 md:pl-6 md:text-[28px]"
             >
               {aboutMission.headingStart} {aboutMission.headingItalic}{" "}
               <em className="text-accent">{missionEnd}</em>.

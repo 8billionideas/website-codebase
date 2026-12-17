@@ -454,20 +454,25 @@ test("/parents: hero, our mission, International GCSE, Online Academy, eight ski
     "Help your child build the skills, confidence and qualifications they need for the future – with flexible online learning and an internationally recognised qualification they can take from home."
   );
   assert.deepEqual(hero.secondaryCta, { label: "Explore the International GCSE", href: "/parents/international-gcse" });
-  // Our mission (from /about, word for word) in place of the trust strip, December 2026: a centred
-  // statement – the logo's dots, the eyebrow, the line with its final phrase in italic violet; paper, no
-  // rules or box.
+  // Our mission (from /about, word for word) in place of the trust strip, December 2026: a slim
+  // two-column transition section – the eyebrow on the left, the line on the right with a thin violet rule
+  // beside it and its final phrase in italic violet; paper, no box or dividers, less padding than the
+  // sections around it. No logo mark, not centred.
   assert.equal(parents.parentsHome.trust, undefined);
   const home = read("src/app/parents/page.tsx");
   assert.match(home, /\{aboutMission\.headingStart\} \{aboutMission\.headingItalic\}\{" "\}\s*<em className="text-accent">\{missionEnd\}<\/em>\./);
   assert.match(home, /const missionEnd = aboutMission\.headingEnd\.replace\(\/\\\.\$\/, ""\);/);
-  assert.match(home, /<section className="bg-paper py-section-tight" aria-labelledby="our-mission">\s*<Container>\s*<div className="mx-auto flex max-w-\[760px\] flex-col items-center text-center">\s*<LogoMark /);
+  assert.match(home, /<section className="bg-paper py-content" aria-labelledby="our-mission">\s*<Container>\s*<div className="grid grid-cols-1 gap-eyebrow md:grid-cols-4 md:gap-8">/);
+  assert.match(home, /className="max-w-\[720px\] border-l-2 border-accent pl-5 text-balance text-\[22px\] font-light [^"]*md:col-span-3 [^"]*md:text-\[28px\]"/);
   const aboutCopy = read("src/content/about.ts");
   for (const part of ['headingStart: "Give every student on the planet the"', 'headingItalic: "skills, belief and values"', 'headingEnd: "to change the world."']) {
     assert.ok(aboutCopy.includes(part), part);
   }
   const mission = home.slice(home.indexOf("{/* Our mission"), home.indexOf("{/* The International GCSE"));
-  assert.doesNotMatch(mission, /border|rounded|shadow/);
+  // The rule beside the statement is the only border: no box, no dividers, no logo, not centred.
+  assert.deepEqual(mission.match(/border-[\w-]+/g), ["border-l-2", "border-accent"]);
+  assert.doesNotMatch(mission, /rounded|shadow|border-[ytb]\b|LogoMark|text-center|mx-auto/);
+  assert.doesNotMatch(read("src/components/layout/Logo.tsx"), /LogoMark/);
   // The offer headings at the standard size, as on the schools side (the larger size reverted).
   assert.doesNotMatch(home, /size="large"/);
   assert.equal(`${gcse.headingStart} ${gcse.headingItalic}`, "A qualification your child can take, even if their school doesn’t offer it");

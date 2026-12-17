@@ -55,16 +55,3 @@ export default function Logo({
     </svg>
   );
 }
-
-// The logo mark alone: the eight dots (the same paths, so brand green, violet on the parent side), for
-// decorative use beside text that names the company – hidden from screen readers. Size it by height
-// (e.g. className="h-8 w-auto"); the width follows the 52:39 viewBox (a unit of room so rounding never clips a dot).
-export function LogoMark({ className = "h-8 w-auto" }: { className?: string }) {
-  return (
-    <svg viewBox="-0.55 -0.48 52 39" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" className={`overflow-visible ${className}`}>
-      {DOTS.map((d) => (
-        <path key={d} d={d} className="fill-logo-dots" />
-      ))}
-    </svg>
-  );
-}
