@@ -48,16 +48,6 @@ export const audienceSwitch = {
   label: "Site sections",
   schools: { label: "For schools", href: "/" },
   parents: { label: "For families", href: "/families" },
-  roar: { label: "ROAR", href: "/roar" },
 };
 
-export type SiteSection = "schools" | "families" | "roar";
-
 export const isParentsPath = (pathname: string) => pathname === "/families" || pathname.startsWith("/families/");
-
-export const isRoarPath = (pathname: string) => pathname === "/roar" || pathname.startsWith("/roar/");
-
-// Which pill of the top bar is selected: ROAR on /roar and below, For families on /families and below,
-// For schools everywhere else.
-export const siteSection = (pathname: string): SiteSection =>
-  isParentsPath(pathname) ? "families" : isRoarPath(pathname) ? "roar" : "schools";
