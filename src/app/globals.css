@@ -30,6 +30,15 @@
   --color-accent-on-dark: #21d199;
   /* The logo's eight dots (src/components/layout/Logo.tsx): brand green, violet on the parent side. */
   --color-logo-dots: #26c794;
+  /* Button and switch tokens, so a theme can change them on its own (the Families palette below);
+     here they give the schools colours: primary buttons in the accent with on-accent text and a white
+     hover with ink text, outline buttons in ink. The switch tokens are set only by the Families
+     palette (the parent side's "For schools" pill). */
+  --color-action: var(--color-accent);
+  --color-on-action: var(--color-on-accent);
+  --color-action-hover: #ffffff;
+  --color-on-action-hover: var(--color-ink);
+  --color-secondary: var(--color-ink);
   --color-ink: #16213d;
   --color-paper: #fffdfa;
   --color-surface: #f4f2ef;
@@ -50,19 +59,59 @@
   --content-gap: 2rem;
 }
 
-/* Families palette (Cam, December 2026): every /families page (its layout renders
-   data-theme="parents") uses its own navy and violet instead of the schools' ink and green – navy for
-   the navy bands, the top bar, headings, body text, the footer and dark buttons; violet for headings'
-   italic phrases, eyebrows, buttons (white text), outlines and hover states, ticks, numbers, selected
-   states, links, focus rings, the FAQ arrows, the enquiry form, the nav, the "For families" pill and
-   the logo's dots (the wordmark keeps the logo's own navy). Mint is only for the "For schools" pill in
-   the top bar, so the schools side is signposted in its colour. The schools side is unchanged.
-   The three values live here: change them here, or delete this block to switch the parent side back to
-   the schools colours.
-   Contrast (WCAG AA): violet on paper 5.1:1, white on violet 5.2:1, navy on paper 15.9:1, navy on mint
-   8.7:1 (mint on navy the same). Violet on navy is only 3.1:1, so text and icons on navy use
-   --families-violet-on-navy, the violet mixed 60% with white (#a794fa, 6.3:1). Light violet tints
-   (bg-accent/…) derive from the violet through the accent token. */
+/* Families palette – option A, "Deep purple, green action" (Cam, December 2026): every /families page
+   (its layout renders data-theme="parents") uses its own colours instead of the schools' ink and green.
+   - Plum: navy bands, the top bar, the footer, dark surfaces and headings (the .bg-ink and heading
+     rules below swap ink for plum inside them).
+   - Navy: body text (--color-ink), for readability.
+   - Violet: every accent – italic heading phrases, eyebrows, outlines and outline buttons, hover and
+     selected states, ticks, numbers, nav links, focus rings, the FAQ arrows, the "For families" pill,
+     the mission rule and the logo's dots (the wordmark keeps the logo's own navy).
+   - Mint: actions only – every primary button (Button's solid variant: Enquire now, Find out more,
+     the form's submit…) is mint with plum text, a slightly darker mint on hover.
+   - The top bar's "For schools" pill is a white outline with white text.
+   The schools side is unchanged: its :root defaults for the action, secondary and switch tokens give
+   the schools colours. To change a colour, change it here; to restore the previous palette, replace
+   this block with the "Previous palette" below; delete both to switch the parent side back to the
+   schools colours.
+   Contrast (WCAG AA): plum on mint 9.4:1 (7.9:1 on the hover mint), white on plum 14.7:1, violet on
+   paper 6.1:1, white on violet 6.2:1, navy on paper 15.9:1. Violet on plum is only 2.4:1, so text and
+   icons on plum use --families-violet-on-dark, the violet mixed 50% with white (#ad9ef8, 6.3:1). Light
+   violet tints (bg-accent/…) derive from the violet through the accent token. */
+html:has([data-theme="parents"]) {
+  --families-plum: #2a1470;
+  --families-navy: #0e1e4a;
+  --families-violet: #5b3ef0;
+  --families-mint: #7ce3b0;
+  --families-mint-hover: color-mix(in srgb, var(--families-mint) 92%, black);
+  --families-violet-on-dark: color-mix(in srgb, var(--families-violet) 50%, white);
+
+  --color-ink: var(--families-navy);
+  --color-dark: var(--families-plum);
+  --color-brand: var(--families-violet);
+  --color-accent: var(--families-violet);
+  --color-on-accent: #ffffff;
+  --color-accent-strong: var(--families-violet);
+  --color-accent-on-dark: var(--families-violet-on-dark);
+  --color-logo-dots: var(--families-violet);
+  --color-action: var(--families-mint);
+  --color-on-action: var(--families-plum);
+  --color-action-hover: var(--families-mint-hover);
+  --color-on-action-hover: var(--families-plum);
+  --color-secondary: var(--families-violet);
+  --color-switch: #ffffff;
+  --color-switch-hover: rgb(255 255 255 / 0.15);
+  --color-on-switch-hover: #ffffff;
+}
+/* Dark surfaces (bg-ink: the navy bands, top bar, footer…) and headings use plum: ink is redefined for
+   them and everything inside them, so a heading's text-ink and a band's bg-ink both become plum while
+   body text stays navy. Headings set in white keep their class. */
+html:has([data-theme="parents"]) :is(.bg-ink, h1, h2, h3, h4, h5, h6) {
+  --color-ink: var(--color-dark);
+}
+
+/* Previous palette (navy, violet and schools mint; December 2026). To restore it, replace the block
+   above with this one (and keep the plum rule – --color-dark is navy here, so it changes nothing):
 html:has([data-theme="parents"]) {
   --families-navy: #0e1e4a;
   --families-violet: #6c4df6;
@@ -70,18 +119,27 @@ html:has([data-theme="parents"]) {
   --families-violet-on-navy: color-mix(in srgb, var(--families-violet) 60%, white);
 
   --color-ink: var(--families-navy);
+  --color-dark: var(--families-navy);
   --color-brand: var(--families-violet);
   --color-accent: var(--families-violet);
   --color-on-accent: #ffffff;
   --color-accent-strong: var(--families-violet);
   --color-accent-on-dark: var(--families-violet-on-navy);
   --color-logo-dots: var(--families-violet);
-  --color-schools-mint: var(--families-schools-mint);
+  --color-action: var(--families-violet);
+  --color-on-action: #ffffff;
+  --color-action-hover: #ffffff;
+  --color-on-action-hover: var(--families-navy);
+  --color-secondary: var(--families-navy);
+  --color-switch: var(--families-schools-mint);
+  --color-switch-hover: var(--families-schools-mint);
+  --color-on-switch-hover: var(--families-navy);
 }
+*/
 
 /* Violet on navy (Cam, December 2026): shared sections shown on the parent side (the About page's navy
    bands) colour text with the accent, which is green on navy at 8:1 but violet at only 2.8:1: there, it's
-   the lighter violet (6.3:1). Colour only – the type matches the schools side. */
+   the lighter violet. Colour only – the type matches the schools side. */
 html:has([data-theme="parents"]) .bg-ink .text-accent {
   color: var(--color-accent-on-dark);
 }
@@ -109,8 +167,16 @@ html:has([data-theme="parents"]) .bg-ink .text-accent {
   --color-accent-strong: var(--color-accent-strong);
   --color-accent-on-dark: var(--color-accent-on-dark);
   --color-logo-dots: var(--color-logo-dots);
-  /* Families only (the "For schools" pill on parent pages); unset on the schools side. */
-  --color-schools-mint: var(--color-schools-mint);
+  --color-action: var(--color-action);
+  --color-on-action: var(--color-on-action);
+  --color-action-hover: var(--color-action-hover);
+  --color-on-action-hover: var(--color-on-action-hover);
+  --color-secondary: var(--color-secondary);
+  /* Families only (the parent side's dark surfaces and "For schools" pill); unset on the schools side. */
+  --color-dark: var(--color-dark);
+  --color-switch: var(--color-switch);
+  --color-switch-hover: var(--color-switch-hover);
+  --color-on-switch-hover: var(--color-on-switch-hover);
   --color-ink: var(--color-ink);
   --color-paper: var(--color-paper);
   --color-surface: var(--color-surface);

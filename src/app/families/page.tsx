@@ -33,6 +33,7 @@ export default function ParentsPage() {
         headingItalic={hero.headingItalic}
         lead={hero.lead}
         secondary={hero.secondaryCta}
+        tags={hero.tags}
         image={hero.image}
       />
 

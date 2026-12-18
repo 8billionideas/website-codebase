@@ -393,7 +393,7 @@ test("parent colour: the Families palette in one theme block, the schools side g
   // The schools defaults.
   assert.match(css, /--color-accent: #21d199;[\s\S]*--color-on-accent: #16213d;[\s\S]*--color-accent-on-dark: #21d199;/);
   assert.match(read("src/app/families/layout.tsx"), /data-theme="parents"/);
-  assert.match(read("src/components/ui/Button.tsx"), /bg-accent text-on-accent/);
+  assert.match(read("src/components/ui/Button.tsx"), /bg-action text-on-action/);
   assert.match(read("src/components/layout/AudienceSwitch.tsx"), /bg-accent font-medium text-on-accent/);
   // No hard-coded greens on the parent side; navy sections use the on-dark accent.
   for (const file of [...THREE_PAGES, ...PARENT_COMPONENTS]) assert.doesNotMatch(read(file), /#21d199|#0e7c5a|#26c794/i, file);
@@ -695,28 +695,50 @@ test("the section is Families: /families routes, no /parents links left", () => 
   }
 });
 
-test("Families palette: navy, violet and schools mint in one theme block; the schools side unchanged", () => {
+test("Families palette (option A): plum, violet and mint in one theme block; the schools side unchanged", () => {
   const css = read("src/app/globals.css");
-  const block = css.slice(css.indexOf('html:has([data-theme="parents"]) {'), css.indexOf("}", css.indexOf('html:has([data-theme="parents"]) {')));
+  const start = css.indexOf('html:has([data-theme="parents"]) {');
+  const block = css.slice(start, css.indexOf("}", start));
   for (const line of [
+    "--families-plum: #2a1470;",
     "--families-navy: #0e1e4a;",
-    "--families-violet: #6c4df6;",
-    "--families-schools-mint: #5ed3a5;",
-    "--families-violet-on-navy: color-mix(in srgb, var(--families-violet) 60%, white);",
+    "--families-violet: #5b3ef0;",
+    "--families-mint: #7ce3b0;",
+    "--families-mint-hover: color-mix(in srgb, var(--families-mint) 92%, black);",
+    "--families-violet-on-dark: color-mix(in srgb, var(--families-violet) 50%, white);",
     "--color-ink: var(--families-navy);",
-    "--color-brand: var(--families-violet);",
+    "--color-dark: var(--families-plum);",
     "--color-accent: var(--families-violet);",
     "--color-on-accent: #ffffff;",
-    "--color-accent-on-dark: var(--families-violet-on-navy);",
+    "--color-accent-on-dark: var(--families-violet-on-dark);",
     "--color-logo-dots: var(--families-violet);",
-    "--color-schools-mint: var(--families-schools-mint);",
+    "--color-action: var(--families-mint);",
+    "--color-on-action: var(--families-plum);",
+    "--color-action-hover: var(--families-mint-hover);",
+    "--color-secondary: var(--families-violet);",
+    "--color-switch: #ffffff;",
   ]) {
     assert.ok(block.includes(line), line);
   }
-  // The schools palette in :root is as it was.
-  for (const line of ["--color-ink: #16213d;", "--color-accent: #21d199;", "--color-brand: #6840fc;", "--color-accent-on-dark: #21d199;"]) assert.ok(css.includes(line), line);
-  // Mint only on the "For schools" pill, on the parent side.
-  const pill = read("src/components/layout/AudienceSwitch.tsx");
-  assert.match(pill, /: parents\s*\? "border-schools-mint text-schools-mint hover:bg-schools-mint hover:text-ink"/);
-  for (const file of [...PARENT_PAGES, ...PARENT_COMPONENTS]) assert.doesNotMatch(read(file), /schools-mint|#16213d|#6840fc|#a996ff|rgba\(22, ?33, ?61/i, file);
+  // Plum for dark surfaces and headings; body text stays navy.
+  assert.match(css, /html:has\(\[data-theme="parents"\]\) :is\(\.bg-ink, h1, h2, h3, h4, h5, h6\) \{\s*--color-ink: var\(--color-dark\);/);
+  // The previous palette is kept, commented out, for a one-step restore.
+  assert.match(css, /\/\* Previous palette[\s\S]*--families-violet: #6c4df6;[\s\S]*--families-schools-mint: #5ed3a5;[\s\S]*\*\//);
+  // The schools palette and its button defaults in :root are as they were.
+  for (const line of ["--color-ink: #16213d;", "--color-accent: #21d199;", "--color-brand: #6840fc;", "--color-action: var(--color-accent);", "--color-on-action: var(--color-on-accent);", "--color-action-hover: #ffffff;", "--color-on-action-hover: var(--color-ink);", "--color-secondary: var(--color-ink);"]) {
+    assert.ok(css.includes(line), line);
+  }
+  // Buttons and the switch follow the tokens.
+  const button = read("src/components/ui/Button.tsx");
+  assert.match(button, /"border-transparent bg-action text-on-action"/);
+  assert.match(button, /not-disabled:hover:bg-action-hover not-disabled:hover:text-on-action-hover/);
+  assert.match(button, /outline: "border-secondary bg-transparent text-secondary/);
+  assert.match(read("src/components/layout/AudienceSwitch.tsx"), /: parents\s*\? "border-switch text-switch hover:bg-switch-hover hover:text-on-switch-hover"/);
+  // Mint is for actions only: no component names a colour (tone="mint" is the light accent tint).
+  for (const file of [...PARENT_PAGES, ...PARENT_COMPONENTS]) assert.doesNotMatch(read(file), /families-mint|schools-mint|#7ce3b0|#5ed3a5|#16213d|#0e1e4a|#2a1470|#5b3ef0|#6840fc|#a996ff|rgba\(22, ?33, ?61/i, file);
+  // The /families hero's two pills.
+  assert.deepEqual(parents.parentsHome.hero.tags, ["Flexible online", "Recognised GCSE"]);
+  assert.match(read("src/app/families/page.tsx"), /tags=\{hero\.tags\}/);
+  assert.match(read("src/components/parents/ParentPageHero.tsx"), /rounded-full border border-accent bg-accent\/\[0\.08\] px-3 py-1 text-\[13px\] leading-\[1\.4\] text-accent/);
 });
+

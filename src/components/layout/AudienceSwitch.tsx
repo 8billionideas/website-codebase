@@ -5,8 +5,8 @@ import { audienceSwitch } from "@/content/nav";
 // The current side (any /families route is Families) is solid accent with on-accent text (green with ink
 // on the schools side, violet with white on the parent side). On the schools side the other is an
 // outline in the accent's on-dark colour with white text, tinted on hover; on the parent side "For
-// schools" is in the schools' mint (the --color-schools-mint token, from the Families palette in
-// globals.css): a mint outline and text, filled mint with navy text on hover.
+// schools" follows the switch tokens of the Families palette (globals.css): a white outline with white
+// text, tinted white on hover.
 export default function AudienceSwitch({ parents }: { parents: boolean }) {
   const sides = [
     { ...audienceSwitch.schools, active: !parents },
@@ -23,7 +23,7 @@ export default function AudienceSwitch({ parents }: { parents: boolean }) {
             side.active
               ? "border-accent bg-accent font-medium text-on-accent"
               : parents
-                ? "border-schools-mint text-schools-mint hover:bg-schools-mint hover:text-ink"
+                ? "border-switch text-switch hover:bg-switch-hover hover:text-on-switch-hover"
                 : "border-accent-on-dark text-white hover:bg-accent/20"
           }`}
         >

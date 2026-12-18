@@ -164,6 +164,8 @@ export const parentsHome = {
     lead: "Help your child build the skills, confidence and qualifications they need for the future – with flexible online learning and an internationally recognised qualification they can take from home.",
     primaryCta: ENQUIRE_NOW,
     secondaryCta: { label: "Explore the International GCSE", href: "/families/international-gcse" },
+    // Small pills under the buttons (Cam, December 2026).
+    tags: ["Flexible online", "Recognised GCSE"],
     // The hero's background image (from ~/Downloads, December 2026). Swap the path and alt here.
     image: {
       src: "/images/parents/parents-hero.webp",

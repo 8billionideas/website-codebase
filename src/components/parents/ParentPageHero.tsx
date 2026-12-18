@@ -7,7 +7,8 @@ import type { ParentHeroImage } from "@/content/families";
 
 // The hero on every parent page: paper, no image, eyebrow, heading (its final phrase, if given, in
 // italic in the accent colour) and a lead – left-aligned, as on the rest of the site – with an "Enquire now"
-// button unless it's turned off, and an optional outline button beside it (a link or an in-page jump).
+// button unless it's turned off, and an optional outline button beside it (a link or an in-page jump),
+// then optional tags under the buttons (small pills: a violet outline on a light violet tint).
 // With an image (/families and /families/international-gcse), from 1024px the photo fills the right 70% (62% up to 1279px) of a taller hero behind the text
 // (it fades to white on its left, multiplied into the paper, and a mask fades its left edge in so there's
 // no seam – the text sits on the faded side with no overlay; anchored right, so the desk's bottle and
@@ -21,6 +22,7 @@ export default function ParentPageHero({
   lead,
   enquire = true,
   secondary,
+  tags,
   image,
 }: {
   eyebrow: string;
@@ -29,6 +31,7 @@ export default function ParentPageHero({
   lead: string;
   enquire?: boolean;
   secondary?: { label: string; href: string };
+  tags?: string[];
   image?: ParentHeroImage | null;
 }) {
   const content = (
@@ -53,6 +56,15 @@ export default function ParentPageHero({
             </Button>
           )}
         </div>
+      )}
+      {tags && tags.length > 0 && (
+        <ul className="mt-5 flex list-none flex-wrap gap-2 p-0">
+          {tags.map((tag) => (
+            <li key={tag} className="rounded-full border border-accent bg-accent/[0.08] px-3 py-1 text-[13px] leading-[1.4] text-accent">
+              {tag}
+            </li>
+          ))}
+        </ul>
       )}
     </>
   );

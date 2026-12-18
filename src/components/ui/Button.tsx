@@ -2,9 +2,9 @@ import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { ArrowRight, Loader2 } from "lucide-react";
 
-// The one style for every button-style CTA on the site: green with ink text (violet with white text
-// on the parent side – the on-accent colour in globals.css), turning white with ink text (with a thin
-// border and soft shadow) on hover. Inline text
+// The one style for every button-style CTA on the site: green with ink text, turning white with ink
+// text (with a thin border and soft shadow) on hover – on the parent side, mint with plum text and a
+// darker mint on hover (the action tokens in globals.css). Inline text
 // links are not buttons and don't use this. variant="outline" (an ink outline on
 // a transparent background) is for a secondary choice shown beside a green
 // button at equal size, e.g. the cookie banner's Reject. variant="outline-dark" (a white outline
@@ -44,12 +44,15 @@ const SIZE_CLASSES: Record<Size, string> = {
 };
 
 const VARIANT_CLASSES: Record<Variant, string> = {
+  // The action tokens (globals.css): the accent with on-accent text and a white hover with ink text on
+  // the schools side; mint with plum text and a darker mint hover in the Families palette.
   solid: [
-    "border-transparent bg-accent text-on-accent",
-    "not-disabled:hover:border-ink/15 not-disabled:hover:bg-white not-disabled:hover:text-ink not-disabled:hover:shadow-[0_4px_14px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]",
-    "not-disabled:active:bg-white/90",
+    "border-transparent bg-action text-on-action",
+    "not-disabled:hover:border-ink/15 not-disabled:hover:bg-action-hover not-disabled:hover:text-on-action-hover not-disabled:hover:shadow-[0_4px_14px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]",
+    "not-disabled:active:bg-action-hover/90",
   ].join(" "),
-  outline: "border-ink bg-transparent text-ink not-disabled:hover:bg-ink/[0.05] not-disabled:active:bg-ink/10",
+  // The secondary token: ink on the schools side, violet in the Families palette.
+  outline: "border-secondary bg-transparent text-secondary not-disabled:hover:bg-secondary/[0.05] not-disabled:active:bg-secondary/10",
   "outline-dark": [
     "border-white/60 bg-transparent text-white focus-visible:ring-offset-ink",
     "not-disabled:hover:border-white not-disabled:hover:bg-white/10 not-disabled:active:bg-white/15",
