@@ -345,12 +345,15 @@ export const parentsGcsePage = {
     },
   },
   why: {
-    // An approved image already on the site (the /curriculum implementation support band): adults only.
+    // From the section redesign mock-up (photo.jpg, December 2026), as an optimised WebP.
+    // IMAGE SOURCE/LICENCE TO BE CONFIRMED BEFORE LAUNCH.
     // Swap the path and alt text here to change it.
     image: {
-      src: "/images/curriculum/implementation-support.webp",
-      alt: "A partnership manager smiling as she talks with two teachers around a table",
+      src: "/images/families/gcse-why-it-matters.webp",
+      alt: "A teacher talking with a student at a table.",
     },
+    // The frosted label over the bottom of the photo.
+    label: { title: "International GCSE", text: "Awarded by OxfordAQA" },
     headingStart: "Why it matters",
     headingItalic: "for your child",
     cards: [
@@ -444,6 +447,8 @@ export const parentsGcsePage = {
       },
       { icon: "Award", title: "The same qualification", text: "Developed and awarded by OxfordAQA." },
     ],
+    // The small pill under the three steps (DRAFT, December 2026).
+    badge: "Awarded by OxfordAQA, whichever way your child studies",
   },
   // Shown again (December 2026), after how it's assessed. New questions DRAFT – confirm with the team;
   // the others are unchanged.

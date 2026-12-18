@@ -56,6 +56,8 @@ const PARENT_COMPONENTS = [
   "src/components/parents/ParentPathwayCards.tsx",
   "src/components/parents/ParentCountUp.tsx",
   "src/components/parents/ParentFamilyCards.tsx",
+  "src/components/parents/ParentReveal.tsx",
+  "src/components/parents/ParentWhyAccordion.tsx",
 ];
 const parentCopy = () => JSON.stringify(parents) + parents.parentEnquiry.success("Sam");
 
@@ -365,10 +367,12 @@ test("parent pages are their own: set images only (the /families and GCSE heroes
   }
   assert.ok(!exists("src/components/parents/ParentHowItWorks.tsx"));
   assert.equal(parents.parentHowItWorks, undefined);
-  // The GCSE page's image: an approved one already on the site, its path in parents.ts.
-  assert.equal(parents.parentsGcsePage.why.image.src, "/images/curriculum/implementation-support.webp");
+  // The GCSE page's "Why it matters" photo (from the section mock-up, December 2026), its path and alt
+  // text in families.ts, flagged until its source and licence are confirmed.
+  assert.equal(parents.parentsGcsePage.why.image.src, "/images/families/gcse-why-it-matters.webp");
+  assert.equal(parents.parentsGcsePage.why.image.alt, "A teacher talking with a student at a table.");
   assert.ok(exists("public" + parents.parentsGcsePage.why.image.src));
-  assert.match(read("src/components/curriculum/ImplementationSupportSection.tsx"), /implementation-support\.webp/);
+  assert.match(read("src/content/families.ts"), /IMAGE SOURCE\/LICENCE TO BE CONFIRMED BEFORE LAUNCH/);
   // The /families and /families/international-gcse heroes' background images, their paths, alt text and
   // crops in parents.ts; the Online Academy hero has an empty slot (null: the violet shape) for now.
   const heroImages = [
@@ -692,8 +696,22 @@ test("/families/international-gcse: studying from home first, why it matters wit
     "Supported by a virtual school partner",
     "The same qualification",
   ]);
-  assert.match(gcsePage, /<section className="bg-paper py-section">\s*<Container className="grid grid-cols-1 gap-12 lg:grid-cols-\[7fr_5fr\]/);
+  // Rebuilt from the section mock-up (December 2026): numbered step cards with a dashed connector, the
+  // pill underneath, then the photo with its frosted label beside the accordion; both fade up on scroll.
+  assert.match(gcsePage, /<section className="bg-paper py-section">/);
   assert.match(gcsePage, /\{fromHome\.points\.map/);
+  assert.match(gcsePage, /<ol className="relative/);
+  assert.match(gcsePage, /repeating-linear-gradient\(90deg,var\(--color-accent\)/);
+  assert.match(gcsePage, /group-hover\/step:bg-accent group-hover\/step:text-white/);
+  assert.equal(page.fromHome.badge, "Awarded by OxfordAQA, whichever way your child studies");
+  assert.deepEqual(page.why.label, { title: "International GCSE", text: "Awarded by OxfordAQA" });
+  assert.match(gcsePage, /<ParentWhyAccordion items=\{why\.cards\} \/>/);
+  assert.match(gcsePage, /<ParentReveal/);
+  const accordion = read("src/components/parents/ParentWhyAccordion.tsx");
+  for (const pattern of [/aria-expanded=\{isOpen\}/, /aria-controls=\{panelId\}/, /inert=\{!isOpen\}/, /useState<number \| null>\(0\)/, /rotate-45/, /grid-rows-\[0fr\]/, /motion-reduce:transition-none/]) {
+    assert.match(accordion, pattern);
+  }
+  assert.match(read("src/components/parents/ParentReveal.tsx"), /prefers-reduced-motion: reduce/);
   assert.deepEqual(page.faq.items.map((item) => item.question), [
     "What ages is it for?",
     "Does my child’s school need to offer it?",

@@ -1,13 +1,15 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Award, Check, FileText, House, Lightbulb, MessageCircle, Users, type LucideIcon } from "lucide-react";
+import { Award, Check, FileText, House, Users, type LucideIcon } from "lucide-react";
 import Container from "@/components/layout/Container";
 import Faq from "@/components/sections/Faq";
 import ParentPageHero from "@/components/parents/ParentPageHero";
 import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
 import ParentThemeTabs from "@/components/parents/ParentThemeTabs";
 import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
+import ParentReveal from "@/components/parents/ParentReveal";
+import ParentWhyAccordion from "@/components/parents/ParentWhyAccordion";
 import { gcse } from "@/content/gcse";
 import { PILLARS, type PillarName } from "@/content/curriculumMapping";
 import { parentsGcsePage } from "@/content/families";
@@ -24,12 +26,11 @@ const themes = [...gcse.projectThemes.pillars].sort(
   (x, y) => PILLARS.indexOf(x.name as PillarName) - PILLARS.indexOf(y.name as PillarName)
 );
 
-const WHY_ICONS: Record<string, LucideIcon> = { Award, House, Lightbulb, MessageCircle };
 // "Your child's school doesn't need to offer it": the three points' icons.
 const POINT_ICONS: Record<string, LucideIcon> = { Award, House, Users };
 
 // /families/international-gcse, top to bottom (Cam, December 2026): the hero, "Your child's school
-// doesn't need to offer it", why it matters (light mint, with an image), how the qualification works
+// doesn't need to offer it" (three step cards), why it matters (light tint, the photo beside an accordion), how the qualification works
 // (navy), the project themes (tabs), how it's assessed (light mint), FAQs and the closing enquiry band
 // ("Interested in" set to the International GCSE).
 export default function ParentsInternationalGcsePage() {
@@ -48,70 +49,93 @@ export default function ParentsInternationalGcsePage() {
         image={hero.image}
       />
 
-      {/* Studying from home, given room: the standard section spacing, a heading a step up, and from
-          1024px the heading and key message on the left with three points stacked on the right (all
-          stacked below). */}
+      {/* "Your child's school doesn't need to offer it" (Cam, December 2026, from the section mock-up): the
+          heading on the left and the key message on the right from 1024px, then three numbered step cards
+          in a row from 1024px (stacked below), each with a round icon badge over its top edge, joined by a
+          dashed violet line behind them (only when they're in a row); hovering a card lifts it, softens its border
+          to violet and fills the badge. A small pill underneath. Each block fades up as it scrolls in. */}
       <section className="bg-paper py-section">
-        <Container className="grid grid-cols-1 gap-12 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-20">
-          <div>
-            <p className="mb-eyebrow text-[12px] uppercase tracking-[0.25em] text-accent">{fromHome.eyebrow}</p>
-            <h2 className="max-w-[760px] text-balance text-[36px] font-light leading-[1.12] tracking-[-0.01em] text-ink md:text-[56px]">
-              {fromHome.headingStart} <em className="text-accent">{fromHome.headingItalic}</em>
-            </h2>
-            <p className="mt-lead max-w-[680px] text-[19px] leading-[1.6] text-ink/75 md:text-[21px]">{fromHome.text}</p>
+        <Container>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.05fr_1fr] lg:items-end lg:gap-[72px] xl:grid-cols-[1.2fr_1fr]">
+            <ParentReveal>
+              <p className="mb-eyebrow text-[12px] uppercase tracking-[0.25em] text-accent">{fromHome.eyebrow}</p>
+              <h2 className="text-balance text-[34px] font-light leading-[1.12] tracking-[-0.01em] text-ink md:text-[48px] xl:text-[52px]">
+                {fromHome.headingStart} <em className="text-accent xl:block xl:whitespace-nowrap">{fromHome.headingItalic}</em>
+              </h2>
+            </ParentReveal>
+            <ParentReveal as="p" className="max-w-[520px] text-[17px] leading-[1.7] text-ink/75 md:text-[18px]">
+              {fromHome.text}
+            </ParentReveal>
           </div>
-          <ul className="list-none space-y-8 p-0">
-            {fromHome.points.map((point) => {
+          <ol className="relative mt-[88px] grid list-none grid-cols-1 gap-[70px] p-0 lg:mt-[100px] lg:grid-cols-3 lg:gap-6">
+            {/* The connector, level with the badges' centres; the cards cover it, so it shows between them. */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-[8%] top-[7px] hidden h-px bg-[repeating-linear-gradient(90deg,var(--color-accent)_0_6px,transparent_6px_12px)] opacity-45 lg:block"
+            />
+            {fromHome.points.map((point, index) => {
               const Icon = POINT_ICONS[point.icon] ?? Award;
               return (
-                <li key={point.title} className="flex gap-5">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/10">
-                    <Icon className="h-6 w-6 text-accent" strokeWidth={1.5} aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3 className="text-[20px] font-normal leading-[1.3] text-ink">{point.title}</h3>
-                    <p className="mt-1.5 text-[16px] leading-[1.6] text-ink/70">{point.text}</p>
+                <ParentReveal key={point.title} as="li" delay={index * 100} className="relative flex">
+                  <div className="group/step relative flex w-full flex-col rounded-2xl border border-accent/15 bg-white px-6 pb-8 pt-[34px] transition-[translate,box-shadow,border-color] duration-[350ms] ease-out hover:-translate-y-1.5 hover:border-accent/35 hover:shadow-[0_24px_48px_-24px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:px-[30px]">
+                    <span aria-hidden="true" className="absolute right-6 top-[26px] text-[13px] tracking-[0.1em] text-accent/60 lg:right-7">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="-mt-[62px] mb-[22px] flex h-[70px] w-[70px] items-center justify-center rounded-full border-[6px] border-paper bg-[color-mix(in_srgb,var(--color-accent)_10%,var(--color-paper))] text-accent transition-colors duration-[350ms] group-hover/step:bg-accent group-hover/step:text-white motion-reduce:transition-none"
+                    >
+                      <Icon className="h-[22px] w-[22px]" strokeWidth={1.5} />
+                    </span>
+                    <h3 className="mb-2.5 text-[20px] font-normal leading-[1.3] text-ink">{point.title}</h3>
+                    <p className="text-[15px] leading-[1.65] text-ink/70">{point.text}</p>
                   </div>
-                </li>
+                </ParentReveal>
               );
             })}
-          </ul>
+          </ol>
+          <ParentReveal className="mt-9">
+            <p className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-4 py-2 text-[13px] leading-[1.4] text-ink">
+              <span aria-hidden="true" className="h-[7px] w-[7px] shrink-0 rounded-full bg-accent" />
+              {fromHome.badge}
+            </p>
+          </ParentReveal>
         </Container>
       </section>
 
-      {/* Why it matters: the image beside the four points from 1024px (the image on top below). */}
+      {/* Why it matters (Cam, December 2026, from the section mock-up): the photo in a rounded frame with a
+          soft dark fade at its foot and a frosted label over it, beside the heading and a four-point
+          accordion from 1024px (stacked below). IMAGE SOURCE/LICENCE TO BE CONFIRMED BEFORE LAUNCH. */}
       <section className="bg-accent/[0.06] py-section-tight">
-        <Container className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
-          {/* The photo fades to white on its left and bottom, so it's cropped in on the people (top right). */}
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl lg:aspect-[4/5]">
-            {/* Zoomed in 1.45×, so "sizes" asks for a larger file than the frame. */}
+        <Container className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
+          <ParentReveal className="relative aspect-[4/3.4] w-full overflow-hidden rounded-[28px] shadow-[0_40px_70px_-40px_color-mix(in_srgb,var(--color-dark)_50%,transparent)] lg:aspect-[4/4.6]">
             <Image
               src={why.image.src}
               alt={why.image.alt}
               fill
-              sizes="(min-width: 1280px) 820px, (min-width: 1024px) 66vw, 145vw"
-              className="origin-[80%_15%] scale-[1.45] object-cover object-[80%_20%] mix-blend-multiply"
+              sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 100vw"
+              className="object-cover object-[60%_30%]"
             />
-          </div>
-          <div>
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,color-mix(in_srgb,var(--color-dark)_55%,transparent))]"
+            />
+            <div className="absolute inset-x-4 bottom-4 z-[1] flex items-center gap-3.5 rounded-2xl bg-white/90 px-5 py-4 text-[14px] leading-[1.4] text-ink backdrop-blur-md md:inset-x-[22px] md:bottom-[22px]">
+              <span aria-hidden="true" className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-accent text-white">
+                <Award className="h-[22px] w-[22px]" strokeWidth={1.5} />
+              </span>
+              <p>
+                <strong className="block font-medium text-dark">{why.label.title}</strong>
+                {why.label.text}
+              </p>
+            </div>
+          </ParentReveal>
+          <ParentReveal>
             <ParentSectionHeading headingStart={why.headingStart} headingItalic={why.headingItalic} />
-            <ul className="mt-8 list-none divide-y divide-ink/10 border-y border-ink/10 p-0">
-              {why.cards.map((card) => {
-                const Icon = WHY_ICONS[card.icon] ?? Lightbulb;
-                return (
-                  <li key={card.title} className="flex gap-5 py-5">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/10">
-                      <Icon className="h-6 w-6 text-accent-strong" strokeWidth={1.5} aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h3 className="text-[21px] font-normal leading-[1.3] text-ink md:text-[23px]">{card.title}</h3>
-                      <p className="mt-1 text-[16px] leading-[1.55] text-ink/70 md:text-[17px]">{card.text}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+            <div className="mt-8 md:mt-[34px]">
+              <ParentWhyAccordion items={why.cards} />
+            </div>
+          </ParentReveal>
         </Container>
       </section>
 
