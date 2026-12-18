@@ -154,16 +154,20 @@ export const parentLearningAreas = {
   ],
 };
 
-// /families
+// /families, top to bottom (rebuilt December 2026): hero, a different approach to learning (our mission),
+// learning that works for your family, the two learning options, the eight learning areas, why families
+// choose 8billionideas, FAQs and the closing call to action. DRAFT – to be signed off (Cam's wording,
+// December 2026).
 export const parentsHome = {
   hero: {
     eyebrow: "FOR FAMILIES",
-    headingStart: "Learning that prepares your child for life –",
-    headingItalic: "wherever you are",
-    // DRAFT (December 2026).
-    lead: "Help your child build the skills, confidence and qualifications they need for the future – with flexible online learning and an internationally recognised qualification they can take from home.",
-    primaryCta: ENQUIRE_NOW,
-    secondaryCta: { label: "Explore the International GCSE", href: "/families/international-gcse" },
+    headingStart: "An education that prepares your child",
+    headingItalic: "for life",
+    headingEnd: ".",
+    lead: "8billionideas helps young people build the skills, beliefs and values to thrive – through our Online Academy and the International GCSE Global Skills Projects, available wherever you live.",
+    // Scrolls to the learning options (#learning-options).
+    primaryCta: { label: "Explore learning options", href: "#learning-options" },
+    secondaryCta: { label: "Discover 8billionideas", href: "/families/about" },
     // Small pills under the buttons (Cam, December 2026).
     tags: ["Flexible online", "Recognised GCSE"],
     // The hero's background image (from ~/Downloads, December 2026). Swap the path and alt here.
@@ -174,28 +178,95 @@ export const parentsHome = {
       position: { band: "74% 35%", background: "100% 55%" },
     },
   },
-  gcse: {
-    eyebrow: "THE INTERNATIONAL GCSE",
-    headingStart: "A qualification your child can take,",
-    headingItalic: "even if their school doesn’t offer it",
-    // Reworded so it doesn't repeat the four facts beside it word for word.
-    text: "The International GCSE Global Skills Projects is a skills-based, project-led qualification. Your child investigates topics that interest them and is assessed on their project work – and can take it through one of our virtual school partners.",
-    cta: { label: "Find out more", href: "/families/international-gcse", ariaLabel: "Find out more about the International GCSE" },
-    facts: ["Developed and awarded by OxfordAQA", "Two practical projects over two years", "Studied from home", "No exams"],
-  },
-  onlineAcademy: {
-    eyebrow: "THE ONLINE ACADEMY",
-    // Not "Flexible online learning, from home": the hero lead already says that.
-    headingStart: "Online learning",
-    headingItalic: "that fits around family life",
-    text: "The Online Academy gives your child access to engaging online learning wherever you live – building the confidence, creativity and real-world skills they’ll use for life.",
+  // Under the mission line (aboutMission, word for word from /about).
+  approach:
+    "We believe developing the right skills, beliefs and values matters just as much as academic knowledge. Our learning is practical and project-based, helping young people build confidence and the skills they’ll use for life.",
+  forFamilies: {
+    eyebrow: "WHY FAMILIES COME TO US",
+    headingStart: "Learning that works",
+    headingItalic: "for your family",
     cards: [
-      { icon: "Globe", title: "Learn from anywhere", text: "All your child needs is a computer and an internet connection." },
-      { icon: "Lightbulb", title: "Practical projects", text: "Projects and challenges that build skills for the future." },
-      { icon: "MessageCircle", title: "Support along the way", text: "Guidance and feedback to help your child stay on track." },
-      { icon: "GraduationCap", title: "A route to a qualification", text: "Work towards the International GCSE Global Skills Projects." },
+      { icon: "House", title: "Home education", text: "A structured, skills-based programme that complements learning at home." },
+      { icon: "School", title: "Learning alongside school", text: "Extra learning that builds practical skills alongside your child’s school studies." },
+      { icon: "Globe", title: "International families", text: "Learning that moves with you, wherever you live in the world." },
+      { icon: "Sparkles", title: "Skills for the future", text: "Confidence, creativity and real-world skills that prepare your child for what’s next." },
     ],
-    cta: { label: "Find out more", href: "/families/online-academy", ariaLabel: "Find out more about the Online Academy" },
+  },
+  options: {
+    id: "learning-options",
+    eyebrow: "LEARNING OPTIONS",
+    headingStart: "Find the right path",
+    headingItalic: "for your child",
+    text: "Two ways to learn with 8billionideas – a recognised qualification, or flexible online learning across eight learning areas.",
+    products: [
+      {
+        title: "The International GCSE",
+        text: "A skills-based, project-led qualification developed and awarded by OxfordAQA. Your child can study it from home, even if their school doesn’t offer it.",
+        points: ["Two practical projects", "Awarded by OxfordAQA", "Studied from home"],
+        cta: { label: "Explore the International GCSE", href: "/families/international-gcse" },
+      },
+      {
+        title: "The Online Academy",
+        text: "Flexible online learning for ages 5 to 18, helping your child build confidence, creativity and real-world skills.",
+        points: ["Eight learning areas", "Learn from home", "A pathway to the International GCSE"],
+        cta: { label: "Explore the Online Academy", href: "/families/online-academy" },
+      },
+    ],
+  },
+  // The eight learning areas (the logo's dots), with this page's own heading and lead.
+  learningAreas: {
+    headingStart: "Eight areas.",
+    headingItalic: "A lifetime of possibilities.",
+    lead: "Your child explores eight learning areas, building the skills they’ll use at school, at work and in life.",
+    link: { label: "See how the Online Academy works", href: "/families/online-academy" },
+  },
+  // Approved figures only (CLAUDE.md). No testimonials yet – a slot is left, commented out, on the page.
+  whyUs: {
+    eyebrow: "WHY 8BILLIONIDEAS",
+    headingStart: "Why families choose",
+    headingItalic: "8billionideas",
+    facts: [
+      { title: "More than 350 schools", text: "have partnered with us" },
+      { title: "More than 1 million students", text: "have learned with us" },
+      { title: "OxfordAQA’s teaching and learning partner", text: "for Global Skills Projects" },
+    ],
+  },
+  faq: {
+    heading: "Frequently asked questions",
+    items: [
+      {
+        question: "Who is 8billionideas?",
+        paragraphs: [
+          "We’re a global education company helping young people build the skills, beliefs and values to thrive. We’ve partnered with more than 350 schools and reached more than 1 million students.",
+        ],
+      },
+      {
+        question: "Do I need to choose a course before enquiring?",
+        paragraphs: ["No. Tell us a little about your child and we’ll recommend the right path."],
+      },
+      {
+        question: "What ages do you cover?",
+        paragraphs: ["Our learning is for children and young people aged 5 to 18. We’ll talk you through the options for your child’s age."],
+      },
+      {
+        question: "Can my child learn alongside school?",
+        paragraphs: ["Yes. Our learning can fit around your child’s existing education, whether they’re at school or learning at home."],
+      },
+      {
+        question: "Can we join from anywhere in the world?",
+        paragraphs: ["Yes. Tell us where you are and we’ll find the right route for your family."],
+      },
+      { question: "How much does it cost?", paragraphs: [FEES_ANSWER] },
+      { question: "What happens after I enquire?", paragraphs: [AFTER_ENQUIRY_ANSWER] },
+    ],
+  },
+  // The closing call to action: its button opens the enquiry pop-up with "Not sure yet" chosen.
+  closing: {
+    headingStart: "Let’s find the right path",
+    headingItalic: "for your child",
+    text: "Tell us a little about your child and where you’re based, and a member of our team will be in touch.",
+    cta: "Find the right path",
+    interest: "not-sure" as ParentInterest,
   },
   metaTitle: "Learning that prepares your child for life | 8billionideas for families",
   metaDescription:

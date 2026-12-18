@@ -11,6 +11,8 @@ export interface NavItem {
   items?: NavLink[];
   // Explicit active-state paths for a dropdown, decoupled from `items`.
   activeOn?: string[];
+  // Active only on `href` itself, not the pages under it (the families "Home" link).
+  exact?: boolean;
 }
 
 export const navItems: NavItem[] = [
@@ -34,6 +36,7 @@ export const navItems: NavItem[] = [
 // opens the parent enquiry pop-up). Camps is hidden while SHOW_PARENT_CAMPS (src/content/camps.ts) is
 // false.
 export const parentNavItems: NavItem[] = [
+  { label: "Home", href: "/families", exact: true },
   { label: "International GCSE", href: "/families/international-gcse" },
   { label: "Online Academy", href: "/families/online-academy" },
   { label: "About us", href: "/families/about" },

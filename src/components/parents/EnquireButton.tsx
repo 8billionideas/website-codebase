@@ -3,11 +3,11 @@
 import type { ReactNode } from "react";
 import Button, { type ButtonProps } from "@/components/ui/Button";
 import { useParentEnquiry } from "@/components/parents/ParentEnquiryProvider";
-import { ENQUIRE_NOW } from "@/content/families";
+import { ENQUIRE_NOW, type ParentInterest } from "@/content/families";
 
 // "Enquire now": the shared green Button, opening the parent enquiry pop-up. onBeforeOpen runs first
 // (e.g. closing the mobile menu); returnFocusTo says where focus goes when the pop-up closes (the
-// button itself by default).
+// button itself by default); interest sets "Interested in" (otherwise the page decides).
 export default function EnquireButton({
   children = ENQUIRE_NOW,
   className = "",
@@ -15,6 +15,7 @@ export default function EnquireButton({
   returnFocusTo,
   variant,
   arrow = true,
+  interest,
 }: {
   children?: ReactNode;
   className?: string;
@@ -22,6 +23,7 @@ export default function EnquireButton({
   returnFocusTo?: () => HTMLElement | null;
   variant?: ButtonProps["variant"];
   arrow?: boolean;
+  interest?: ParentInterest;
 }) {
   const openEnquiry = useParentEnquiry();
   return (
@@ -33,7 +35,7 @@ export default function EnquireButton({
       onClick={(event) => {
         const trigger = event.currentTarget;
         onBeforeOpen?.();
-        openEnquiry(returnFocusTo ? returnFocusTo() : trigger);
+        openEnquiry(returnFocusTo ? returnFocusTo() : trigger, interest);
       }}
     >
       {children}

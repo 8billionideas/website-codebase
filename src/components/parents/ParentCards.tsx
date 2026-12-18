@@ -6,6 +6,7 @@ import {
   Lightbulb,
   MessageCircle,
   Monitor,
+  School,
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
@@ -18,6 +19,7 @@ const ICONS: Record<string, LucideIcon> = {
   Lightbulb,
   MessageCircle,
   Monitor,
+  School,
   Sparkles,
 };
 
@@ -28,13 +30,13 @@ export interface ParentCard {
 }
 
 // A row of white cards (the site's card style: a light border, rounded corners and an accent outline on
-// hover; compact padding), each with a small icon, a title and a line of text. Four or three across from 1024px, two
-// from 768px, one below.
-export default function ParentCards({ cards, columns = 4 }: { cards: ParentCard[]; columns?: 3 | 4 }) {
+// hover; compact padding), each with a small icon, a title and a line of text. Four or three across from 1024px
+// (or two – a 2×2 grid, as on /families), two from 768px, one below.
+export default function ParentCards({ cards, columns = 4 }: { cards: ParentCard[]; columns?: 2 | 3 | 4 }) {
   return (
     <ul
       className={`grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 ${
-        columns === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
+        columns === 4 ? "lg:grid-cols-4" : columns === 3 ? "lg:grid-cols-3" : ""
       }`}
     >
       {cards.map((card) => {

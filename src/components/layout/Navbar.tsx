@@ -35,7 +35,7 @@ function ChevronIcon({ open }: { open: boolean }) {
 }
 
 function isItemActive(item: NavItem, pathname: string) {
-  if (item.href) return pathname === item.href || pathname.startsWith(`${item.href}/`);
+  if (item.href) return pathname === item.href || (!item.exact && pathname.startsWith(`${item.href}/`));
   if (item.activeOn) return item.activeOn.includes(pathname);
   return false;
 }

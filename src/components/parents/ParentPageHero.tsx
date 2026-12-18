@@ -6,8 +6,10 @@ import Button from "@/components/ui/Button";
 import type { ParentHeroImage } from "@/content/families";
 
 // The hero on every parent page: paper, no image, eyebrow, heading (its final phrase, if given, in
-// italic in the accent colour) and a lead – left-aligned, as on the rest of the site – with an "Enquire now"
-// button unless it's turned off, and an optional outline button beside it (a link or an in-page jump),
+// italic in the accent colour, then an optional upright ending such as a full stop) and a lead – left-aligned,
+// as on the rest of the site – with an "Enquire now" button unless it's turned off or replaced by a primary
+// link (/families: "Explore learning options", an in-page jump), and an optional outline button beside it
+// (a link or an in-page jump),
 // then optional tags under the buttons (small pills: a violet outline on a light violet tint).
 // With an image (/families and /families/international-gcse), from 1024px the photo fills the right 70% (62% up to 1279px) of a taller hero behind the text
 // (it fades to white on its left, multiplied into the paper, and a mask fades its left edge in so there's
@@ -19,8 +21,10 @@ export default function ParentPageHero({
   eyebrow,
   headingStart,
   headingItalic,
+  headingEnd,
   lead,
   enquire = true,
+  primary,
   secondary,
   tags,
   image,
@@ -28,8 +32,10 @@ export default function ParentPageHero({
   eyebrow: string;
   headingStart: string;
   headingItalic?: string;
+  headingEnd?: string;
   lead: string;
   enquire?: boolean;
+  primary?: { label: string; href: string };
   secondary?: { label: string; href: string };
   tags?: string[];
   image?: ParentHeroImage | null;
@@ -45,11 +51,18 @@ export default function ParentPageHero({
             <em className="text-accent">{headingItalic}</em>
           </>
         )}
+        {headingEnd}
       </h1>
       <p className="mt-lead max-w-[640px] text-[18px] leading-[1.6] text-ink/75 md:text-[20px]">{lead}</p>
-      {(enquire || secondary) && (
+      {(enquire || primary || secondary) && (
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          {enquire && <EnquireButton className="w-full sm:w-auto" />}
+          {primary ? (
+            <Button href={primary.href} arrow className="w-full sm:w-auto">
+              {primary.label}
+            </Button>
+          ) : (
+            enquire && <EnquireButton className="w-full sm:w-auto" />
+          )}
           {secondary && (
             <Button href={secondary.href} variant="outline" className="w-full sm:w-auto">
               {secondary.label}
