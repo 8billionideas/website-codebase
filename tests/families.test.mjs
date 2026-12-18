@@ -102,8 +102,22 @@ test("parent navigation: Home and four links, Enquire now on the right and in th
   assert.deepEqual(nav.audienceSwitch.parents, { label: "For families", href: "/families" });
   for (const path of ["/families", "/families/online-academy", "/families/camps"]) assert.ok(nav.isParentsPath(path), path);
   for (const path of ["/", "/familiesx", "/about", "/minerva"]) assert.ok(!nav.isParentsPath(path), path);
+  // ROAR, the third pill (December 2026): selected on /roar and below; For families on /families; For
+  // schools everywhere else. A nav named "Site sections", the selected pill aria-current="page".
+  assert.deepEqual(nav.audienceSwitch.roar, { label: "ROAR", href: "/roar" });
+  assert.equal(nav.audienceSwitch.label, "Site sections");
+  for (const [path, section] of [["/", "schools"], ["/about", "schools"], ["/roarx", "schools"], ["/families", "families"], ["/families/international-gcse", "families"], ["/roar", "roar"], ["/roar/finals", "roar"]]) {
+    assert.equal(nav.siteSection(path), section, path);
+  }
+  const audienceSwitch = read("src/components/layout/AudienceSwitch.tsx");
+  assert.match(audienceSwitch, /<nav aria-label=\{audienceSwitch\.label\}>/);
+  assert.match(audienceSwitch, /aria-current=\{active \? "page" : undefined\}/);
+  assert.match(audienceSwitch, /"border-white bg-white font-medium text-ink"/);
+  assert.match(audienceSwitch, /"border-white text-white hover:bg-white\/15"/);
+  // The ROAR page keeps the schools theme: only the /families layout sets data-theme="parents".
+  assert.doesNotMatch(read("src/app/roar/page.tsx"), /data-theme/);
   const navbar = read("src/components/layout/Navbar.tsx");
-  assert.match(navbar, /<AudienceSwitch parents=\{parents\} \/>/);
+  assert.match(navbar, /<AudienceSwitch section=\{siteSection\(pathname\)\} \/>/);
   assert.match(navbar, /const items = parents \? parentNavItems : navItems;/);
   assert.match(navbar, /href=\{parents \? "\/families" : "\/"\}/);
   assert.match(navbar, /\{parents && <EnquireButton \/>\}/);

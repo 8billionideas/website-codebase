@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { isParentsPath, navItems, parentNavItems, type NavItem } from "@/content/nav";
+import { isParentsPath, navItems, parentNavItems, siteSection, type NavItem } from "@/content/nav";
 import LoginModal from "@/components/layout/LoginModal";
 import DemoTrigger from "@/components/demo/DemoTrigger";
 import Logo from "@/components/layout/Logo";
@@ -260,12 +260,12 @@ export default function Navbar() {
   return (
     // Own stacking context above page content (hero layers use z-10), below modals (z-50).
     <header className="relative z-40 border-b border-surface bg-paper">
-      {/* "For schools | For families": a 40px ink bar across the top of every page, the switch on the
+      {/* "For schools | For families | ROAR": a 40px ink bar across the top of every page, the switch on the
           right of the content width from md and centred below. It's always visible, so the mobile
           menu doesn't repeat it. */}
       <div className="bg-ink">
         <div className="mx-auto flex h-10 max-w-[75rem] items-center justify-center px-6 md:justify-end md:px-12">
-          <AudienceSwitch parents={parents} />
+          <AudienceSwitch section={siteSection(pathname)} />
         </div>
       </div>
       <nav className="mx-auto flex max-w-[75rem] items-center justify-between px-6 py-5 md:px-12">
