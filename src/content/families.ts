@@ -282,6 +282,24 @@ export const parentsHome = {
       { figure: "1 million+", value: 1_000_000, text: "students have learned with us" },
     ],
     partner: { title: "OxfordAQA’s teaching and learning partner", text: "for Global Skills Projects" },
+    // The partner-schools band under the section (Cam, December 2026): a white panel that drops down to
+    // show every logo. The image is Cam's (school-logos-no-gems.webp, no GEMS schools).
+    // LOGO PERMISSIONS TO BE CONFIRMED BEFORE LAUNCH (CLAUDE.md: logos need permission; Harrow is an open
+    // item). Swap the path, size and alt text here to change it.
+    schools: {
+      headingStart: "Schools we’ve",
+      headingItalic: "worked with",
+      caption: "A selection of the more than 350 schools we’ve worked with",
+      image: {
+        src: "/images/families/school-logos.webp",
+        width: 2000,
+        height: 1125,
+        alt: "Logos of schools that have partnered with 8billionideas",
+      },
+      openLabel: "See all schools",
+      ariaLabel: "See all partner schools",
+      closeLabel: "Close",
+    },
   },
   faq: {
     heading: "Frequently asked questions",

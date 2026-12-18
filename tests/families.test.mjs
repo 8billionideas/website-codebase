@@ -58,6 +58,7 @@ const PARENT_COMPONENTS = [
   "src/components/parents/ParentFamilyCards.tsx",
   "src/components/parents/ParentReveal.tsx",
   "src/components/parents/ParentWhyAccordion.tsx",
+  "src/components/parents/ParentSchoolsBand.tsx",
 ];
 const parentCopy = () => JSON.stringify(parents) + parents.parentEnquiry.success("Sam");
 
@@ -352,8 +353,8 @@ test("parent pages are their own: set images only (the /families and GCSE heroes
   for (const file of [...THREE_PAGES, ...PARENT_COMPONENTS]) {
     const source = code(file);
     // The heroes, the GCSE page's image, and the image slots of /families' "Learning that works for your
-    // family" cards (their paths in families.ts).
-    if (!["src/app/families/international-gcse/page.tsx", "src/components/parents/ParentPageHero.tsx", "src/components/parents/ParentFamilyCards.tsx"].includes(file)) {
+    // family" cards (their paths in families.ts) and the partner-schools band's logo image.
+    if (!["src/app/families/international-gcse/page.tsx", "src/components/parents/ParentPageHero.tsx", "src/components/parents/ParentFamilyCards.tsx", "src/components/parents/ParentSchoolsBand.tsx"].includes(file)) {
       assert.doesNotMatch(source, /next\/image|<img\b|<Image\b/, file);
     }
     assert.doesNotMatch(
@@ -381,6 +382,30 @@ test("parent pages are their own: set images only (the /families and GCSE heroes
   assert.equal(parents.parentsGcsePage.why.image.alt, "A teacher talking with a student at a table.");
   assert.ok(exists("public" + parents.parentsGcsePage.why.image.src));
   assert.match(read("src/content/families.ts"), /IMAGE SOURCE\/LICENCE TO BE CONFIRMED BEFORE LAUNCH/);
+  // The partner-schools band under "Why families choose 8billionideas" (December 2026): its logo image,
+  // flagged until the schools' permission is confirmed; collapsed it's a button that opens the panel.
+  const schools = parents.parentsHome.whyUs.schools;
+  assert.equal(schools.image.src, "/images/families/school-logos.webp");
+  assert.equal(schools.image.alt, "Logos of schools that have partnered with 8billionideas");
+  assert.ok(exists("public" + schools.image.src));
+  assert.equal(`${schools.headingStart} ${schools.headingItalic}`, "Schools we’ve worked with");
+  assert.equal(schools.caption, "A selection of the more than 350 schools we’ve worked with");
+  assert.match(read("src/content/families.ts"), /LOGO PERMISSIONS TO BE CONFIRMED BEFORE LAUNCH/);
+  const band = read("src/components/parents/ParentSchoolsBand.tsx");
+  for (const pattern of [
+    /role=\{open \? "region" : "button"\}/,
+    /aria-expanded=\{open \? undefined : false\}/,
+    /\[clip-path:polygon\(0_36px,100%_0,100%_100%,0_100%\)\] min-\[860px\]:\[clip-path:polygon\(0_70px,100%_0,100%_100%,0_100%\)\]/,
+    /const COLLAPSED_HEIGHT = 420;/,
+    /event\.key === "Escape"/,
+    /event\.stopPropagation\(\)/,
+    /scrollIntoView\(\{ block: "center"/,
+    /motion-reduce:transition-none/,
+  ]) {
+    assert.match(band, pattern);
+  }
+  sectionOrder("src/app/families/page.tsx", ["whyUs.stats", "<ParentSchoolsBand />", "<Faq"]);
+  assert.match(read("src/app/families/page.tsx"), /<section className="bg-ink pt-section-tight pb-12">/);
   // The /families and /families/international-gcse heroes' background images, their paths, alt text and
   // crops in parents.ts; the Online Academy hero has an empty slot (null: the violet shape) for now.
   const heroImages = [

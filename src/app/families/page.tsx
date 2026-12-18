@@ -6,6 +6,7 @@ import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
 import ParentFamilyCards from "@/components/parents/ParentFamilyCards";
 import ParentPathwayCards from "@/components/parents/ParentPathwayCards";
 import ParentCountUp from "@/components/parents/ParentCountUp";
+import ParentSchoolsBand from "@/components/parents/ParentSchoolsBand";
 import OxfordAqaLogo from "@/components/shared/OxfordAqaLogo";
 import ParentLearningAreas from "@/components/parents/ParentLearningAreas";
 import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
@@ -111,8 +112,9 @@ export default function ParentsPage() {
           once when the section scrolls into view – ParentCountUp), each with its line underneath, then
           OxfordAQA set apart after a thin vertical divider – the white OxfordAQA logo, the statement and its
           line. Three columns from 1024px; below that the figures sit side by side (stacked below 640px)
-          and OxfordAQA goes under them after a thin horizontal divider. */}
-      <section className="bg-ink py-section-tight">
+          and OxfordAQA goes under them after a thin horizontal divider. 48px at the foot, where the
+          partner-schools band's white panel rises into it. */}
+      <section className="bg-ink pt-section-tight pb-12">
         <Container>
           <ParentSectionHeading
             eyebrow={whyUs.eyebrow}
@@ -147,6 +149,9 @@ export default function ParentsPage() {
           </figure> */}
         </Container>
       </section>
+      {/* The partner-schools band: a white panel with a diagonal top edge that drops down to show every
+          logo (ParentSchoolsBand). */}
+      <ParentSchoolsBand />
 
       {/* 07 FAQs */}
       <Faq headline={faq.heading} faqs={faq.items} tone="surface" spacing="tight" rows="soft" />
