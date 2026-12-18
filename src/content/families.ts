@@ -580,6 +580,8 @@ export const parentsOnlineAcademyPage = {
         ages: "Ages 13–14",
         title: "International GCSE Global Skills Projects",
         text: "Two practical projects over two years, developed and awarded by OxfordAQA.",
+        // The staircase's goal step: a small mint pill (Cam, December 2026).
+        badge: "Qualification",
       },
       {
         ages: "Ages 14–18",

@@ -765,12 +765,31 @@ test("/families/online-academy: who it's for, how learning works, eight skills, 
     "Ages 14–18 – Career and life skills",
   ]);
   assert.equal(page.qualification.timelineNote, undefined);
+  // The staircase (Cam, December 2026): four toggle buttons rising left to right, the first active to
+  // start, the GCSE stage the goal with its "Qualification" pill; two columns below 1024px.
+  assert.deepEqual(page.qualification.timeline.map((stage) => stage.badge ?? null), [null, null, "Qualification", null]);
   const timeline = read("src/components/parents/ParentTimeline.tsx");
-  for (const pattern of [/role="tablist"/, /role="tab"/, /role="tabpanel"/, /pointerType === "mouse"/, /onFocus=\{\(\) => setSelected\(i\)\}/, /useState\(0\)/, /i < shown/, /motion-reduce:transition-none/]) {
+  for (const pattern of [
+    /<button[\s\S]*aria-pressed=\{on\}/,
+    /useState\(0\)/,
+    /"lg:h-\[58%\]", "lg:h-\[70%\]", "lg:h-\[84%\]", "lg:h-full"/,
+    /grid-cols-2[\s\S]*lg:h-\[440px\] xl:h-\[400px\] lg:grid-cols-4/,
+    /lg:max-h-0 lg:opacity-0/,
+    /focus-visible:outline-2/,
+    /motion-reduce:transition-none/,
+  ]) {
     assert.match(timeline, pattern);
   }
-  // The step numbers are small labels; the headings lead.
-  assert.match(read("src/app/families/online-academy/page.tsx"), /text-\[12px\] font-medium uppercase tracking-\[0\.25em\] text-accent-strong/);
+  assert.doesNotMatch(timeline, /role="tab/);
+  // Who it's for: the bento grid; How learning works: outlined numerals and a rail that draws on hover or
+  // focus within.
+  const oaPage = read("src/app/families/online-academy/page.tsx");
+  assert.match(oaPage, /min-\[860px\]:grid-cols-\[1\.25fr_1fr_1fr\]/);
+  assert.match(oaPage, /min-\[860px\]:row-span-2/);
+  assert.match(oaPage, /min-\[860px\]:col-span-2/);
+  assert.match(oaPage, /hover:-translate-y-\[5px\][\s\S]*motion-reduce:hover:translate-y-0/);
+  assert.match(oaPage, /text-\[88px\] font-light leading-none text-transparent/);
+  assert.match(oaPage, /group-focus-within:w-full group-hover:w-full/);
   assert.deepEqual(page.faq.items.map((item) => item.question), [
     "What ages is it for?",
     "What will my child learn?",

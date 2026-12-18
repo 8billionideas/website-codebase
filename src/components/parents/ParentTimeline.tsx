@@ -1,113 +1,65 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useState } from "react";
 import { parentsOnlineAcademyPage } from "@/content/families";
 
-// /families/online-academy, the navy "Work towards the International GCSE" band: the progression timeline
-// (DRAFT – confirm with the team). Four stages, across from 768px and down the left below, each a dot on
-// a connecting line with its ages and title; the line fills in violet up to the stage that's showing.
-// Hovering a stage with a mouse previews it; clicking, tapping or focusing selects it. The showing stage's
-// dot is violet and slightly larger, and its description is in a small panel below the timeline. Tabs
-// pattern: arrow keys move between stages (and select them), Home and End jump to the ends. The first
-// stage is selected to start. Short transitions, off with prefers-reduced-motion.
-export default function ParentTimeline() {
-  const { timeline, eyebrow } = parentsOnlineAcademyPage.qualification;
-  const [selected, setSelected] = useState(0);
-  const [hovered, setHovered] = useState<number | null>(null);
-  const stages = useRef<(HTMLButtonElement | null)[]>([]);
-  const baseId = useId();
-  const shown = hovered ?? selected;
-  const stage = timeline[shown];
+// /families/online-academy, the plum "Work towards the International GCSE" band: the progression as a
+// staircase (DRAFT – confirm with the team; Cam, December 2026). Four stages, each a button, rising left
+// to right (58%, 70%, 84% and 100% of the row: 400px from 1280px; 440px from 1024px, with 19px titles,
+// so the first stage still fits its four-line description), their ages and title at the foot. A stage's
+// description opens on hover and focus, and stays open on the active stage; clicking a stage makes it the
+// only active one (aria-pressed), the first to start. Hovered and active stages take a light violet tint
+// and border. The International GCSE stage is the goal: a soft mint gradient, a mint border when active or
+// hovered (16% to 5% mint, so the light violet text keeps 4.6:1 or more) and a "Qualification" pill. Below 1024px (four columns are too narrow for the descriptions
+// there): two columns, natural heights, full rounded corners, every description shown. Transitions off
+// with prefers-reduced-motion.
+const HEIGHTS = ["lg:h-[58%]", "lg:h-[70%]", "lg:h-[84%]", "lg:h-full"];
 
-  function onKeyDown(event: KeyboardEvent) {
-    const moves: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
-    let next: number | null = null;
-    if (event.key in moves) next = Math.min(timeline.length - 1, Math.max(0, selected + moves[event.key]));
-    else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = timeline.length - 1;
-    if (next === null) return;
-    event.preventDefault();
-    setHovered(null);
-    setSelected(next);
-    stages.current[next]?.focus();
-  }
+export default function ParentTimeline() {
+  const { timeline } = parentsOnlineAcademyPage.qualification;
+  const [active, setActive] = useState(0);
 
   return (
-    <div className="mt-content">
-      <div
-        role="tablist"
-        aria-label={eyebrow}
-        aria-orientation="horizontal"
-        onKeyDown={onKeyDown}
-        onPointerLeave={() => setHovered(null)}
-        className="grid grid-cols-1 md:grid-cols-4"
-      >
-        {timeline.map((s, i) => {
-          const on = i === shown;
-          const last = i === timeline.length - 1;
-          return (
+    <ol className="mt-14 grid list-none grid-cols-2 items-stretch gap-[14px] lg:items-end p-0 lg:h-[440px] xl:h-[400px] lg:grid-cols-4 lg:grid-rows-1">
+      {timeline.map((stage, i) => {
+        const on = i === active;
+        const goal = "badge" in stage;
+        return (
+          <li key={stage.title} className={`h-full ${HEIGHTS[i]}`}>
             <button
-              key={s.title}
-              ref={(el) => {
-                stages.current[i] = el;
-              }}
               type="button"
-              role="tab"
-              id={`${baseId}-stage-${i}`}
-              aria-selected={i === selected}
-              aria-controls={`${baseId}-panel`}
-              tabIndex={i === selected ? 0 : -1}
-              onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(i)}
-              onFocus={() => setSelected(i)}
-              onClick={() => {
-                setHovered(null);
-                setSelected(i);
-              }}
-              className="group relative flex cursor-pointer flex-col items-start justify-start pb-7 pl-10 text-left focus-visible:outline-none md:pt-10 md:pr-6 md:pb-0 md:pl-0"
+              aria-pressed={on}
+              onClick={() => setActive(i)}
+              className={`group relative flex h-full w-full cursor-pointer flex-col justify-end gap-2 rounded-[20px] border px-4 py-5 text-left transition-[background-color,border-color] duration-[450ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-on-dark motion-reduce:transition-none lg:rounded-b-none lg:border-b-0 lg:px-[22px] lg:py-6 ${
+                goal
+                  ? `bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-action)_16%,transparent),color-mix(in_srgb,var(--color-action)_5%,transparent))] hover:border-action ${
+                      on ? "border-action" : "border-white/16"
+                    }`
+                  : on
+                    ? "border-accent-on-dark bg-accent-on-dark/15"
+                    : "border-white/16 bg-white/5 hover:border-accent-on-dark hover:bg-accent-on-dark/15"
+              }`}
             >
-              {/* The line to the next stage: violet once the timeline has reached it. */}
-              {!last && (
-                <span
-                  aria-hidden="true"
-                  className={`absolute top-[24px] -bottom-[2px] left-[8px] w-[2px] transition-colors duration-300 motion-reduce:transition-none md:top-[8px] md:right-0 md:bottom-auto md:left-[24px] md:h-[2px] md:w-auto ${
-                    i < shown ? "bg-accent-on-dark" : "bg-white/20"
-                  }`}
-                />
+              {goal && (
+                <span className="mb-1 self-start rounded-full bg-action px-2.5 py-1 text-[11px] font-medium uppercase leading-none tracking-[0.08em] text-on-action lg:absolute lg:top-4 lg:right-4 lg:mb-0">
+                  {stage.badge}
+                </span>
               )}
+              <span className="block text-[12px] uppercase leading-[1.3] tracking-[0.16em] text-accent-on-dark">{stage.ages}</span>
+              <span className="block text-[17px] font-light leading-[1.25] text-white lg:text-[19px] xl:text-[21px]">{stage.title}</span>
               <span
-                aria-hidden="true"
-                className={`absolute top-[2px] left-0 h-[18px] w-[18px] rounded-full border-2 transition-[transform,background-color,border-color] duration-300 ease-out motion-reduce:transition-none group-focus-visible:ring-2 group-focus-visible:ring-accent-on-dark group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-ink md:top-0 ${
+                className={`block text-[14.5px] leading-[1.55] text-accent-on-dark transition-[max-height,opacity] duration-[450ms] ease-out motion-reduce:transition-none lg:overflow-hidden ${
                   on
-                    ? "scale-125 border-accent-on-dark bg-accent-on-dark"
-                    : i < shown
-                      ? "border-accent-on-dark bg-ink"
-                      : "border-white/40 bg-ink group-hover:border-accent-on-dark"
+                    ? "lg:max-h-40 lg:opacity-100"
+                    : "lg:max-h-0 lg:opacity-0 lg:group-hover:max-h-40 lg:group-hover:opacity-100 lg:group-focus-visible:max-h-40 lg:group-focus-visible:opacity-100"
                 }`}
-              />
-              <span className="block text-[12px] uppercase tracking-[0.2em] text-accent-on-dark">{s.ages}</span>
-              <span
-                className={`mt-1.5 block text-[18px] leading-[1.3] transition-colors md:text-[19px] ${on ? "text-white" : "text-white/70 group-hover:text-white"}`}
               >
-                {s.title}
+                {stage.text}
               </span>
             </button>
-          );
-        })}
-      </div>
-      <div
-        id={`${baseId}-panel`}
-        role="tabpanel"
-        aria-labelledby={`${baseId}-stage-${selected}`}
-        className="mt-6 rounded-xl border border-accent-on-dark/40 bg-white/[0.04] md:mt-8"
-      >
-        {/* Keyed, so each stage's description fades in. */}
-        <div key={stage.title} className="px-6 py-5 transition-opacity duration-300 ease-out starting:opacity-0 motion-reduce:transition-none">
-          <p className="text-[12px] uppercase tracking-[0.2em] text-accent-on-dark">
-            {stage.ages} · {stage.title}
-          </p>
-          <p className="mt-2 max-w-[720px] text-[17px] leading-[1.6] text-white/85">{stage.text}</p>
-        </div>
-      </div>
-    </div>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
