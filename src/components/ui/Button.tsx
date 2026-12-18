@@ -46,7 +46,7 @@ const SIZE_CLASSES: Record<Size, string> = {
 const VARIANT_CLASSES: Record<Variant, string> = {
   solid: [
     "border-transparent bg-accent text-on-accent",
-    "not-disabled:hover:border-ink/15 not-disabled:hover:bg-white not-disabled:hover:text-ink not-disabled:hover:shadow-[0_4px_14px_rgba(22,33,61,0.10)]",
+    "not-disabled:hover:border-ink/15 not-disabled:hover:bg-white not-disabled:hover:text-ink not-disabled:hover:shadow-[0_4px_14px_color-mix(in_srgb,var(--color-ink)_10%,transparent)]",
     "not-disabled:active:bg-white/90",
   ].join(" "),
   outline: "border-ink bg-transparent text-ink not-disabled:hover:bg-ink/[0.05] not-disabled:active:bg-ink/10",

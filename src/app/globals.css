@@ -50,25 +50,38 @@
   --content-gap: 2rem;
 }
 
-/* Parent colour (Cam, December 2026): every /families page (its layout renders data-theme="parents")
-   uses violet instead of the accent green – headings' italic phrases, eyebrows, buttons (white text),
-   hover outlines, ticks, numbers, focus rings, the FAQ arrows and the enquiry form – including the
-   nav, the "For families" pill, the footer, the enquiry pop-up and the logo's dots (header and footer;
-   the wordmark is unchanged). The schools side stays green. To
-   switch the parent side back to green, delete this block.
-   Contrast: white on #6840fc 5.6:1; #6840fc on paper 5.6:1. #6840fc on ink is only 2.8:1, so text
-   and icons on navy use the lighter #a996ff (6.4:1). */
+/* Families palette (Cam, December 2026): every /families page (its layout renders
+   data-theme="parents") uses its own navy and violet instead of the schools' ink and green – navy for
+   the navy bands, the top bar, headings, body text, the footer and dark buttons; violet for headings'
+   italic phrases, eyebrows, buttons (white text), outlines and hover states, ticks, numbers, selected
+   states, links, focus rings, the FAQ arrows, the enquiry form, the nav, the "For families" pill and
+   the logo's dots (the wordmark keeps the logo's own navy). Mint is only for the "For schools" pill in
+   the top bar, so the schools side is signposted in its colour. The schools side is unchanged.
+   The three values live here: change them here, or delete this block to switch the parent side back to
+   the schools colours.
+   Contrast (WCAG AA): violet on paper 5.1:1, white on violet 5.2:1, navy on paper 15.9:1, navy on mint
+   8.7:1 (mint on navy the same). Violet on navy is only 3.1:1, so text and icons on navy use
+   --families-violet-on-navy, the violet mixed 60% with white (#a794fa, 6.3:1). Light violet tints
+   (bg-accent/…) derive from the violet through the accent token. */
 html:has([data-theme="parents"]) {
-  --color-accent: #6840fc;
+  --families-navy: #0e1e4a;
+  --families-violet: #6c4df6;
+  --families-schools-mint: #5ed3a5;
+  --families-violet-on-navy: color-mix(in srgb, var(--families-violet) 60%, white);
+
+  --color-ink: var(--families-navy);
+  --color-brand: var(--families-violet);
+  --color-accent: var(--families-violet);
   --color-on-accent: #ffffff;
-  --color-accent-strong: #6840fc;
-  --color-accent-on-dark: #a996ff;
-  --color-logo-dots: #6840fc;
+  --color-accent-strong: var(--families-violet);
+  --color-accent-on-dark: var(--families-violet-on-navy);
+  --color-logo-dots: var(--families-violet);
+  --color-schools-mint: var(--families-schools-mint);
 }
 
 /* Violet on navy (Cam, December 2026): shared sections shown on the parent side (the About page's navy
    bands) colour text with the accent, which is green on navy at 8:1 but violet at only 2.8:1: there, it's
-   the lighter violet (6.4:1). Colour only – the type matches the schools side. */
+   the lighter violet (6.3:1). Colour only – the type matches the schools side. */
 html:has([data-theme="parents"]) .bg-ink .text-accent {
   color: var(--color-accent-on-dark);
 }
@@ -96,6 +109,8 @@ html:has([data-theme="parents"]) .bg-ink .text-accent {
   --color-accent-strong: var(--color-accent-strong);
   --color-accent-on-dark: var(--color-accent-on-dark);
   --color-logo-dots: var(--color-logo-dots);
+  /* Families only (the "For schools" pill on parent pages); unset on the schools side. */
+  --color-schools-mint: var(--color-schools-mint);
   --color-ink: var(--color-ink);
   --color-paper: var(--color-paper);
   --color-surface: var(--color-surface);

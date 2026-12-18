@@ -115,7 +115,7 @@ export default function ModalShell({
     >
       <div
         className="fixed inset-0 backdrop-blur-[4px]"
-        style={{ backgroundColor: `rgba(22,33,61,${overlayOpacity})` }}
+        style={{ backgroundColor: `color-mix(in srgb, var(--color-ink) ${Math.round(overlayOpacity * 100)}%, transparent)` }}
         onClick={onClose}
         aria-hidden="true"
       />
@@ -124,7 +124,7 @@ export default function ModalShell({
         role="dialog"
         aria-modal="true"
         aria-labelledby={labelledBy}
-        className={`relative w-full shadow-[0_20px_60px_rgba(22,33,61,0.25)] transition-[transform,background-color] motion-reduce:transition-none ${
+        className={`relative w-full shadow-[0_20px_60px_color-mix(in_srgb,var(--color-ink)_25%,transparent)] transition-[transform,background-color] motion-reduce:transition-none ${
           variant === "scroll-sheet"
             ? `mt-auto flex max-h-[92dvh] flex-col overflow-hidden rounded-t-2xl duration-200 ease-out sm:my-auto sm:max-h-full sm:rounded-2xl ${
                 shown ? "translate-y-0 sm:scale-100" : "translate-y-full sm:translate-y-0 sm:scale-95"

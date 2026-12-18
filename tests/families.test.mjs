@@ -380,13 +380,13 @@ test("parent pages are their own: set images only (the /families and GCSE heroes
   );
 });
 
-test("parent colour: violet in one theme block, the schools side green", () => {
+test("parent colour: the Families palette in one theme block, the schools side green", () => {
   const css = read("src/app/globals.css");
   const block = css.slice(css.indexOf('html:has([data-theme="parents"])'));
-  assert.match(block, /--color-accent: #6840fc;/);
+  assert.match(block, /--color-accent: var\(--families-violet\);/);
   assert.match(block, /--color-on-accent: #ffffff;/);
-  assert.match(block, /--color-accent-on-dark: #a996ff;/);
-  assert.match(block, /--color-logo-dots: #6840fc;/);
+  assert.match(block, /--color-accent-on-dark: var\(--families-violet-on-navy\);/);
+  assert.match(block, /--color-logo-dots: var\(--families-violet\);/);
   assert.match(css, /--color-logo-dots: #26c794;/);
   assert.match(read("src/components/layout/Logo.tsx"), /className="fill-logo-dots"/);
   assert.doesNotMatch(read("src/components/layout/Logo.tsx"), /fill="#26C794"/);
@@ -693,4 +693,30 @@ test("the section is Families: /families routes, no /parents links left", () => 
   for (const path of ["/families", "/families/international-gcse", "/families/online-academy", "/families/contact"]) {
     assert.match(read("src/app/sitemap.ts"), new RegExp(`"${path}"`));
   }
+});
+
+test("Families palette: navy, violet and schools mint in one theme block; the schools side unchanged", () => {
+  const css = read("src/app/globals.css");
+  const block = css.slice(css.indexOf('html:has([data-theme="parents"]) {'), css.indexOf("}", css.indexOf('html:has([data-theme="parents"]) {')));
+  for (const line of [
+    "--families-navy: #0e1e4a;",
+    "--families-violet: #6c4df6;",
+    "--families-schools-mint: #5ed3a5;",
+    "--families-violet-on-navy: color-mix(in srgb, var(--families-violet) 60%, white);",
+    "--color-ink: var(--families-navy);",
+    "--color-brand: var(--families-violet);",
+    "--color-accent: var(--families-violet);",
+    "--color-on-accent: #ffffff;",
+    "--color-accent-on-dark: var(--families-violet-on-navy);",
+    "--color-logo-dots: var(--families-violet);",
+    "--color-schools-mint: var(--families-schools-mint);",
+  ]) {
+    assert.ok(block.includes(line), line);
+  }
+  // The schools palette in :root is as it was.
+  for (const line of ["--color-ink: #16213d;", "--color-accent: #21d199;", "--color-brand: #6840fc;", "--color-accent-on-dark: #21d199;"]) assert.ok(css.includes(line), line);
+  // Mint only on the "For schools" pill, on the parent side.
+  const pill = read("src/components/layout/AudienceSwitch.tsx");
+  assert.match(pill, /: parents\s*\? "border-schools-mint text-schools-mint hover:bg-schools-mint hover:text-ink"/);
+  for (const file of [...PARENT_PAGES, ...PARENT_COMPONENTS]) assert.doesNotMatch(read(file), /schools-mint|#16213d|#6840fc|#a996ff|rgba\(22, ?33, ?61/i, file);
 });

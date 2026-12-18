@@ -116,7 +116,7 @@ function ClosingLine({ dark }: { dark: boolean }) {
             <path
               d="M3 7.5 C 40 3, 85 10.5, 125 6 S 180 3.5, 197 6.5"
               fill="none"
-              stroke="#21D199"
+              style={{ stroke: "var(--color-accent)" }}
               strokeWidth="3"
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"

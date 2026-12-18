@@ -248,7 +248,7 @@ export default function ParentEnquiryForm({
                   data-field={index === 0 ? "schooling" : undefined}
                   checked={values.schooling === option}
                   onChange={() => setValue("schooling", option)}
-                  className="h-4 w-4 cursor-pointer accent-[#16213D] focus-visible:outline-none"
+                  className="h-4 w-4 cursor-pointer accent-ink focus-visible:outline-none"
                 />
                 {option}
               </label>

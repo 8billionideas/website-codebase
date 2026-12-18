@@ -133,7 +133,7 @@ export default function CountryCombobox({
         role="listbox"
         aria-label="Countries"
         hidden={!open}
-        className="absolute inset-x-0 top-full z-20 mt-1 max-h-64 list-none overflow-y-auto overscroll-contain rounded-lg border border-ink/15 bg-white p-1 shadow-[0_10px_28px_rgba(22,33,61,0.12)]"
+        className="absolute inset-x-0 top-full z-20 mt-1 max-h-64 list-none overflow-y-auto overscroll-contain rounded-lg border border-ink/15 bg-white p-1 shadow-[0_10px_28px_color-mix(in_srgb,var(--color-ink)_12%,transparent)]"
       >
         {results.length === 0 ? (
           <li role="presentation" className="px-3 py-2.5 text-[15px] text-ink/60">
