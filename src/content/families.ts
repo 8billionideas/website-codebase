@@ -21,6 +21,16 @@ const AFTER_ENQUIRY_ANSWER =
 
 export const ENQUIRE_NOW = "Enquire now";
 
+// A card in /families' "Learning that works for your family" (ParentFamilyCards).
+export type ParentFamilyCard = {
+  title: string;
+  text: string;
+  // position: CSS object-position; bleed: how much of the photo's left edge (%) to crop off where it sits
+  // on top of the card (for photos with a faded left edge).
+  image: { src: string; alt: string; position: string; bleed?: number } | null;
+  ariaLabel: string;
+} & ({ href: string; enquire?: never } | { enquire: ParentInterest; href?: never });
+
 // The closing band on /families, /families/international-gcse and /families/online-academy. Its button
 // opens the enquiry pop-up (with "Interested in" set by the page).
 export const parentEnquiryBand = {
@@ -185,12 +195,47 @@ export const parentsHome = {
     eyebrow: "WHY FAMILIES COME TO US",
     headingStart: "Learning that works",
     headingItalic: "for your family",
+    // Each card links to its page (href) or opens the enquiry pop-up with an interest chosen (enquire).
+    // ariaLabel names where it goes (DRAFT). image: { src, alt, position } (an approved image already on
+    // the site: adults, or no faces – no photos of children without confirmed consent), or null for a
+    // placeholder (a light violet tint with the card's name) until there's one. Three still need images.
     cards: [
-      { icon: "House", title: "Home education", text: "A structured, skills-based programme that complements learning at home." },
-      { icon: "School", title: "Learning alongside school", text: "Extra learning that builds practical skills alongside your child’s school studies." },
-      { icon: "Globe", title: "International families", text: "Learning that moves with you, wherever you live in the world." },
-      { icon: "Sparkles", title: "Skills for the future", text: "Confidence, creativity and real-world skills that prepare your child for what’s next." },
-    ],
+      {
+        title: "Home education",
+        text: "A structured, skills-based programme that complements learning at home.",
+        image: null,
+        href: "/families/online-academy",
+        ariaLabel: "Home education – explore the Online Academy",
+      },
+      {
+        title: "Learning alongside school",
+        text: "Extra learning that builds practical skills alongside your child’s school studies.",
+        image: null,
+        href: "/families/international-gcse",
+        ariaLabel: "Learning alongside school – explore the International GCSE",
+      },
+      {
+        title: "International families",
+        text: "Learning that moves with you, wherever you live in the world.",
+        image: null,
+        enquire: "not-sure",
+        ariaLabel: "International families – make an enquiry",
+      },
+      {
+        title: "Skills for the future",
+        text: "Confidence, creativity and real-world skills that prepare your child for what’s next.",
+        // /resources' hero (the Future Jobs Kit cards; hands only, no faces), its alt from there.
+        image: {
+          src: "/images/resources/hero-v2.webp",
+          alt: "Students working with Future Jobs Kit cards spread across a classroom table",
+          position: "72% 45%",
+          // Its left third fades to white (it's /resources' hero): cropped off where it sits on top.
+          bleed: 40,
+        },
+        href: "/families/online-academy",
+        ariaLabel: "Skills for the future – explore the Online Academy",
+      },
+    ] as ParentFamilyCard[],
   },
   options: {
     id: "learning-options",

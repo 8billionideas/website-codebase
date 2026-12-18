@@ -55,6 +55,7 @@ const PARENT_COMPONENTS = [
   "src/components/parents/CountryCombobox.tsx",
   "src/components/parents/ParentPathwayCards.tsx",
   "src/components/parents/ParentCountUp.tsx",
+  "src/components/parents/ParentFamilyCards.tsx",
 ];
 const parentCopy = () => JSON.stringify(parents) + parents.parentEnquiry.success("Sam");
 
@@ -340,7 +341,9 @@ const THREE_PAGES = PARENT_PAGES.slice(0, 3);
 test("parent pages are their own: set images only (the /families and GCSE heroes, the GCSE page), no school sections, no How it works band", () => {
   for (const file of [...THREE_PAGES, ...PARENT_COMPONENTS]) {
     const source = code(file);
-    if (!["src/app/families/international-gcse/page.tsx", "src/components/parents/ParentPageHero.tsx"].includes(file)) {
+    // The heroes, the GCSE page's image, and the image slots of /families' "Learning that works for your
+    // family" cards (their paths in families.ts).
+    if (!["src/app/families/international-gcse/page.tsx", "src/components/parents/ParentPageHero.tsx", "src/components/parents/ParentFamilyCards.tsx"].includes(file)) {
       assert.doesNotMatch(source, /next\/image|<img\b|<Image\b/, file);
     }
     assert.doesNotMatch(
@@ -503,7 +506,39 @@ test("/families (rebuilt December 2026): hero, approach, for your family, learni
       ["Skills for the future", "Confidence, creativity and real-world skills that prepare your child for what’s next."],
     ]
   );
-  assert.match(home, /<ParentCards cards=\{forFamilies\.cards\} columns=\{2\} \/>/);
+  // The asymmetric card grid: each card's image slot (or a placeholder), its one link or button and where
+  // it goes; International families opens the enquiry pop-up with "Not sure yet".
+  assert.match(home, /<ParentFamilyCards cards=\{forFamilies\.cards\} \/>/);
+  assert.deepEqual(
+    forFamilies.cards.map((card) => [card.title, card.href ?? `enquire:${card.enquire}`, card.image?.src ?? null]),
+    [
+      ["Home education", "/families/online-academy", null],
+      ["Learning alongside school", "/families/international-gcse", null],
+      ["International families", "enquire:not-sure", null],
+      ["Skills for the future", "/families/online-academy", "/images/resources/hero-v2.webp"],
+    ]
+  );
+  for (const card of forFamilies.cards) {
+    assert.ok(card.ariaLabel.startsWith(`${card.title} – `), card.title);
+    if (card.image) assert.ok(exists(`public${card.image.src}`) && card.image.alt, card.title);
+  }
+  // An image already on the site (/resources).
+  assert.match(read("src/app/resources/page.tsx"), /\/images\/resources\/hero-v2\.webp/);
+  const familyCards = read("src/components/parents/ParentFamilyCards.tsx");
+  for (const pattern of [
+    /md:grid-cols-2 lg:auto-rows-fr lg:grid-cols-5/,
+    /lg:col-span-3 lg:flex-row/,
+    /lg:col-span-2/,
+    /hover:-translate-y-\[3px\] hover:border-accent/,
+    /group-hover\/card:scale-\[1\.03\]/,
+    /motion-reduce:hover:translate-y-0/,
+    /after:absolute after:inset-0/,
+    /aria-label=\{card\.ariaLabel\}/,
+    /openEnquiry\(event\.currentTarget, card\.enquire\)/,
+    /bg-accent\/\[0\.09\]/,
+  ]) {
+    assert.match(familyCards, pattern);
+  }
   // 04 Learning options: the GCSE first, then the Online Academy; the hero's button jumps here.
   assert.equal(options.id, "learning-options");
   assert.match(home, /id=\{options\.id\} className="scroll-mt-20/);

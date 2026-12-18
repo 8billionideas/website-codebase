@@ -3,7 +3,7 @@ import Container from "@/components/layout/Container";
 import Faq from "@/components/sections/Faq";
 import ParentPageHero from "@/components/parents/ParentPageHero";
 import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
-import ParentCards from "@/components/parents/ParentCards";
+import ParentFamilyCards from "@/components/parents/ParentFamilyCards";
 import ParentPathwayCards from "@/components/parents/ParentPathwayCards";
 import ParentCountUp from "@/components/parents/ParentCountUp";
 import OxfordAqaLogo from "@/components/shared/OxfordAqaLogo";
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 // /families, top to bottom (rebuilt December 2026): 01 the hero (its one photo; "Explore learning
 // options" jumps to 04), 02 a different approach to learning (our mission and a short paragraph),
-// 03 learning that works for your family (light tint, four cards), 04 the two learning options (two
+// 03 learning that works for your family (light tint, four cards in an asymmetric grid), 04 the two learning options (two
 // pathway cards, the International GCSE first), 05 the eight learning areas (light tint, the logo's
 // dots), 06 why families choose 8billionideas (plum: two figures that count up, then OxfordAQA), 07 FAQs
 // (soft rows) and 08 the closing call to action (its button opens the enquiry pop-up with "Not sure yet"
@@ -71,16 +71,20 @@ export default function ParentsPage() {
         </Container>
       </section>
 
-      {/* 03 Learning that works for your family: the heading beside a 2×2 grid of compact cards from 1024px,
-          stacked below (the cards two across from 768px, one below). */}
+      {/* 03 Learning that works for your family (light tint): the heading, then four cards in an asymmetric
+          grid from 1024px (ParentFamilyCards: wide + narrow, then narrow + wide), two equal columns from
+          768px and one below. Each card has an image area (or a placeholder) and is one link (or, for
+          International families, opens the enquiry pop-up with "Not sure yet"). */}
       <section className="bg-accent/[0.06] py-section-tight">
-        <Container className="grid grid-cols-1 gap-content lg:grid-cols-[2fr_3fr] lg:gap-16">
+        <Container>
           <ParentSectionHeading
             eyebrow={forFamilies.eyebrow}
             headingStart={forFamilies.headingStart}
             headingItalic={forFamilies.headingItalic}
           />
-          <ParentCards cards={forFamilies.cards} columns={2} />
+          <div className="mt-10 md:mt-12 lg:mt-14">
+            <ParentFamilyCards cards={forFamilies.cards} />
+          </div>
         </Container>
       </section>
 
