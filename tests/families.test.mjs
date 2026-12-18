@@ -53,6 +53,8 @@ const PARENT_COMPONENTS = [
   "src/components/parents/ParentEnquiryProvider.tsx",
   "src/components/parents/EnquireButton.tsx",
   "src/components/parents/CountryCombobox.tsx",
+  "src/components/parents/ParentPathwayCards.tsx",
+  "src/components/parents/ParentCountUp.tsx",
 ];
 const parentCopy = () => JSON.stringify(parents) + parents.parentEnquiry.success("Sam");
 
@@ -391,7 +393,10 @@ test("parent colour: the Families palette in one theme block, the schools side g
   assert.match(block, /--color-accent: var\(--families-violet\);/);
   assert.match(block, /--color-on-accent: #ffffff;/);
   assert.match(block, /--color-accent-on-dark: var\(--families-violet-on-navy\);/);
-  assert.match(block, /--color-logo-dots: var\(--families-violet\);/);
+  // The logo's dots are the logo green on both sides (Cam, December 2026): the families block doesn't
+  // override --color-logo-dots.
+  const active = css.slice(css.indexOf('html:has([data-theme="parents"]) {'));
+  assert.doesNotMatch(active.slice(0, active.indexOf("}")), /--color-logo-dots:/);
   assert.match(css, /--color-logo-dots: #26c794;/);
   assert.match(read("src/components/layout/Logo.tsx"), /className="fill-logo-dots"/);
   assert.doesNotMatch(read("src/components/layout/Logo.tsx"), /fill="#26C794"/);
@@ -514,7 +519,27 @@ test("/families (rebuilt December 2026): hero, approach, for your family, learni
   );
   assert.equal(options.products[0].text, "A skills-based, project-led qualification developed and awarded by OxfordAQA. Your child can study it from home, even if their school doesn’t offer it.");
   assert.equal(options.products[1].text, "Flexible online learning for ages 5 to 18, helping your child build confidence, creativity and real-world skills.");
-  assert.match(home, /flex flex-col rounded-xl border border-ink\/10 bg-white [^"]*hover:border-accent/);
+  // The pathway cards: each its own mark, the GCSE's assessment breakdown, the button the card's one link.
+  assert.deepEqual(options.products.map((p) => [p.id, p.label]), [["international-gcse", "Awarded by OxfordAQA"], ["online-academy", null]]);
+  assert.match(home, /<ParentPathwayCards \/>/);
+  const pathways = read("src/components/parents/ParentPathwayCards.tsx");
+  for (const pattern of [
+    /group\/card relative flex flex-col overflow-hidden rounded-xl border border-ink\/10 bg-white/,
+    /hover:-translate-y-1 hover:border-accent/,
+    /has-\[a:focus-visible\]:border-accent/,
+    /motion-reduce:hover:translate-y-0/,
+    /after:absolute after:inset-0 after:content-\[''\]/,
+    /const \{ headingStart, headingItalic, parts \} = parentsGcsePage\.assessed;/,
+    /tabIndex=\{0\}/,
+    /aria-label=\{`\$\{part\.title\}: \$\{part\.weighting\}%`\}/,
+    /group-focus-visible\/seg:opacity-100/,
+    /sm:hidden/,
+  ]) {
+    assert.match(pathways, pattern);
+  }
+  // One link per card: no other <a> or Link in the card.
+  assert.doesNotMatch(pathways, /<a\b|<Link\b/);
+  assert.deepEqual(parents.parentsGcsePage.assessed.parts.map((part) => [part.title, part.weighting]), [["Individual project", 60], ["Group sustainability action project", 40]]);
   // 05 The learning areas, with this page's heading, lead and a link to the Online Academy.
   assert.equal(`${learningAreas.headingStart} ${learningAreas.headingItalic}`, "Eight areas. A lifetime of possibilities.");
   assert.equal(learningAreas.lead, "Your child explores eight learning areas, building the skills they’ll use at school, at work and in life.");
@@ -522,11 +547,25 @@ test("/families (rebuilt December 2026): hero, approach, for your family, learni
   // 06 Why families choose 8billionideas: approved figures only; no testimonials (a commented-out slot).
   assert.equal(whyUs.eyebrow, "WHY 8BILLIONIDEAS");
   assert.equal(`${whyUs.headingStart} ${whyUs.headingItalic}`, "Why families choose 8billionideas");
-  assert.deepEqual(whyUs.facts, [
-    { title: "More than 350 schools", text: "have partnered with us" },
-    { title: "More than 1 million students", text: "have learned with us" },
-    { title: "OxfordAQA’s teaching and learning partner", text: "for Global Skills Projects" },
+  // The approved big stat numbers, counting up once (ParentCountUp: the figure stays in the HTML, the
+  // moving copy is aria-hidden, nothing with reduced motion); OxfordAQA set apart with its white logo.
+  assert.deepEqual(whyUs.stats, [
+    { figure: "350+", value: 350, text: "schools have partnered with us" },
+    { figure: "1 million+", value: 1_000_000, text: "students have learned with us" },
   ]);
+  assert.deepEqual(whyUs.partner, { title: "OxfordAQA’s teaching and learning partner", text: "for Global Skills Projects" });
+  assert.match(home, /<ParentCountUp\s+figure=\{stat\.figure\}\s+value=\{stat\.value\}/);
+  assert.match(home, /<OxfordAqaLogo width=\{150\} variant="dark" \/>/);
+  assert.match(home, /lg:border-l/);
+  const countUp = read("src/components/parents/ParentCountUp.tsx");
+  for (const pattern of [/prefers-reduced-motion: reduce/, /IntersectionObserver/, /observer\.disconnect\(\);/, /aria-hidden="true"/, /const DURATION = 1200;/, /1 - \(1 - t\) \*\* 3/]) assert.match(countUp, pattern);
+  assert.doesNotMatch(countUp, /aria-live/);
+  // The FAQs' soft rows, on this page only.
+  assert.match(home, /rows="soft"/);
+  const faqCode = read("src/components/sections/Faq.tsx");
+  assert.match(faqCode, /aria-expanded=\{open\}/);
+  assert.match(faqCode, /transition-\[grid-template-rows,visibility\]/);
+  assert.match(faqCode, /rotate-45/);
   assert.doesNotMatch(code("src/app/families/page.tsx"), /blockquote|testimonial/i);
   assert.match(home, /Testimonial slot, for later/);
   // 07 FAQs.
@@ -551,7 +590,7 @@ test("/families (rebuilt December 2026): hero, approach, for your family, learni
   assert.match(read("src/components/parents/EnquireButton.tsx"), /openEnquiry\(returnFocusTo \? returnFocusTo\(\) : trigger, interest\)/);
   assert.match(read("src/components/parents/ParentEnquiryProvider.tsx"), /setPage\(interest \? \{ \.\.\.page, interest \} : page\)/);
   // The order, and what's gone: the GCSE band, the Online Academy section and the flip cards.
-  sectionOrder("src/app/families/page.tsx", ["<ParentPageHero", "aboutMission.eyebrow", "forFamilies.cards", "options.products.map", "<ParentLearningAreas", "whyUs.facts.map", "<Faq", "<ParentEnquiryBand"]);
+  sectionOrder("src/app/families/page.tsx", ["<ParentPageHero", "aboutMission.eyebrow", "forFamilies.cards", "<ParentPathwayCards", "<ParentLearningAreas", "whyUs.stats.map", "<Faq", "<ParentEnquiryBand"]);
   assert.doesNotMatch(home, /<ParentSkills|gcse\.facts|onlineAcademy/);
   assert.equal(parents.parentsHome.gcse, undefined);
   assert.equal(parents.parentsHome.onlineAcademy, undefined);
@@ -755,7 +794,6 @@ test("Families palette (option A): plum, violet and mint in one theme block; the
     "--color-accent: var(--families-violet);",
     "--color-on-accent: #ffffff;",
     "--color-accent-on-dark: var(--families-violet-on-dark);",
-    "--color-logo-dots: var(--families-violet);",
     "--color-action: var(--families-mint);",
     "--color-on-action: var(--families-plum);",
     "--color-action-hover: var(--families-mint-hover);",

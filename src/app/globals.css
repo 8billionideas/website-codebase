@@ -93,7 +93,8 @@ html:has([data-theme="parents"]) {
   --color-on-accent: #ffffff;
   --color-accent-strong: var(--families-violet);
   --color-accent-on-dark: var(--families-violet-on-dark);
-  --color-logo-dots: var(--families-violet);
+  /* The logo's dots stay the logo green (the :root --color-logo-dots, #26c794) on the families side
+     too (Cam, December 2026). */
   --color-action: var(--families-mint);
   --color-on-action: var(--families-plum);
   --color-action-hover: var(--families-mint-hover);

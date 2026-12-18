@@ -200,12 +200,17 @@ export const parentsHome = {
     text: "Two ways to learn with 8billionideas – a recognised qualification, or flexible online learning across eight learning areas.",
     products: [
       {
+        id: "international-gcse",
+        // A quiet label in the card's header, beside its seal.
+        label: "Awarded by OxfordAQA",
         title: "The International GCSE",
         text: "A skills-based, project-led qualification developed and awarded by OxfordAQA. Your child can study it from home, even if their school doesn’t offer it.",
         points: ["Two practical projects", "Awarded by OxfordAQA", "Studied from home"],
         cta: { label: "Explore the International GCSE", href: "/families/international-gcse" },
       },
       {
+        id: "online-academy",
+        label: null,
         title: "The Online Academy",
         text: "Flexible online learning for ages 5 to 18, helping your child build confidence, creativity and real-world skills.",
         points: ["Eight learning areas", "Learn from home", "A pathway to the International GCSE"],
@@ -220,16 +225,18 @@ export const parentsHome = {
     lead: "Your child explores eight learning areas, building the skills they’ll use at school, at work and in life.",
     link: { label: "See how the Online Academy works", href: "/families/online-academy" },
   },
-  // Approved figures only (CLAUDE.md). No testimonials yet – a slot is left, commented out, on the page.
+  // Approved figures only (CLAUDE.md: "350+ schools" and "1 million+ students" as big stat numbers). The
+  // numbers count up once when the section scrolls into view (from 0 to `value`, then the figure as
+  // written). No testimonials yet – a slot is left, commented out, on the page.
   whyUs: {
     eyebrow: "WHY 8BILLIONIDEAS",
     headingStart: "Why families choose",
     headingItalic: "8billionideas",
-    facts: [
-      { title: "More than 350 schools", text: "have partnered with us" },
-      { title: "More than 1 million students", text: "have learned with us" },
-      { title: "OxfordAQA’s teaching and learning partner", text: "for Global Skills Projects" },
+    stats: [
+      { figure: "350+", value: 350, text: "schools have partnered with us" },
+      { figure: "1 million+", value: 1_000_000, text: "students have learned with us" },
     ],
+    partner: { title: "OxfordAQA’s teaching and learning partner", text: "for Global Skills Projects" },
   },
   faq: {
     heading: "Frequently asked questions",
