@@ -8,22 +8,25 @@ import { parentLearningAreas } from "@/content/families";
 // The eight learning areas: on /families (light mint) the logo's eight dots beside a compact panel, with
 // the page's own heading ("Eight areas. A lifetime of possibilities."), lead and a text link to the
 // Online Academy under it; on /families/online-academy (paper) "Eight learning areas to explore" as tiles
-// that open a panel. Both show each area's detail and the skills it builds most.
+// that open a panel. Both show each area's detail and the skills it builds most. id (optional) lets other
+// links jump to the section (the Online Academy's "Who it's for" picker).
 export default function ParentLearningAreas({
   tone = "mint",
   variant,
   heading,
   link,
+  id,
 }: {
   tone?: "mint" | "paper";
   variant: "dots" | "tiles";
   heading?: { headingStart: string; headingItalic?: string; lead?: string };
   link?: { label: string; href: string };
+  id?: string;
 }) {
   const { eyebrow } = parentLearningAreas;
   const { headingStart, headingItalic, lead } = heading ?? parentLearningAreas;
   return (
-    <section className={`${tone === "mint" ? "bg-accent/[0.06]" : "bg-paper"} py-section-tight`}>
+    <section id={id} className={`${tone === "mint" ? "bg-accent/[0.06]" : "bg-paper"} py-section-tight ${id ? "scroll-mt-20" : ""}`}>
       <Container>
         <ParentSectionHeading eyebrow={eyebrow} headingStart={headingStart} headingItalic={headingItalic} lead={lead} />
         <div className="mt-content">

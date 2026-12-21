@@ -59,6 +59,8 @@ const PARENT_COMPONENTS = [
   "src/components/parents/ParentWhyMatters.tsx",
   "src/components/parents/ParentAssessmentBar.tsx",
   "src/components/parents/ParentSchoolsBand.tsx",
+  "src/components/parents/ParentWhoFor.tsx",
+  "src/components/parents/ParentWhoForPicker.tsx",
 ];
 const parentCopy = () => JSON.stringify(parents) + parents.parentEnquiry.success("Sam");
 
@@ -500,7 +502,7 @@ test("eight learning areas: the logo's dots on /families, tiles that open a pane
   assert.deepEqual(areas.areas[1].skills, ["Communication", "Collaboration", "Decision-making"]);
   // The homepage has the logo's dots beside a panel; the Online Academy page has the tiles.
   assert.match(read("src/app/families/page.tsx"), /<ParentLearningAreas tone="mint" variant="dots" heading=\{learningAreas\} link=\{learningAreas\.link\} \/>/);
-  assert.match(read("src/app/families/online-academy/page.tsx"), /<ParentLearningAreas tone="paper" variant="tiles" \/>/);
+  assert.match(read("src/app/families/online-academy/page.tsx"), /<ParentLearningAreas tone="paper" variant="tiles" id="learning-areas" \/>/);
   assert.ok(!exists("src/components/parents/ParentLearningAreaWheel.tsx"));
   const dots = read("src/components/parents/ParentLearningAreaDots.tsx");
   // The logo mark's arrangement: two on top, four across the middle, two below on the right.
@@ -828,14 +830,26 @@ test("/families/online-academy: who it's for, how learning works, eight skills, 
   assert.equal(page.hero.secondaryCta.href, "#how-learning-works");
   assert.equal(page.hero.image.src, "/images/families/online-academy-hero.webp");
   assert.match(read("src/app/families/online-academy/page.tsx"), /image=\{hero\.image\}/);
-  assert.deepEqual(page.whoFor.cards.map((card) => card.title), [
-    "Families who want flexibility",
-    "Children ready for more",
-    "Home-schooling families",
-    "Families looking for a qualification",
-  ]);
+  // Who it's for (Cam, December 2026): "Is the Online Academy right for your child?", three facts and a
+  // "Which sounds most like you?" picker of four options, each with its own answer and link.
+  assert.equal(page.whoFor.eyebrow, "WHO IT’S FOR");
+  assert.equal(`${page.whoFor.headingStart} ${page.whoFor.headingItalic}`, "Is the Online Academy right for your child?");
+  assert.equal(page.whoFor.intro, "Families come to us for different reasons. Choose the one that sounds most like you.");
+  assert.deepEqual(page.whoFor.facts, ["Ages 5 to 18", "Learn from anywhere in the world", "A route to the International GCSE"]);
+  assert.equal(page.whoFor.pickerLabel, "WHICH SOUNDS MOST LIKE YOU?");
+  assert.deepEqual(
+    page.whoFor.options.map((option) => [option.icon, option.label, option.title, option.link.label, option.link.href ?? `enquire:${option.link.enquire}`]),
+    [
+      ["Globe", "We travel or are relocating", "Learning that moves with you", "Talk to us about your move", "enquire:online-academy"],
+      ["Sparkles", "My child wants more than school offers", "Go beyond the classroom", "Explore the eight learning areas", "#learning-areas"],
+      ["House", "We home-school", "Structure for learning at home", "See how learning works", "#how-learning-works"],
+      ["GraduationCap", "We want a recognised qualification", "A route to the International GCSE", "Explore the International GCSE", "/families/international-gcse"],
+    ],
+  );
+  assert.equal(page.whoFor.cards, undefined);
+  assert.equal(page.howLearning.id, "how-learning-works");
   assert.deepEqual(page.howLearning.steps.map((step) => step.title), ["Online sessions", "Projects and challenges", "Support and feedback"]);
-  for (const item of [...page.whoFor.cards, ...page.howLearning.steps]) assert.equal(item.text.split(". ").length, 2, item.title);
+  for (const item of page.howLearning.steps) assert.equal(item.text.split(". ").length, 2, item.title);
   assert.equal(page.qualification.cta.href, "/families/international-gcse");
   // The progression timeline (DRAFT – confirm with the team): four stages, no closing line.
   assert.deepEqual(page.qualification.timeline.map((stage) => `${stage.ages} – ${stage.title}`), [
@@ -867,13 +881,37 @@ test("/families/online-academy: who it's for, how learning works, eight skills, 
   }
   assert.doesNotMatch(timeline, /role="tab/);
   assert.doesNotMatch(timeline, /justify-end|lg:absolute/);
-  // Who it's for: the bento grid; How learning works: outlined numerals and a rail that draws on hover or
-  // focus within.
+  // Who it's for: the "Why it matters" layout (40/60 from 1024px) and the picker – tabs (a 2×2 grid
+  // below 1024px, a list from 1024px), arrow keys, the first selected, every answer in one grid cell (no
+  // jump), a fade that stops with reduced motion; the bento grid and plum feature card are gone. How
+  // learning works: outlined numerals and a rail that draws on hover or focus within.
   const oaPage = read("src/app/families/online-academy/page.tsx");
-  assert.match(oaPage, /min-\[860px\]:grid-cols-\[1\.25fr_1fr_1fr\]/);
-  assert.match(oaPage, /min-\[860px\]:row-span-2/);
-  assert.match(oaPage, /min-\[860px\]:col-span-2/);
-  assert.match(oaPage, /hover:-translate-y-\[5px\][\s\S]*motion-reduce:hover:translate-y-0/);
+  assert.match(oaPage, /<ParentWhoFor \/>/);
+  assert.doesNotMatch(oaPage, /row-span-2|col-span-2|whoFor\.cards|WHO_ICONS/);
+  assert.match(oaPage, /<ParentLearningAreas tone="paper" variant="tiles" id="learning-areas" \/>/);
+  const whoFor = read("src/components/parents/ParentWhoFor.tsx");
+  assert.match(whoFor, /lg:grid-cols-\[2fr_3fr\]/);
+  assert.match(whoFor, /<EnquireButton interest="online-academy"/);
+  assert.match(whoFor, /<Check /);
+  const picker = read("src/components/parents/ParentWhoForPicker.tsx");
+  for (const pattern of [
+    /role="tablist"/,
+    /role="tab"/,
+    /role="tabpanel"/,
+    /aria-selected=\{active\}/,
+    /useState\(0\)/,
+    /ArrowDown[\s\S]*ArrowUp[\s\S]*Home[\s\S]*End/,
+    /grid-cols-2[^"]*lg:grid-cols-1/,
+    /border-accent bg-accent\/\[0\.06\]/,
+    /hover:border-accent/,
+    /\[grid-area:1\/1\]/,
+    /invisible opacity-0"/,
+    /visible opacity-100 transition-opacity duration-300 ease-out motion-reduce:transition-none/,
+    /motion-reduce:transition-none/,
+    /openEnquiry\(event\.currentTarget, link\.enquire\)/,
+  ]) {
+    assert.match(picker, pattern);
+  }
   assert.match(oaPage, /text-\[88px\] font-light leading-none text-transparent/);
   assert.match(oaPage, /group-focus-within:w-full group-hover:w-full/);
   assert.deepEqual(page.faq.items.map((item) => item.question), [
@@ -887,7 +925,7 @@ test("/families/online-academy: who it's for, how learning works, eight skills, 
     "What happens after we enquire?",
     "How do we get started?",
   ]);
-  sectionOrder("src/app/families/online-academy/page.tsx", ["<ParentPageHero", "whoFor.cards", "howLearning.steps", "<ParentLearningAreas", "<ParentSkills", "<ParentTimeline", "qualification.cta", "<Faq", "<ParentEnquiryBand"]);
+  sectionOrder("src/app/families/online-academy/page.tsx", ["<ParentPageHero", "<ParentWhoFor", "howLearning.steps", "<ParentLearningAreas", "<ParentSkills", "<ParentTimeline", "qualification.cta", "<Faq", "<ParentEnquiryBand"]);
 });
 
 test("/families/contact: Get in touch with the form on the page; /families/about without the mission", () => {

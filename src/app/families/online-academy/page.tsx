@@ -1,22 +1,15 @@
 import type { Metadata } from "next";
-import { Globe, GraduationCap, House, Sparkles, type LucideIcon } from "lucide-react";
 import Container from "@/components/layout/Container";
 import Button from "@/components/ui/Button";
 import Faq from "@/components/sections/Faq";
 import ParentPageHero from "@/components/parents/ParentPageHero";
 import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
+import ParentWhoFor from "@/components/parents/ParentWhoFor";
 import ParentLearningAreas from "@/components/parents/ParentLearningAreas";
 import ParentSkills from "@/components/parents/ParentSkills";
 import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
 import ParentTimeline from "@/components/parents/ParentTimeline";
 import { parentsOnlineAcademyPage } from "@/content/families";
-
-// Who it's for: the four cards' icons.
-const WHO_ICONS: Record<string, LucideIcon> = { Globe, GraduationCap, House, Sparkles };
-
-// Who it's for: every card lifts 5px with a soft violet shadow on hover (none with reduced motion).
-const CARD_MOTION =
-  "transition-[translate,box-shadow] duration-[350ms] ease-out hover:-translate-y-[5px] hover:shadow-[0_24px_48px_-24px_color-mix(in_srgb,var(--color-accent)_40%,transparent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 
 export const metadata: Metadata = {
   title: parentsOnlineAcademyPage.metaTitle,
@@ -24,13 +17,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/families/online-academy" },
 };
 
-// /families/online-academy: the hero (full height, a violet shape until it has a photo), who it's for (a
-// bento grid of four cards), how learning works (light violet tint, three steps with outlined numerals),
-// the eight learning areas (tiles that open a panel), the eight skills (flip cards), a route to a
-// qualification (plum, with the progression staircase), FAQs and the closing enquiry band ("Interested
+// /families/online-academy: the hero (full height, a violet shape until it has a photo), who it's for (the
+// "Why it matters" layout with a "Which sounds most like you?" picker, ParentWhoFor), how learning works
+// (light violet tint, three steps with outlined numerals), the eight learning areas (tiles that open a
+// panel), the eight skills (flip cards), a route to a qualification (plum, with the progression staircase), FAQs and the closing enquiry band ("Interested
 // in" set to the Online Academy).
 export default function ParentsOnlineAcademyPage() {
-  const { hero, whoFor, howLearning, qualification, faq } = parentsOnlineAcademyPage;
+  const { hero, howLearning, qualification, faq } = parentsOnlineAcademyPage;
   return (
     <>
       <ParentPageHero
@@ -42,66 +35,7 @@ export default function ParentsOnlineAcademyPage() {
         image={hero.image}
       />
 
-      {/* Who it's for: an asymmetric bento grid from 860px (1.25fr 1fr 1fr, two rows): "Families who want
-          flexibility" a plum feature card down the first column (a soft violet glow top right, its text at
-          the foot), the next two white cards, and "Families looking for a qualification" across the last
-          two columns on the light violet tint, icon beside the text. One column below 860px. Each card
-          lifts 5px with a soft violet shadow on hover. No top padding from 1024px, where the taller hero
-          already ends in space. */}
-      <section className="bg-paper pt-lead pb-section lg:pt-0">
-        <Container>
-          <ParentSectionHeading headingStart={whoFor.headingStart} headingItalic={whoFor.headingItalic} lead={whoFor.lead} />
-          <ul className="mt-content grid list-none grid-cols-1 gap-[18px] p-0 min-[860px]:grid-cols-[1.25fr_1fr_1fr]">
-            {whoFor.cards.map((card, i) => {
-              const Icon = WHO_ICONS[card.icon] ?? Sparkles;
-              const feature = i === 0;
-              const wide = i === whoFor.cards.length - 1;
-              return (
-                <li
-                  key={card.title}
-                  className={`${CARD_MOTION} ${
-                    feature
-                      ? "relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-3xl bg-ink bg-[radial-gradient(circle_at_100%_0%,color-mix(in_srgb,var(--color-accent-on-dark)_32%,transparent),transparent_55%)] p-8 md:p-10 min-[860px]:row-span-2"
-                      : wide
-                        ? "flex flex-col gap-5 rounded-3xl bg-accent/[0.06] p-8 min-[860px]:col-span-2 min-[860px]:flex-row min-[860px]:items-start min-[860px]:gap-6"
-                        : "flex flex-col gap-5 rounded-3xl border border-ink/10 bg-white p-8"
-                  }`}
-                >
-                  <span
-                    className={`flex shrink-0 items-center justify-center rounded-full ${
-                      feature
-                        ? "absolute top-8 left-8 h-[58px] w-[58px] bg-white/12 md:top-10 md:left-10"
-                        : `h-[52px] w-[52px] ${wide ? "bg-white" : "bg-accent/10"}`
-                    }`}
-                  >
-                    <Icon className={`h-6 w-6 ${feature ? "text-action" : "text-accent"}`} strokeWidth={1.5} aria-hidden="true" />
-                  </span>
-                  <div className={feature ? "mt-[90px]" : ""}>
-                    <h3
-                      className={
-                        feature
-                          ? "text-[28px] font-light leading-[1.2] text-white"
-                          : "text-[21px] font-normal leading-[1.3] text-ink"
-                      }
-                    >
-                      {card.title}
-                    </h3>
-                    <p
-                      className={
-                        feature
-                          ? "mt-3 text-[16.5px] leading-[1.6] text-accent-on-dark"
-                          : "mt-2 text-[15.5px] leading-[1.6] text-ink/70"
-                      }
-                    >
-                      {card.text}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </Container>
-      </section>
+      <ParentWhoFor />
 
       {/* How learning works: three steps in equal columns from 860px, one column below. Each has its
           number as a large outlined numeral (light violet stroke, filled violet on hover or focus within),
@@ -135,7 +69,7 @@ export default function ParentsOnlineAcademyPage() {
         </Container>
       </section>
 
-      <ParentLearningAreas tone="paper" variant="tiles" />
+      <ParentLearningAreas tone="paper" variant="tiles" id="learning-areas" />
 
       <ParentSkills tone="mint" />
 

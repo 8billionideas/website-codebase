@@ -33,6 +33,15 @@ const AFTER_ENQUIRY_ANSWER =
 export const ENQUIRE_NOW = "Enquire now";
 
 // A card in /families' "Learning that works for your family" (ParentFamilyCards).
+// One option in /families/online-academy's "Which sounds most like you?" picker.
+export type ParentWhoForOption = {
+  icon: string;
+  label: string;
+  title: string;
+  text: string;
+  link: { label: string } & ({ href: string; enquire?: never } | { enquire: ParentInterest; href?: never });
+};
+
 export type ParentFamilyCard = {
   title: string;
   text: string;
@@ -560,35 +569,48 @@ export const parentsOnlineAcademyPage = {
       graphic: { width: 1672, height: 941 },
     } as ParentHeroImage | null,
   },
+  // Who it's for (Cam, December 2026): in the style of the GCSE page's "Why it matters" – the heading,
+  // intro, three quick facts and Enquire now on the left; on the right a "Which sounds most like you?"
+  // picker (four first-person options, each with its own answer and link). DRAFT – to be signed off.
   whoFor: {
-    headingStart: "Who it’s",
-    headingItalic: "for",
-    // Partner-neutral, from the Online Academy option on the partner pages ("Best for students who
-    // want to build skills without committing to the International GCSE pathway").
-    lead: "For children who want to build skills for the future – whether or not they go on to the International GCSE.",
-    // DRAFT (December 2026).
-    cards: [
+    eyebrow: "WHO IT’S FOR",
+    headingStart: "Is the Online Academy",
+    headingItalic: "right for your child?",
+    intro: "Families come to us for different reasons. Choose the one that sounds most like you.",
+    facts: ["Ages 5 to 18", "Learn from anywhere in the world", "A route to the International GCSE"],
+    pickerLabel: "WHICH SOUNDS MOST LIKE YOU?",
+    // icon: a lucide icon name (ParentWhoForPicker). link: href (a page or an #anchor on this page) or
+    // enquire (opens the enquiry pop-up with that interest).
+    options: [
       {
         icon: "Globe",
-        title: "Families who want flexibility",
-        text: "Learning from home, wherever you are in the world. Ideal for families who travel, relocate or simply want more choice in how their child learns.",
+        label: "We travel or are relocating",
+        title: "Learning that moves with you",
+        text: "Your child keeps learning wherever you are, so a move doesn’t mean starting again. All they need is a computer and an internet connection.",
+        link: { label: "Talk to us about your move", enquire: "online-academy" },
       },
       {
         icon: "Sparkles",
-        title: "Children ready for more",
-        text: "For curious children who want to go beyond the classroom. They build practical, real-world skills alongside their usual studies.",
+        label: "My child wants more than school offers",
+        title: "Go beyond the classroom",
+        text: "Practical projects and challenges that build confidence, creativity and real-world skills, alongside your child’s usual studies.",
+        link: { label: "Explore the eight learning areas", href: "#learning-areas" },
       },
       {
         icon: "House",
-        title: "Home-schooling families",
-        text: "A structured, skills-based programme that complements home education. Your child learns through projects, challenges and discussion.",
+        label: "We home-school",
+        title: "Structure for learning at home",
+        text: "A skills-based programme across eight learning areas that complements home education, with projects, challenges and discussion.",
+        link: { label: "See how learning works", href: "#how-learning-works" },
       },
       {
         icon: "GraduationCap",
-        title: "Families looking for a qualification",
-        text: "A route to the International GCSE Global Skills Projects, even if your child’s school doesn’t offer it. The qualification is developed and awarded by OxfordAQA.",
+        label: "We want a recognised qualification",
+        title: "A route to the International GCSE",
+        text: "Your child can work towards the International GCSE Global Skills Projects, developed and awarded by OxfordAQA – even if their school doesn’t offer it.",
+        link: { label: "Explore the International GCSE", href: "/families/international-gcse" },
       },
-    ],
+    ] as ParentWhoForOption[],
   },
   howLearning: {
     id: "how-learning-works",
