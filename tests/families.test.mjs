@@ -465,7 +465,13 @@ test("parent colour: the Families palette in one theme block, the schools side g
   assert.match(css, /--color-accent: #21d199;[\s\S]*--color-on-accent: #16213d;[\s\S]*--color-accent-on-dark: #21d199;/);
   assert.match(read("src/app/families/layout.tsx"), /data-theme="parents"/);
   assert.match(read("src/components/ui/Button.tsx"), /bg-action text-on-action/);
-  assert.match(read("src/components/layout/AudienceSwitch.tsx"), /bg-accent font-medium text-on-accent/);
+  // The switch is two text links (no pills, Cam, December 2026): the current side white with a 2px on-dark accent line.
+  assert.match(read("src/components/layout/AudienceSwitch.tsx"), /side\.active \? "font-medium text-white" : "text-white\/70 hover:text-white"/);
+  assert.match(read("src/components/layout/AudienceSwitch.tsx"), /side\.active \? "after:bg-accent-on-dark" : "after:bg-transparent group-hover:after:bg-white\/30"/);
+  assert.match(read("src/components/layout/AudienceSwitch.tsx"), /gap-6 p-0 text-\[14px\]/);
+  assert.match(read("src/components/layout/AudienceSwitch.tsx"), /flex h-10 items-center[^"]*duration-150[^"]*focus-visible:outline-none/);
+  assert.match(read("src/components/layout/AudienceSwitch.tsx"), /group-focus-visible:ring-2 group-focus-visible:ring-white group-focus-visible:ring-offset-4 group-focus-visible:ring-offset-ink/);
+  assert.doesNotMatch(read("src/components/layout/AudienceSwitch.tsx"), /rounded-full|border-|bg-accent /);
   // No hard-coded greens on the parent side; navy sections use the on-dark accent.
   for (const file of [...THREE_PAGES, ...PARENT_COMPONENTS]) assert.doesNotMatch(read(file), /#21d199|#0e7c5a|#26c794/i, file);
   assert.match(read("src/components/parents/ParentSectionHeading.tsx"), /dark \? "text-accent-on-dark" : "text-accent"/);
@@ -1019,7 +1025,8 @@ test("Families palette (option A): plum, violet and mint in one theme block; the
   assert.match(button, /"border-transparent bg-action text-on-action"/);
   assert.match(button, /not-disabled:hover:bg-action-hover not-disabled:hover:text-on-action-hover/);
   assert.match(button, /outline: "border-secondary bg-transparent text-secondary/);
-  assert.match(read("src/components/layout/AudienceSwitch.tsx"), /: parents\s*\? "border-switch text-switch hover:bg-switch-hover hover:text-on-switch-hover"/);
+  // The switch no longer uses the switch tokens (text links since December 2026); they stay in globals.css, unused.
+  assert.doesNotMatch(read("src/components/layout/AudienceSwitch.tsx"), /switch-hover|text-switch|border-switch/);
   // Mint is for actions only: no component names a colour (tone="mint" is the light accent tint).
   for (const file of [...PARENT_PAGES, ...PARENT_COMPONENTS]) assert.doesNotMatch(read(file), /families-mint|schools-mint|#7ce3b0|#5ed3a5|#16213d|#0e1e4a|#2a1470|#5b3ef0|#6840fc|#a996ff|rgba\(22, ?33, ?61/i, file);
   // The /families hero's two pills were removed (Cam, December 2026).

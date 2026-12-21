@@ -33,7 +33,8 @@
   /* Button and switch tokens, so a theme can change them on its own (the Families palette below);
      here they give the schools colours: primary buttons in the accent with on-accent text and a white
      hover with ink text, outline buttons in ink. The switch tokens are set only by the Families
-     palette (the parent side's "For schools" pill). */
+     palette (the parent side's old "For schools" pill; unused since the switch became text links,
+     December 2026). */
   --color-action: var(--color-accent);
   --color-on-action: var(--color-on-accent);
   --color-action-hover: #ffffff;
