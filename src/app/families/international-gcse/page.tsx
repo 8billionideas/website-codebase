@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Award, Check, FileText, House, Users, type LucideIcon } from "lucide-react";
 import Container from "@/components/layout/Container";
 import Faq from "@/components/sections/Faq";
@@ -9,7 +8,7 @@ import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
 import ParentThemeTabs from "@/components/parents/ParentThemeTabs";
 import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
 import ParentReveal from "@/components/parents/ParentReveal";
-import ParentWhyAccordion from "@/components/parents/ParentWhyAccordion";
+import ParentWhyMatters from "@/components/parents/ParentWhyMatters";
 import { gcse } from "@/content/gcse";
 import { PILLARS, type PillarName } from "@/content/curriculumMapping";
 import { parentsGcsePage } from "@/content/families";
@@ -34,7 +33,7 @@ const POINT_ICONS: Record<string, LucideIcon> = { Award, House, Users };
 // (navy), the project themes (tabs), how it's assessed (light mint), FAQs and the closing enquiry band
 // ("Interested in" set to the International GCSE).
 export default function ParentsInternationalGcsePage() {
-  const { hero, why, qualification, topics, assessed, fromHome, faq } = parentsGcsePage;
+  const { hero, qualification, topics, assessed, fromHome, faq } = parentsGcsePage;
   // The assessment bar's two parts, as wide as their weightings (the descriptions below line up with
   // them from 768px).
   const columns = { "--parts": assessed.parts.map((part) => `${part.weighting}fr`).join(" ") } as CSSProperties;
@@ -97,41 +96,8 @@ export default function ParentsInternationalGcsePage() {
         </Container>
       </section>
 
-      {/* Why it matters (Cam, December 2026, from the section mock-up): the photo in a rounded frame with a
-          soft dark fade at its foot and a frosted label over it, beside the heading and a four-point
-          accordion from 1024px (stacked below). IMAGE SOURCE/LICENCE TO BE CONFIRMED BEFORE LAUNCH. */}
-      <section className="bg-accent/[0.06] py-section-tight">
-        <Container className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
-          <ParentReveal className="relative aspect-[4/3.4] w-full overflow-hidden rounded-[28px] shadow-[0_40px_70px_-40px_color-mix(in_srgb,var(--color-dark)_50%,transparent)] lg:aspect-[4/4.6]">
-            <Image
-              src={why.image.src}
-              alt={why.image.alt}
-              fill
-              sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 100vw"
-              className="object-cover object-[60%_30%]"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,color-mix(in_srgb,var(--color-dark)_55%,transparent))]"
-            />
-            <div className="absolute inset-x-4 bottom-4 z-[1] flex items-center gap-3.5 rounded-2xl bg-white/90 px-5 py-4 text-[14px] leading-[1.4] text-ink backdrop-blur-md md:inset-x-[22px] md:bottom-[22px]">
-              <span aria-hidden="true" className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-accent text-white">
-                <Award className="h-[22px] w-[22px]" strokeWidth={1.5} />
-              </span>
-              <p>
-                <strong className="block font-medium text-dark">{why.label.title}</strong>
-                {why.label.text}
-              </p>
-            </div>
-          </ParentReveal>
-          <ParentReveal>
-            <ParentSectionHeading headingStart={why.headingStart} headingItalic={why.headingItalic} />
-            <div className="mt-8 md:mt-[34px]">
-              <ParentWhyAccordion items={why.cards} />
-            </div>
-          </ParentReveal>
-        </Container>
-      </section>
+      {/* Why it matters for your child (Cam, December 2026): see ParentWhyMatters. */}
+      <ParentWhyMatters />
 
       {/* The hero's "How it works" button jumps here. */}
       <section id={qualification.id} className="scroll-mt-20 bg-ink py-section-tight">

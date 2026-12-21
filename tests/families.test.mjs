@@ -57,7 +57,8 @@ const PARENT_COMPONENTS = [
   "src/components/parents/ParentCountUp.tsx",
   "src/components/parents/ParentFamilyCards.tsx",
   "src/components/parents/ParentReveal.tsx",
-  "src/components/parents/ParentWhyAccordion.tsx",
+  "src/components/parents/ParentWhyMatters.tsx",
+  "src/components/parents/ParentAssessmentBar.tsx",
   "src/components/parents/ParentSchoolsBand.tsx",
 ];
 const parentCopy = () => JSON.stringify(parents) + parents.parentEnquiry.success("Sam");
@@ -352,9 +353,9 @@ const THREE_PAGES = PARENT_PAGES.slice(0, 3);
 test("parent pages are their own: set images only (the /families and GCSE heroes, the GCSE page), no school sections, no How it works band", () => {
   for (const file of [...THREE_PAGES, ...PARENT_COMPONENTS]) {
     const source = code(file);
-    // The heroes, the GCSE page's image, and the image slots of /families' "Learning that works for your
+    // The heroes (the GCSE page's "Why it matters" photo was removed, December 2026), and the image slots of /families' "Learning that works for your
     // family" cards (their paths in families.ts) and the partner-schools band's logo image.
-    if (!["src/app/families/international-gcse/page.tsx", "src/components/parents/ParentPageHero.tsx", "src/components/parents/ParentFamilyCards.tsx", "src/components/parents/ParentSchoolsBand.tsx"].includes(file)) {
+    if (!["src/components/parents/ParentPageHero.tsx", "src/components/parents/ParentFamilyCards.tsx", "src/components/parents/ParentSchoolsBand.tsx"].includes(file)) {
       assert.doesNotMatch(source, /next\/image|<img\b|<Image\b/, file);
     }
     assert.doesNotMatch(
@@ -376,12 +377,11 @@ test("parent pages are their own: set images only (the /families and GCSE heroes
   }
   assert.ok(!exists("src/components/parents/ParentHowItWorks.tsx"));
   assert.equal(parents.parentHowItWorks, undefined);
-  // The GCSE page's "Why it matters" photo (from the section mock-up, December 2026), its path and alt
-  // text in families.ts, flagged until its source and licence are confirmed.
-  assert.equal(parents.parentsGcsePage.why.image.src, "/images/families/gcse-why-it-matters.webp");
-  assert.equal(parents.parentsGcsePage.why.image.alt, "A teacher talking with a student at a table.");
-  assert.ok(exists("public" + parents.parentsGcsePage.why.image.src));
-  assert.match(read("src/content/families.ts"), /IMAGE SOURCE\/LICENCE TO BE CONFIRMED BEFORE LAUNCH/);
+  // The GCSE page's "Why it matters" photo is no longer used (December 2026) but kept, with a note that its
+  // source/licence was never confirmed.
+  assert.equal(parents.parentsGcsePage.why.image, undefined);
+  assert.ok(exists("public/images/families/gcse-why-it-matters.webp"));
+  assert.match(read("src/content/families.ts"), /gcse-why-it-matters\.webp, is kept in\s*\/\/ public\/images but no longer used: its source\/licence was never confirmed/);
   // The partner-schools band under "Why families choose 8billionideas" (December 2026): its logo image,
   // flagged until the schools' permission is confirmed; collapsed it's a button that opens the panel.
   const schools = parents.parentsHome.whyUs.schools;
@@ -621,13 +621,20 @@ test("/families (rebuilt December 2026): hero, approach, for your family, learni
     /has-\[a:focus-visible\]:border-accent/,
     /motion-reduce:hover:translate-y-0/,
     /after:absolute after:inset-0 after:content-\[''\]/,
-    /const \{ headingStart, headingItalic, parts \} = parentsGcsePage\.assessed;/,
-    // The breakdown (Cam, December 2026): labels always shown above their segments, violet and logo green.
+    /const \{ headingStart, headingItalic \} = parentsGcsePage\.assessed;/,
+    /<ParentAssessmentBar className="mt-3\.5" \/>/,
+  ]) {
+    assert.match(pathways, pattern);
+  }
+  // The assessment bar (Cam, December 2026; shared with the GCSE page): labels always shown above their
+  // segments, violet and logo green.
+  const assessmentBar = read("src/components/parents/ParentAssessmentBar.tsx");
+  for (const pattern of [
     /\{part\.label\} <span className="whitespace-nowrap font-medium text-ink">\{part\.weighting\}%<\/span>/,
     /style=\{\{ flexBasis: `\$\{part\.weighting\}%` \}\}/,
     /i === 0 \? "bg-accent" : "bg-logo-dots"/,
   ]) {
-    assert.match(pathways, pattern);
+    assert.match(assessmentBar, pattern);
   }
   assert.doesNotMatch(pathways, /group\/seg|tabIndex|sm:hidden/);
   assert.deepEqual(parents.parentsGcsePage.assessed.parts.map((part) => part.label), ["Individual project", "Group project"]);
@@ -704,8 +711,18 @@ test("/families/international-gcse: studying from home first, why it matters wit
   assert.equal(`${page.hero.headingStart} ${page.hero.headingItalic}`, "The International GCSE your child can take from home");
   assert.equal(page.hero.secondaryCta.href, "#how-the-qualification-works");
   assert.match(read("src/app/families/international-gcse/page.tsx"), /id=\{qualification\.id\}/);
-  assert.deepEqual(page.why.cards.map((card) => card.title), ["Internationally recognised", "Real issues, real projects", "Skills that last", "Available wherever you live"]);
-  assert.equal(page.why.cards[1].text, "Your child explores issues that matter to them through two practical projects.");
+  // Why it matters (redesigned December 2026, DRAFT): the facts and six cards word for word, the
+  // unconfirmed claims flagged.
+  assert.equal(page.why.eyebrow, "WHY THE INTERNATIONAL GCSE");
+  assert.equal(`${page.why.headingStart} ${page.why.headingItalic}`, "Why it matters for your child");
+  assert.deepEqual(page.why.facts, ["Awarded by OxfordAQA", "First taught in 2025", "No exams – assessed through two projects"]);
+  assert.deepEqual(page.why.cards.map((card) => card.title), ["Internationally recognised", "A new kind of GCSE", "Real issues, real projects", "Skills that last", "A head start", "Available wherever you live"]);
+  assert.equal(page.why.cards[2].text, "Your child explores issues that matter to them through two practical projects – with no exams.");
+  assert.deepEqual(page.why.cards.map((card) => card.breakdown ?? false), [false, false, true, false, false, false]);
+  const familiesSource = read("src/content/families.ts");
+  for (const flag of [/FIRST-TEACHING DATE TO CONFIRM BEFORE LAUNCH/, /"INTERNATIONALLY RECOGNISED" TO CONFIRM WITH OXFORDAQA/, /INTERNATIONAL EPQ TO CONFIRM BEFORE LAUNCH/]) {
+    assert.match(familiesSource, flag);
+  }
   // /qualifications' approved wording.
   const qualifications = read("src/content/gcse.ts").replace(/'/g, "’");
   assert.ok(qualifications.includes(page.qualification.projects[0].text));
@@ -732,7 +749,7 @@ test("/families/international-gcse: studying from home first, why it matters wit
   sectionOrder("src/app/families/international-gcse/page.tsx", [
     "<ParentPageHero",
     "fromHome.headingStart",
-    "why.headingStart",
+    "<ParentWhyMatters",
     "qualification.headingStart",
     "<ParentThemeTabs",
     "assessed.headingStart",
@@ -762,13 +779,23 @@ test("/families/international-gcse: studying from home first, why it matters wit
   // The pill under the three steps was removed (Cam, December 2026).
   assert.equal(page.fromHome.badge, undefined);
   assert.doesNotMatch(gcsePage, /fromHome\.badge/);
-  assert.deepEqual(page.why.label, { title: "International GCSE", text: "Awarded by OxfordAQA" });
-  assert.match(gcsePage, /<ParentWhyAccordion items=\{why\.cards\} \/>/);
+  assert.match(gcsePage, /<ParentWhyMatters \/>/);
   assert.match(gcsePage, /<ParentReveal/);
-  const accordion = read("src/components/parents/ParentWhyAccordion.tsx");
-  for (const pattern of [/aria-expanded=\{isOpen\}/, /aria-controls=\{panelId\}/, /inert=\{!isOpen\}/, /useState<number \| null>\(0\)/, /rotate-45/, /grid-rows-\[0fr\]/, /motion-reduce:transition-none/]) {
-    assert.match(accordion, pattern);
+  assert.ok(!exists("src/components/parents/ParentWhyAccordion.tsx"));
+  const whyMatters = read("src/components/parents/ParentWhyMatters.tsx");
+  for (const pattern of [
+    /lg:grid-cols-\[2fr_3fr\]/,
+    /lg:sticky lg:top-24/,
+    /<EnquireButton interest="international-gcse"/,
+    /<ol className="grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2/,
+    /hover:-translate-y-1 hover:border-accent/,
+    /motion-reduce:transition-none motion-reduce:hover:translate-y-0/,
+    /<ParentAssessmentBar className="mt-auto pt-5" \/>/,
+    /<ParentReveal key=\{card\.title\} as="li" delay=/,
+  ]) {
+    assert.match(whyMatters, pattern);
   }
+  assert.doesNotMatch(whyMatters, /aria-expanded|next\/image/);
   assert.match(read("src/components/parents/ParentReveal.tsx"), /prefers-reduced-motion: reduce/);
   assert.deepEqual(page.faq.items.map((item) => item.question), [
     "What ages is it for?",

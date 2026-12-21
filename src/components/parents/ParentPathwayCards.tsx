@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import { DOTS as LOGO_DOTS } from "@/components/layout/Logo";
+import ParentAssessmentBar from "@/components/parents/ParentAssessmentBar";
 import Button from "@/components/ui/Button";
 import { parentsGcsePage, parentsHome } from "@/content/families";
 
@@ -58,36 +59,16 @@ function DotCluster() {
   );
 }
 
-// The International GCSE's breakdown: one slim bar split by the assessment weightings
-// (parentsGcsePage.assessed.parts, from /qualifications), with each part's short label and weighting always
-// shown above it, lined up with the start of its own segment (Cam, December 2026) – small, muted, the
-// percentage in medium weight; on a narrow card a label wraps within its segment's width. The Individual
-// project segment is violet and the Group project segment the logo green (the families mint is too pale to
-// see against the white card), with a thin gap between them. The labels are the text screen readers read; the
-// bar is decorative. Nothing in it is interactive, so a click anywhere on it follows the card's link.
+// The International GCSE's breakdown: "How it's assessed", then the assessment bar (ParentAssessmentBar,
+// shared with the GCSE page) – labels always shown above their segments (Cam, December 2026).
 function Breakdown() {
-  const { headingStart, headingItalic, parts } = parentsGcsePage.assessed;
+  const { headingStart, headingItalic } = parentsGcsePage.assessed;
   return (
     <div className="mt-6">
       <p className="text-[12px] uppercase tracking-[0.25em] text-accent">
         {headingStart} {headingItalic}
       </p>
-      <ul className="mt-3.5 flex list-none gap-1 p-0">
-        {parts.map((part) => (
-          <li key={part.title} style={{ flexBasis: `${part.weighting}%` }} className="min-w-0 text-[12.5px] leading-[1.35] text-ink/70">
-            {part.label} <span className="whitespace-nowrap font-medium text-ink">{part.weighting}%</span>
-          </li>
-        ))}
-      </ul>
-      <div aria-hidden="true" className="mt-2 flex h-2.5 gap-1">
-        {parts.map((part, i) => (
-          <span
-            key={part.title}
-            style={{ flexBasis: `${part.weighting}%` }}
-            className={`h-full rounded-full ${i === 0 ? "bg-accent" : "bg-logo-dots"}`}
-          />
-        ))}
-      </div>
+      <ParentAssessmentBar className="mt-3.5" />
     </div>
   );
 }

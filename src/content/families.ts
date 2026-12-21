@@ -376,23 +376,42 @@ export const parentsGcsePage = {
       graphic: { width: 1672, height: 941, zoomBand: true },
     },
   },
+  // "Why it matters for your child" (Cam, December 2026): the heading, intro, three quick facts and an
+  // "Enquire now" button on the left, six reason cards on the right. DRAFT – to be signed off; copy word
+  // for word as supplied. The photo it replaced, /images/families/gcse-why-it-matters.webp, is kept in
+  // public/images but no longer used: its source/licence was never confirmed.
   why: {
-    // From the section redesign mock-up (photo.jpg, December 2026), as an optimised WebP.
-    // IMAGE SOURCE/LICENCE TO BE CONFIRMED BEFORE LAUNCH.
-    // Swap the path and alt text here to change it.
-    image: {
-      src: "/images/families/gcse-why-it-matters.webp",
-      alt: "A teacher talking with a student at a table.",
-    },
-    // The frosted label over the bottom of the photo.
-    label: { title: "International GCSE", text: "Awarded by OxfordAQA" },
+    eyebrow: "WHY THE INTERNATIONAL GCSE",
     headingStart: "Why it matters",
     headingItalic: "for your child",
+    intro:
+      "A new kind of International GCSE, built around the skills young people need now. Your child learns by doing – researching real issues, working with others and presenting their ideas – and earns a recognised qualification along the way.",
+    facts: [
+      "Awarded by OxfordAQA",
+      // FIRST-TEACHING DATE TO CONFIRM BEFORE LAUNCH: CLAUDE.md's open items list the GCSE launch date as
+      // August vs September 2026.
+      "First taught in 2025",
+      "No exams – assessed through two projects",
+    ],
+    // breakdown: shows the 60/40 assessment bar (parentsGcsePage.assessed.parts) under the text.
     cards: [
-      { icon: "Award", title: "Internationally recognised", text: "An International GCSE from OxfordAQA." },
-      { icon: "Lightbulb", title: "Real issues, real projects", text: "Your child explores issues that matter to them through two practical projects." },
-      { icon: "MessageCircle", title: "Skills that last", text: "Builds the thinking, communication and teamwork skills valued well beyond school." },
-      { icon: "House", title: "Available wherever you live", text: "Your child can study for it online through one of our virtual school partners." },
+      // "INTERNATIONALLY RECOGNISED" TO CONFIRM WITH OXFORDAQA (CLAUDE.md open items: recognition claims).
+      { title: "Internationally recognised", text: "An International GCSE, developed and awarded by OxfordAQA." },
+      // FIRST-TEACHING DATE TO CONFIRM BEFORE LAUNCH (see facts above).
+      { title: "A new kind of GCSE", text: "First taught from September 2025, and designed around the skills young people need for the future." },
+      {
+        title: "Real issues, real projects",
+        text: "Your child explores issues that matter to them through two practical projects – with no exams.",
+        breakdown: true,
+      },
+      {
+        title: "Skills that last",
+        text: "Critical thinking, problem-solving, leadership, collaboration, research and report-writing – skills valued well beyond school.",
+      },
+      // THE ROUTE ON TO A-LEVELS AND THE INTERNATIONAL EPQ TO CONFIRM BEFORE LAUNCH (the only IEPQ wording on
+      // the site is a partner's, which the families pages don't name).
+      { title: "A head start", text: "Students can start from 13–14, building confidence early, with a clear route on to A-levels and the International EPQ." },
+      { title: "Available wherever you live", text: "Your child can study for it online through one of our virtual school partners." },
     ],
   },
   qualification: {
@@ -446,7 +465,8 @@ export const parentsGcsePage = {
     headingItalic: "assessed",
     text: "The Global Skills Projects qualification is assessed through two projects rather than a traditional written exam. Students explore real-world topics, research their ideas, work independently and collaboratively, and demonstrate what they’ve learned through practical work.",
     // The two parts and their weightings, from gcse.qualification.projects, word for word. label is the
-    // short name in /families' International GCSE card breakdown (Cam, December 2026).
+    // short name in the assessment bar (ParentAssessmentBar: /families' International GCSE card and the
+    // GCSE page's "Real issues, real projects" card; Cam, December 2026).
     parts: [
       {
         title: "Individual project",
