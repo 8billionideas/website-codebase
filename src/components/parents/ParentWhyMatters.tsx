@@ -1,7 +1,6 @@
 import { Check } from "lucide-react";
 import Container from "@/components/layout/Container";
 import EnquireButton from "@/components/parents/EnquireButton";
-import ParentAssessmentBar from "@/components/parents/ParentAssessmentBar";
 import ParentReveal from "@/components/parents/ParentReveal";
 import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
 import { parentsGcsePage } from "@/content/families";
@@ -13,7 +12,7 @@ import { parentsGcsePage } from "@/content/families";
 // end and never overlaps the next section. Right: six reason cards in an ordered list, two columns from
 // 768px and one below – a small violet number, the heading (20px, 22px from 1024px, weight 400) and the
 // text, all visible; white on the tint with a light border, lifting 4px with a violet border and a soft
-// shadow on hover. "Real issues, real projects" adds the 60/40 assessment bar (ParentAssessmentBar). The
+// shadow on hover (the 60/40 bar was tried in "Real issues, real projects" and removed: it was cramped). The
 // left column and each card fade up once as they scroll in, the cards staggered (ParentReveal; nothing
 // with reduced motion, and no lift either).
 export default function ParentWhyMatters() {
@@ -47,7 +46,6 @@ export default function ParentWhyMatters() {
                 </span>
                 <h3 className="mt-3 text-[20px] font-normal leading-[1.3] text-ink lg:text-[22px]">{card.title}</h3>
                 <p className="mt-2 text-[15.5px] leading-[1.6] text-ink/70">{card.text}</p>
-                {"breakdown" in card && card.breakdown && <ParentAssessmentBar className="mt-auto pt-5" />}
               </div>
             </ParentReveal>
           ))}

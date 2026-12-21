@@ -5,7 +5,6 @@ import ParentPageHero from "@/components/parents/ParentPageHero";
 import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
 import ParentFamilyCards from "@/components/parents/ParentFamilyCards";
 import ParentPathwayCards from "@/components/parents/ParentPathwayCards";
-import ParentCountUp from "@/components/parents/ParentCountUp";
 import ParentSchoolsBand from "@/components/parents/ParentSchoolsBand";
 import OxfordAqaLogo from "@/components/shared/OxfordAqaLogo";
 import ParentLearningAreas from "@/components/parents/ParentLearningAreas";
@@ -107,8 +106,8 @@ export default function ParentsPage() {
       {/* 05 Eight areas. A lifetime of possibilities. (light tint, the logo's dots) */}
       <ParentLearningAreas tone="mint" variant="dots" heading={learningAreas} link={learningAreas.link} />
 
-      {/* 06 Why families choose 8billionideas (plum): the two approved figures as big numerals (they count up
-          once when the section scrolls into view – ParentCountUp), each with its line underneath, then
+      {/* 06 Why families choose 8billionideas (plum): the two approved figures as big, static numerals (the
+          count-up was removed, Cam, December 2026), each with its line underneath, then
           OxfordAQA set apart after a thin vertical divider – the white OxfordAQA logo, the statement and its
           line. Three columns from 1024px; below that the figures sit side by side (stacked below 640px)
           and OxfordAQA goes under them after a thin horizontal divider. 48px at the foot, where the
@@ -124,11 +123,9 @@ export default function ParentsPage() {
           <div className="mt-content grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-[auto_auto_minmax(0,1fr)] lg:gap-0">
             {whyUs.stats.map((stat) => (
               <p key={stat.figure} className="flex flex-col lg:pr-10 xl:pr-16">
-                <ParentCountUp
-                  figure={stat.figure}
-                  value={stat.value}
-                  className="text-[64px] font-light leading-none tracking-[-0.03em] text-white md:text-[72px] xl:text-[88px]"
-                />
+                <span className="text-[64px] font-light leading-none tracking-[-0.03em] text-white md:text-[72px] xl:text-[88px]">
+                  {stat.figure}
+                </span>
                 <span className="mt-4 max-w-[300px] text-balance text-[17px] leading-[1.5] text-white/80">{stat.text}</span>
               </p>
             ))}

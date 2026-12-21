@@ -54,7 +54,6 @@ const PARENT_COMPONENTS = [
   "src/components/parents/EnquireButton.tsx",
   "src/components/parents/CountryCombobox.tsx",
   "src/components/parents/ParentPathwayCards.tsx",
-  "src/components/parents/ParentCountUp.tsx",
   "src/components/parents/ParentFamilyCards.tsx",
   "src/components/parents/ParentReveal.tsx",
   "src/components/parents/ParentWhyMatters.tsx",
@@ -648,19 +647,18 @@ test("/families (rebuilt December 2026): hero, approach, for your family, learni
   // 06 Why families choose 8billionideas: approved figures only; no testimonials (a commented-out slot).
   assert.equal(whyUs.eyebrow, "WHY 8BILLIONIDEAS");
   assert.equal(`${whyUs.headingStart} ${whyUs.headingItalic}`, "Why families choose 8billionideas");
-  // The approved big stat numbers, counting up once (ParentCountUp: the figure stays in the HTML, the
-  // moving copy is aria-hidden, nothing with reduced motion); OxfordAQA set apart with its white logo.
+  // The approved big stat numbers, static (the count-up was removed, December 2026); OxfordAQA set apart
+  // with its white logo.
   assert.deepEqual(whyUs.stats, [
-    { figure: "350+", value: 350, text: "schools have partnered with us" },
-    { figure: "1 million+", value: 1_000_000, text: "students have learned with us" },
+    { figure: "350+", text: "schools have partnered with us" },
+    { figure: "1 million+", text: "students have learned with us" },
   ]);
   assert.deepEqual(whyUs.partner, { title: "OxfordAQA’s teaching and learning partner", text: "for Global Skills Projects" });
-  assert.match(home, /<ParentCountUp\s+figure=\{stat\.figure\}\s+value=\{stat\.value\}/);
+  assert.match(home, /\{stat\.figure\}\s*<\/span>/);
+  assert.doesNotMatch(home, /ParentCountUp/);
+  assert.ok(!exists("src/components/parents/ParentCountUp.tsx"));
   assert.match(home, /<OxfordAqaLogo width=\{150\} variant="dark" \/>/);
   assert.match(home, /lg:border-l/);
-  const countUp = read("src/components/parents/ParentCountUp.tsx");
-  for (const pattern of [/prefers-reduced-motion: reduce/, /IntersectionObserver/, /observer\.disconnect\(\);/, /aria-hidden="true"/, /const DURATION = 1200;/, /1 - \(1 - t\) \*\* 3/]) assert.match(countUp, pattern);
-  assert.doesNotMatch(countUp, /aria-live/);
   // The FAQs' soft rows, on this page only.
   assert.match(home, /rows="soft"/);
   const faqCode = read("src/components/sections/Faq.tsx");
@@ -715,12 +713,18 @@ test("/families/international-gcse: studying from home first, why it matters wit
   // unconfirmed claims flagged.
   assert.equal(page.why.eyebrow, "WHY THE INTERNATIONAL GCSE");
   assert.equal(`${page.why.headingStart} ${page.why.headingItalic}`, "Why it matters for your child");
-  assert.deepEqual(page.why.facts, ["Awarded by OxfordAQA", "First taught in 2025", "No exams – assessed through two projects"]);
+  assert.deepEqual(page.why.facts, ["Awarded by OxfordAQA", "First taught in September 2026", "No exams – assessed through two projects"]);
   assert.deepEqual(page.why.cards.map((card) => card.title), ["Internationally recognised", "A new kind of GCSE", "Real issues, real projects", "Skills that last", "A head start", "Available wherever you live"]);
   assert.equal(page.why.cards[2].text, "Your child explores issues that matter to them through two practical projects – with no exams.");
-  assert.deepEqual(page.why.cards.map((card) => card.breakdown ?? false), [false, false, true, false, false, false]);
+  assert.equal(page.why.cards[1].text, "First taught from September 2026, and designed around the skills young people need for the future.");
+  // The 60/40 bar was tried in card 03 and removed (cramped, December 2026).
+  assert.ok(page.why.cards.every((card) => !("breakdown" in card)));
+  // The topics are the individual project's.
+  assert.equal(`${page.topics.headingStart} ${page.topics.headingItalic}`, "Topics your child can explore in their individual project");
+  assert.equal(page.topics.lead, "In the individual project (60% of the qualification), your child chooses a topic that matters to them. Here are some of the areas they can explore.");
+  assert.equal(page.assessed.parts[0].weighting, 60);
   const familiesSource = read("src/content/families.ts");
-  for (const flag of [/FIRST-TEACHING DATE TO CONFIRM BEFORE LAUNCH/, /"INTERNATIONALLY RECOGNISED" TO CONFIRM WITH OXFORDAQA/, /INTERNATIONAL EPQ TO CONFIRM BEFORE LAUNCH/]) {
+  for (const flag of [/"INTERNATIONALLY RECOGNISED" TO CONFIRM WITH OXFORDAQA/, /INTERNATIONAL EPQ TO CONFIRM BEFORE LAUNCH/]) {
     assert.match(familiesSource, flag);
   }
   // /qualifications' approved wording.
@@ -753,9 +757,9 @@ test("/families/international-gcse: studying from home first, why it matters wit
     "qualification.headingStart",
     "<ParentThemeTabs",
     "assessed.headingStart",
-    // The closing band before the FAQs, so the FAQs end the page (Cam, December 2026).
-    "<ParentEnquiryBand",
+    // The FAQs, then the closing band as the last section (swapped back, Cam, December 2026).
     "<Faq",
+    "<ParentEnquiryBand",
   ]);
   // The topics panel is as tall as its content, top-aligned with the list.
   assert.match(read("src/components/parents/ParentThemeTabs.tsx"), /className="self-start rounded-xl/);
@@ -790,12 +794,11 @@ test("/families/international-gcse: studying from home first, why it matters wit
     /<ol className="grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2/,
     /hover:-translate-y-1 hover:border-accent/,
     /motion-reduce:transition-none motion-reduce:hover:translate-y-0/,
-    /<ParentAssessmentBar className="mt-auto pt-5" \/>/,
     /<ParentReveal key=\{card\.title\} as="li" delay=/,
   ]) {
     assert.match(whyMatters, pattern);
   }
-  assert.doesNotMatch(whyMatters, /aria-expanded|next\/image/);
+  assert.doesNotMatch(whyMatters, /aria-expanded|next\/image|ParentAssessmentBar/);
   assert.match(read("src/components/parents/ParentReveal.tsx"), /prefers-reduced-motion: reduce/);
   assert.deepEqual(page.faq.items.map((item) => item.question), [
     "What ages is it for?",
