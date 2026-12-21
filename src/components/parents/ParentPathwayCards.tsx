@@ -1,22 +1,9 @@
-import type { CSSProperties } from "react";
 import { Check } from "lucide-react";
+import { DOTS as LOGO_DOTS } from "@/components/layout/Logo";
 import Button from "@/components/ui/Button";
 import { parentsGcsePage, parentsHome } from "@/content/families";
 
 type Product = (typeof parentsHome.options.products)[number];
-
-// The logo mark's eight dots (as in ParentLearningAreaDots: centres in a 214 × 149 box, radius 17), each
-// with its own small shift on hover (dx, dy, in the same units) and its own light violet.
-const DOTS: { x: number; y: number; dx: number; dy: number; opacity: number }[] = [
-  { x: 60, y: 18, dx: -6, dy: -5, opacity: 0.35 },
-  { x: 148, y: 18, dx: 5, dy: -7, opacity: 0.6 },
-  { x: 18, y: 62, dx: -8, dy: 2, opacity: 0.5 },
-  { x: 60, y: 62, dx: -2, dy: 6, opacity: 1 },
-  { x: 104, y: 62, dx: 3, dy: -6, opacity: 0.45 },
-  { x: 148, y: 62, dx: 8, dy: 3, opacity: 0.8 },
-  { x: 104, y: 106, dx: -4, dy: 7, opacity: 0.6 },
-  { x: 148, y: 106, dx: 6, dy: 6, opacity: 0.3 },
-];
 
 // The International GCSE's mark: a small certificate seal (a dotted outer edge that turns a little on
 // hover, a ring, a tick and two ribbon tails), in violet.
@@ -59,19 +46,13 @@ function Engraving() {
   );
 }
 
-// The Online Academy's mark: the logo's eight dots in light violets, which drift apart a little on hover.
+// The Online Academy's mark: the logo's eight dots, exactly as in the logo (the same shapes and
+// arrangement, solid in the logo green, the --color-logo-dots token), and still: no hover movement.
 function DotCluster() {
   return (
-    <svg viewBox="-12 -12 214 149" className="h-14 w-auto shrink-0 overflow-visible" aria-hidden="true">
-      {DOTS.map((dot) => (
-        <circle
-          key={`${dot.x}-${dot.y}`}
-          cx={dot.x}
-          cy={dot.y}
-          r="17"
-          className="fill-accent transition-transform duration-500 ease-out group-hover/card:[transform:translate(var(--dx),var(--dy))] motion-reduce:transition-none"
-          style={{ opacity: dot.opacity, "--dx": `${dot.dx}px`, "--dy": `${dot.dy}px` } as CSSProperties}
-        />
+    <svg viewBox="0 0 50.9 38.04" className="h-11 w-auto shrink-0" aria-hidden="true">
+      {LOGO_DOTS.map((d) => (
+        <path key={d} d={d} className="fill-logo-dots" />
       ))}
     </svg>
   );
@@ -124,11 +105,12 @@ function Breakdown() {
 
 // /families' learning options as two "pathway" cards of equal weight, side by side from 1024px and
 // stacked below: a header with each one's own mark (the International GCSE a certificate seal, "Awarded
-// by OxfordAQA" and fine engraved lines; the Online Academy the logo's eight dots on a light tint), then
+// by OxfordAQA" and fine engraved lines; the Online Academy the logo's eight dots, in the logo green, on a light tint), then
 // the title, line, (the GCSE's assessment breakdown,) three ticked points and the button.
 // The whole card is clickable through its one link, the button: its ::after covers the card (no nested
 // links), and its focus ring and the card's violet border show where focus is. On hover the card lifts a
-// little, its border turns violet and its mark moves slightly; none of the motion with reduced motion.
+// little and its border turns violet; the GCSE's seal and engraving move slightly (the Online Academy's dots
+// stay still); none of the motion with reduced motion.
 export default function ParentPathwayCards() {
   const { products } = parentsHome.options;
   return (

@@ -53,7 +53,7 @@ export default function ParentsInternationalGcsePage() {
           heading on the left and the key message on the right from 1024px, then three numbered step cards
           in a row from 1024px (stacked below), each with a round icon badge over its top edge, joined by a
           dashed violet line behind them (only when they're in a row); hovering a card lifts it, softens its border
-          to violet and fills the badge. A small pill underneath. Each block fades up as it scrolls in. */}
+          to violet and fills the badge. Each block fades up as it scrolls in. */}
       <section className="bg-paper py-section">
         <Container>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.05fr_1fr] lg:items-end lg:gap-[72px] xl:grid-cols-[1.2fr_1fr]">
@@ -94,12 +94,6 @@ export default function ParentsInternationalGcsePage() {
               );
             })}
           </ol>
-          <ParentReveal className="mt-9">
-            <p className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-4 py-2 text-[13px] leading-[1.4] text-ink">
-              <span aria-hidden="true" className="h-[7px] w-[7px] shrink-0 rounded-full bg-accent" />
-              {fromHome.badge}
-            </p>
-          </ParentReveal>
         </Container>
       </section>
 

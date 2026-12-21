@@ -3,7 +3,9 @@
 // (the --color-logo-dots token in globals.css);
 // the wordmark follows `variant`: navy (#16234C) on light backgrounds, white on dark ones.
 // Size it by height (e.g. className="h-8 w-auto"); the width follows the 173:39 viewBox.
-const DOTS = [
+// The eight dots alone (they fill x 0–50.9, y 0–38.04 of the viewBox) are also the Online Academy's mark on
+// /families' pathway cards (ParentPathwayCards).
+export const DOTS = [
   "M5.7666 24.7856C8.95141 24.7856 11.5332 22.2038 11.5332 19.019C11.5332 15.8342 8.95141 13.2524 5.7666 13.2524C2.5818 13.2524 0 15.8342 0 19.019C0 22.2038 2.5818 24.7856 5.7666 24.7856Z",
   "M18.8364 24.7856C22.0212 24.7856 24.603 22.2038 24.603 19.019C24.603 15.8342 22.0212 13.2524 18.8364 13.2524C15.6516 13.2524 13.0698 15.8342 13.0698 19.019C13.0698 22.2038 15.6516 24.7856 18.8364 24.7856Z",
   "M31.9634 24.7856C35.1482 24.7856 37.73 22.2038 37.73 19.019C37.73 15.8342 35.1482 13.2524 31.9634 13.2524C28.7786 13.2524 26.1968 15.8342 26.1968 19.019C26.1968 22.2038 28.7786 24.7856 31.9634 24.7856Z",

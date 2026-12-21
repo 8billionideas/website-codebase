@@ -189,8 +189,6 @@ export const parentsHome = {
     // Scrolls to the learning options (#learning-options).
     primaryCta: { label: "Explore learning options", href: "#learning-options" },
     secondaryCta: { label: "Discover 8billionideas", href: "/families/about" },
-    // Small pills under the buttons (Cam, December 2026).
-    tags: ["Flexible online", "Recognised GCSE"],
     // The hero's background image (from ~/Downloads, December 2026). Swap the path and alt here.
     image: {
       src: "/images/parents/parents-hero.webp",
@@ -481,8 +479,6 @@ export const parentsGcsePage = {
       },
       { icon: "Award", title: "The same qualification", text: "Developed and awarded by OxfordAQA." },
     ],
-    // The small pill under the three steps (DRAFT, December 2026).
-    badge: "Awarded by OxfordAQA, whichever way your child studies",
   },
   // Shown again (December 2026), after how it's assessed. New questions DRAFT – confirm with the team;
   // the others are unchanged.

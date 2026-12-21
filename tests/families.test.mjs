@@ -756,7 +756,9 @@ test("/families/international-gcse: studying from home first, why it matters wit
   assert.match(gcsePage, /<ol className="relative/);
   assert.match(gcsePage, /repeating-linear-gradient\(90deg,var\(--color-accent\)/);
   assert.match(gcsePage, /group-hover\/step:bg-accent group-hover\/step:text-white/);
-  assert.equal(page.fromHome.badge, "Awarded by OxfordAQA, whichever way your child studies");
+  // The pill under the three steps was removed (Cam, December 2026).
+  assert.equal(page.fromHome.badge, undefined);
+  assert.doesNotMatch(gcsePage, /fromHome\.badge/);
   assert.deepEqual(page.why.label, { title: "International GCSE", text: "Awarded by OxfordAQA" });
   assert.match(gcsePage, /<ParentWhyAccordion items=\{why\.cards\} \/>/);
   assert.match(gcsePage, /<ParentReveal/);
@@ -818,7 +820,12 @@ test("/families/online-academy: who it's for, how learning works, eight skills, 
     /<button[\s\S]*aria-pressed=\{on\}/,
     /useState\(0\)/,
     /"lg:h-\[58%\]", "lg:h-\[70%\]", "lg:h-\[84%\]", "lg:h-full"/,
-    /grid-cols-2[\s\S]*lg:h-\[440px\] xl:h-\[400px\] lg:grid-cols-4/,
+    /grid-cols-2[\s\S]*lg:h-\[530px\] xl:h-\[500px\] lg:grid-cols-4/,
+    // Each stage's content at the top of its block (Cam, December 2026), the pill in the flow above the ages.
+    /flex-col justify-start/,
+    /text-\[13px\] uppercase/,
+    /sm:text-\[25px\] lg:text-\[23px\] lg:leading-\[1\.15\] xl:text-\[25px\]/,
+    /text-\[15\.5px\]/,
     /lg:max-h-0 lg:opacity-0/,
     /focus-visible:outline-2/,
     /motion-reduce:transition-none/,
@@ -826,6 +833,7 @@ test("/families/online-academy: who it's for, how learning works, eight skills, 
     assert.match(timeline, pattern);
   }
   assert.doesNotMatch(timeline, /role="tab/);
+  assert.doesNotMatch(timeline, /justify-end|lg:absolute/);
   // Who it's for: the bento grid; How learning works: outlined numerals and a rail that draws on hover or
   // focus within.
   const oaPage = read("src/app/families/online-academy/page.tsx");
@@ -943,9 +951,14 @@ test("Families palette (option A): plum, violet and mint in one theme block; the
   assert.match(read("src/components/layout/AudienceSwitch.tsx"), /: parents\s*\? "border-switch text-switch hover:bg-switch-hover hover:text-on-switch-hover"/);
   // Mint is for actions only: no component names a colour (tone="mint" is the light accent tint).
   for (const file of [...PARENT_PAGES, ...PARENT_COMPONENTS]) assert.doesNotMatch(read(file), /families-mint|schools-mint|#7ce3b0|#5ed3a5|#16213d|#0e1e4a|#2a1470|#5b3ef0|#6840fc|#a996ff|rgba\(22, ?33, ?61/i, file);
-  // The /families hero's two pills.
-  assert.deepEqual(parents.parentsHome.hero.tags, ["Flexible online", "Recognised GCSE"]);
-  assert.match(read("src/app/families/page.tsx"), /tags=\{hero\.tags\}/);
-  assert.match(read("src/components/parents/ParentPageHero.tsx"), /rounded-full border border-accent bg-accent\/\[0\.08\] px-3 py-1 text-\[13px\] leading-\[1\.4\] text-accent/);
+  // The /families hero's two pills were removed (Cam, December 2026).
+  assert.equal(parents.parentsHome.hero.tags, undefined);
+  assert.doesNotMatch(read("src/app/families/page.tsx"), /tags=/);
+  assert.doesNotMatch(read("src/components/parents/ParentPageHero.tsx"), /tags/);
+  // The Online Academy pathway card's mark: the logo's own eight dots, solid logo green, no hover movement.
+  const pathway = read("src/components/parents/ParentPathwayCards.tsx");
+  assert.match(pathway, /import \{ DOTS as LOGO_DOTS \} from "@\/components\/layout\/Logo"/);
+  assert.match(pathway, /LOGO_DOTS\.map\(\(d\) => \(\s*<path key=\{d\} d=\{d\} className="fill-logo-dots" \/>/);
+  assert.doesNotMatch(pathway, /--dx|--dy|opacity: dot/);
 });
 

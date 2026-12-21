@@ -43,7 +43,6 @@ export default function ParentsPage() {
         lead={hero.lead}
         primary={hero.primaryCta}
         secondary={hero.secondaryCta}
-        tags={hero.tags}
         image={hero.image}
       />
 
