@@ -102,26 +102,46 @@ export default function ParentPageHero({
         // (640px) where there's room and narrower beside the text where there isn't – never wider than
         // twice the space right of the text's 540px column (plus a 40px gap) – so it never runs behind
         // the text; its left and top/bottom edges fade into the paper. Below 1024px a band under the text,
-        // as with the photos. Decorative: the heading carries the meaning.
+        // as with the photos – or, with zoomBand (the International GCSE's logos), the image's right half
+        // enlarged to the screen's width (189%, 150% from 640px, 130% from 768px, anchored right, centred
+        // vertically) in a shorter band with soft top and bottom edges. The Online Academy's is decorative
+        // (alt "", aria-hidden); the International GCSE's names its logos.
         <div
-          aria-hidden="true"
+          aria-hidden={image.alt ? undefined : true}
           style={
             {
               "--hero-ratio": `${image.graphic.width} / ${image.graphic.height}`,
               "--hero-w": `${Math.round((640 * image.graphic.width) / image.graphic.height)}px`,
             } as CSSProperties
           }
-          className="relative h-[300px] sm:h-[380px] md:h-[460px] lg:absolute lg:top-1/2 lg:right-0 lg:h-auto lg:w-[min(var(--hero-w),calc(200vw-1256px))] lg:-translate-y-1/2 lg:aspect-(--hero-ratio) lg:[mask-image:linear-gradient(to_right,transparent_18%,black_45%),linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)] lg:[mask-composite:intersect]"
+          className={`relative ${
+            image.graphic.zoomBand
+              ? "h-[260px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)] sm:h-[340px] md:h-[400px] lg:overflow-visible"
+              : "h-[300px] sm:h-[380px] md:h-[460px]"
+          } lg:absolute lg:top-1/2 lg:right-0 lg:h-auto lg:w-[min(var(--hero-w),calc(200vw-1256px))] lg:-translate-y-1/2 lg:aspect-(--hero-ratio) lg:[mask-image:linear-gradient(to_right,transparent_18%,black_45%),linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)] lg:[mask-composite:intersect]`}
         >
-          <Image
-            src={image.src}
-            alt=""
-            fill
-            preload
-            sizes="(min-width: 1024px) 1140px, 100vw"
-            style={{ "--band": image.position.band, "--background": image.position.background } as CSSProperties}
-            className="object-cover object-(--band) mix-blend-multiply lg:object-(--background)"
-          />
+          {image.graphic.zoomBand ? (
+            <div className="absolute top-1/2 right-0 aspect-(--hero-ratio) w-[189%] -translate-y-1/2 sm:w-[150%] md:w-[130%] lg:inset-0 lg:aspect-auto lg:w-full lg:translate-y-0">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                preload
+                sizes="(min-width: 1024px) 1140px, 190vw"
+                className="object-cover mix-blend-multiply"
+              />
+            </div>
+          ) : (
+            <Image
+              src={image.src}
+              alt=""
+              fill
+              preload
+              sizes="(min-width: 1024px) 1140px, 100vw"
+              style={{ "--band": image.position.band, "--background": image.position.background } as CSSProperties}
+              className="object-cover object-(--band) mix-blend-multiply lg:object-(--background)"
+            />
+          )}
         </div>
       ) : (
         image && (

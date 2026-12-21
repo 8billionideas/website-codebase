@@ -410,7 +410,7 @@ test("parent pages are their own: set images only (the /families and GCSE heroes
   // crops in families.ts; the Online Academy hero has its illustration (decorative, alt "").
   const heroImages = [
     ["src/app/families/page.tsx", parents.parentsHome.hero.image, "/images/parents/parents-hero.webp", "A student smiling while learning on a laptop at home, with a model wind turbine and notebooks on the desk."],
-    ["src/app/families/international-gcse/page.tsx", parents.parentsGcsePage.hero.image, "/images/parents/parents-gcse-hero.webp", "A student concentrating as he writes in a notebook, with a laptop and books on the desk."],
+    ["src/app/families/international-gcse/page.tsx", parents.parentsGcsePage.hero.image, "/images/families/gcse-hero-bg.webp", "8billionideas and OxfordAQA International Qualifications logos."],
   ];
   for (const [page, image, src, alt] of heroImages) {
     assert.equal(image.src, src);
@@ -419,6 +419,16 @@ test("parent pages are their own: set images only (the /families and GCSE heroes
     assert.ok(image.position.band && image.position.background, src);
     assert.match(read(page), /image=\{hero\.image\}/, page);
   }
+  // The International GCSE hero (December 2026): the 8billionideas × OxfordAQA logos are in the image (flagged
+  // for OxfordAQA's approval), shown whole beside the left-aligned text and zoomed in the mobile band; the old
+  // photo is kept, and there's no logo row or centred layout in code.
+  const gcseHero = parents.parentsGcsePage.hero.image;
+  assert.deepEqual(gcseHero.graphic, { width: 1672, height: 941, zoomBand: true });
+  assert.deepEqual(gcseHero.position, { band: "100% 50%", background: "100% 50%" });
+  assert.match(read("src/content/families.ts"), /Co-branded lockup – confirm OxfordAQA approval before launch/);
+  assert.ok(exists("public/images/parents/parents-gcse-hero.webp"));
+  assert.ok(!exists("src/components/parents/ParentCobrandLockup.tsx"));
+  assert.doesNotMatch(read("src/app/families/international-gcse/page.tsx"), /lockup|centred/);
   // The Online Academy hero's illustration (December 2026): decorative, shown whole beside the text from
   // 1024px, cropped from the right in the band below.
   const oaHero = parents.parentsOnlineAcademyPage.hero.image;
@@ -428,7 +438,7 @@ test("parent pages are their own: set images only (the /families and GCSE heroes
   assert.deepEqual(oaHero.position, { band: "100% 50%", background: "100% 50%" });
   assert.ok(statSync(new URL(`../public${oaHero.src}`, import.meta.url)).size < 400 * 1024);
   const hero = read("src/components/parents/ParentPageHero.tsx");
-  assert.match(hero, /aria-hidden="true"[\s\S]*lg:w-\[min\(var\(--hero-w\),calc\(200vw-1256px\)\)\]/);
+  assert.match(hero, /aria-hidden=\{image\.alt \? undefined : true\}[\s\S]*lg:w-\[min\(var\(--hero-w\),calc\(200vw-1256px\)\)\]/);
   assert.doesNotMatch(hero, /radial-gradient/);
   assert.equal(parents.parentEnquiryBand.heading, "Find the right learning pathway for your child.");
   assert.equal(

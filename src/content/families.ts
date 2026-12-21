@@ -21,7 +21,9 @@ export type ParentHeroImage = {
   src: string;
   alt: string;
   position: { band: string; background: string };
-  graphic?: { width: number; height: number };
+  // zoomBand: below 1024px, instead of the usual cropped band, the right half of the image enlarged to
+  // fill the screen width (the International GCSE hero, so both logos are large enough to read).
+  graphic?: { width: number; height: number; zoomBand?: boolean };
 };
 
 // "What happens after we enquire?", on the GCSE and Online Academy pages (DRAFT, December 2026).
@@ -363,12 +365,17 @@ export const parentsGcsePage = {
     lead: "A skills-based, project-led qualification, developed and awarded by OxfordAQA.",
     primaryCta: ENQUIRE_NOW,
     secondaryCta: { label: "How it works", href: "#how-the-qualification-works" },
-    // The hero's background image (from ~/Downloads, December 2026), as on /families. Swap the path and
-    // alt here; position as on parentsHome.hero.image.
+    // The hero's background (Cam, December 2026; gcse-hero-bg-v3.webp): the 8billionideas × OxfordAQA
+    // logos on the right between violet and green arcs, shown whole beside the left-aligned text from
+    // 1024px (ParentPageHero's graphic option) and as a zoomed band under the text below that, so both
+    // logos stay fully visible and readable. The previous photo, /images/parents/parents-gcse-hero.webp, is
+    // kept in public/images. Swap the path and alt here to change it.
+    // Co-branded lockup – confirm OxfordAQA approval before launch.
     image: {
-      src: "/images/parents/parents-gcse-hero.webp",
-      alt: "A student concentrating as he writes in a notebook, with a laptop and books on the desk.",
-      position: { band: "78% 30%", background: "100% 30%" },
+      src: "/images/families/gcse-hero-bg.webp",
+      alt: "8billionideas and OxfordAQA International Qualifications logos.",
+      position: { band: "100% 50%", background: "100% 50%" },
+      graphic: { width: 1672, height: 941, zoomBand: true },
     },
   },
   why: {
