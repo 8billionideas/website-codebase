@@ -215,10 +215,12 @@ export default function ParentsInternationalGcsePage() {
         </Container>
       </section>
 
-      {/* FAQs (shown again December 2026). */}
-      <Faq headline={faq.heading} faqs={faq.items} tone="surface" spacing="tight" />
-
+      {/* The closing band, before the FAQs on this page (Cam, December 2026). */}
       <ParentEnquiryBand />
+
+      {/* FAQs (shown again December 2026): the last section, straight above the footer, so it takes the
+          standard section spacing (96px top and bottom from 1024px) rather than the tight spacing. */}
+      <Faq headline={faq.heading} faqs={faq.items} tone="surface" />
     </>
   );
 }

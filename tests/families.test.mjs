@@ -734,8 +734,9 @@ test("/families/international-gcse: studying from home first, why it matters wit
     "qualification.headingStart",
     "<ParentThemeTabs",
     "assessed.headingStart",
-    "<Faq",
+    // The closing band before the FAQs, so the FAQs end the page (Cam, December 2026).
     "<ParentEnquiryBand",
+    "<Faq",
   ]);
   // The topics panel is as tall as its content, top-aligned with the list.
   assert.match(read("src/components/parents/ParentThemeTabs.tsx"), /className="self-start rounded-xl/);
