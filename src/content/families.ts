@@ -445,15 +445,18 @@ export const parentsGcsePage = {
     headingStart: "How it’s",
     headingItalic: "assessed",
     text: "The Global Skills Projects qualification is assessed through two projects rather than a traditional written exam. Students explore real-world topics, research their ideas, work independently and collaboratively, and demonstrate what they’ve learned through practical work.",
-    // The two parts and their weightings, from gcse.qualification.projects, word for word.
+    // The two parts and their weightings, from gcse.qualification.projects, word for word. label is the
+    // short name in /families' International GCSE card breakdown (Cam, December 2026).
     parts: [
       {
         title: "Individual project",
+        label: "Individual project",
         weighting: 60,
         text: "Students choose a topic to investigate, carry out research and develop an individual project that demonstrates their understanding, ideas and ability to work independently.",
       },
       {
         title: "Group sustainability action project",
+        label: "Group project",
         weighting: 40,
         text: "Students work together to explore a sustainability issue, plan a response and put their ideas into action through a collaborative project.",
       },

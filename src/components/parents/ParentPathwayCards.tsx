@@ -59,46 +59,35 @@ function DotCluster() {
 }
 
 // The International GCSE's breakdown: one slim bar split by the assessment weightings
-// (parentsGcsePage.assessed.parts, from /qualifications). Each part is focusable and shows its label
-// above it on hover or focus from 640px; below 640px the labels sit under the bar. Above the card's link
-// (z-10), so hovering it shows the label rather than following the link.
+// (parentsGcsePage.assessed.parts, from /qualifications), with each part's short label and weighting always
+// shown above it, lined up with the start of its own segment (Cam, December 2026) – small, muted, the
+// percentage in medium weight; on a narrow card a label wraps within its segment's width. The Individual
+// project segment is violet and the Group project segment the logo green (the families mint is too pale to
+// see against the white card), with a thin gap between them. The labels are the text screen readers read; the
+// bar is decorative. Nothing in it is interactive, so a click anywhere on it follows the card's link.
 function Breakdown() {
   const { headingStart, headingItalic, parts } = parentsGcsePage.assessed;
   return (
-    <div className="relative z-10 mt-6">
+    <div className="mt-6">
       <p className="text-[12px] uppercase tracking-[0.25em] text-accent">
         {headingStart} {headingItalic}
       </p>
-      <div className="mt-3 flex h-2.5 gap-1">
-        {parts.map((part, i) => (
-          <span
-            key={part.title}
-            tabIndex={0}
-            role="img"
-            aria-label={`${part.title}: ${part.weighting}%`}
-            style={{ flexBasis: `${part.weighting}%` }}
-            className={`group/seg relative h-full cursor-default rounded-full transition-colors duration-200 before:absolute before:inset-x-0 before:-inset-y-2.5 before:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 motion-reduce:transition-none ${
-              i === 0 ? "bg-accent" : "bg-accent/35 hover:bg-accent/50"
-            }`}
-          >
-            <span
-              aria-hidden="true"
-              className={`pointer-events-none absolute bottom-full mb-2.5 hidden whitespace-nowrap rounded-md bg-dark px-2.5 py-1 text-[12px] leading-[1.4] text-white opacity-0 transition-opacity duration-200 group-hover/seg:opacity-100 group-focus-visible/seg:opacity-100 motion-reduce:transition-none sm:block ${
-                i === 0 ? "left-0" : "right-0"
-              }`}
-            >
-              {part.title} {part.weighting}%
-            </span>
-          </span>
-        ))}
-      </div>
-      <ul aria-hidden="true" className="mt-2 flex list-none justify-between gap-4 p-0 text-[13px] leading-[1.4] text-ink/75 sm:hidden">
-        {parts.map((part, i) => (
-          <li key={part.title} className={i === 0 ? "" : "text-right"}>
-            {part.title} {part.weighting}%
+      <ul className="mt-3.5 flex list-none gap-1 p-0">
+        {parts.map((part) => (
+          <li key={part.title} style={{ flexBasis: `${part.weighting}%` }} className="min-w-0 text-[12.5px] leading-[1.35] text-ink/70">
+            {part.label} <span className="whitespace-nowrap font-medium text-ink">{part.weighting}%</span>
           </li>
         ))}
       </ul>
+      <div aria-hidden="true" className="mt-2 flex h-2.5 gap-1">
+        {parts.map((part, i) => (
+          <span
+            key={part.title}
+            style={{ flexBasis: `${part.weighting}%` }}
+            className={`h-full rounded-full ${i === 0 ? "bg-accent" : "bg-logo-dots"}`}
+          />
+        ))}
+      </div>
     </div>
   );
 }

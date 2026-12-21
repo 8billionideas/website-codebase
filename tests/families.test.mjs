@@ -622,13 +622,15 @@ test("/families (rebuilt December 2026): hero, approach, for your family, learni
     /motion-reduce:hover:translate-y-0/,
     /after:absolute after:inset-0 after:content-\[''\]/,
     /const \{ headingStart, headingItalic, parts \} = parentsGcsePage\.assessed;/,
-    /tabIndex=\{0\}/,
-    /aria-label=\{`\$\{part\.title\}: \$\{part\.weighting\}%`\}/,
-    /group-focus-visible\/seg:opacity-100/,
-    /sm:hidden/,
+    // The breakdown (Cam, December 2026): labels always shown above their segments, violet and logo green.
+    /\{part\.label\} <span className="whitespace-nowrap font-medium text-ink">\{part\.weighting\}%<\/span>/,
+    /style=\{\{ flexBasis: `\$\{part\.weighting\}%` \}\}/,
+    /i === 0 \? "bg-accent" : "bg-logo-dots"/,
   ]) {
     assert.match(pathways, pattern);
   }
+  assert.doesNotMatch(pathways, /group\/seg|tabIndex|sm:hidden/);
+  assert.deepEqual(parents.parentsGcsePage.assessed.parts.map((part) => part.label), ["Individual project", "Group project"]);
   // One link per card: no other <a> or Link in the card.
   assert.doesNotMatch(pathways, /<a\b|<Link\b/);
   assert.deepEqual(parents.parentsGcsePage.assessed.parts.map((part) => [part.title, part.weighting]), [["Individual project", 60], ["Group sustainability action project", 40]]);
