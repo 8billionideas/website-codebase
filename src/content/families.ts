@@ -13,7 +13,16 @@ export type ParentInterest = "international-gcse" | "online-academy" | "not-sure
 
 // A hero background image (ParentPageHero): its crops are CSS object-position values for the band below
 // the text (under 1024px) and the background (from 1024px).
-export type ParentHeroImage = { src: string; alt: string; position: { band: string; background: string } };
+// A hero background. position: the crops (CSS object-position) for the band below 1024px and the
+// background from 1024px. graphic: an illustration rather than a photo, given with its size – shown whole
+// on the right from 1024px, as tall as the hero where there's room and smaller beside the text where
+// there isn't, so nothing in it is cropped or sits behind the text (ParentPageHero).
+export type ParentHeroImage = {
+  src: string;
+  alt: string;
+  position: { band: string; background: string };
+  graphic?: { width: number; height: number };
+};
 
 // "What happens after we enquire?", on the GCSE and Online Academy pages (DRAFT, December 2026).
 const AFTER_ENQUIRY_ANSWER =
@@ -519,9 +528,15 @@ export const parentsOnlineAcademyPage = {
     lead: "Engaging online learning from home, helping your child build confidence, creativity and real-world skills – wherever you live.",
     primaryCta: ENQUIRE_NOW,
     secondaryCta: { label: "How it works", href: "#how-learning-works" },
-    // Image slot: null shows the full-height hero with a soft violet shape on the right. To add a photo,
-    // give it { src, alt, position: { band, background } } as on parentsHome.hero.image.
-    image: null as ParentHeroImage | null,
+    // The background (Cam, December 2026): eight icons on the right, over a soft violet arc. Decorative
+    // (alt ""), as the heading carries the meaning. Cropped from the right in the band below 1024px, so
+    // all eight icons stay in frame. Swap the path here to change it.
+    image: {
+      src: "/images/families/online-academy-hero.webp",
+      alt: "",
+      position: { band: "100% 50%", background: "100% 50%" },
+      graphic: { width: 1672, height: 941 },
+    } as ParentHeroImage | null,
   },
   whoFor: {
     headingStart: "Who it’s",

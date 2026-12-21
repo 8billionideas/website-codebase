@@ -11,12 +11,13 @@ import type { ParentHeroImage } from "@/content/families";
 // link (/families: "Explore learning options", an in-page jump), and an optional outline button beside it
 // (a link or an in-page jump),
 // then optional tags under the buttons (small pills: a violet outline on a light violet tint).
-// With an image (/families and /families/international-gcse), from 1024px the photo fills the right 70% (62% up to 1279px) of a taller hero behind the text
+// With an image (/families, /families/international-gcse and /families/online-academy), from 1024px the photo fills the right 70% (62% up to 1279px) of a taller hero behind the text
 // (it fades to white on its left, multiplied into the paper, and a mask fades its left edge in so there's
 // no seam – the text sits on the faded side with no overlay; anchored right, so the desk's bottle and
 // books fall in the faded part); below 1024px it's a band under the text, cropped to the student. Each
-// image brings its own crops (object-position) for the band and the background. image={null} (the
-// Online Academy, until it has a photo) gives the same 640px hero with a soft violet shape on the right.
+// image brings its own crops (object-position) for the band and the background. An illustration (image.graphic,
+// the Online Academy's eight icons) is shown whole instead – see below. image={null} gives the same
+// 640px hero with nothing on the right.
 export default function ParentPageHero({
   eyebrow,
   headingStart,
@@ -96,25 +97,46 @@ export default function ParentPageHero({
       >
         <div className="lg:max-w-[540px]">{content}</div>
       </Container>
-      {image === null ? (
-        // The photos' violet arcs, as a soft shape: a faint glow and two thin rings, from 1024px.
-        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden w-[60%] lg:block">
-          <div className="absolute top-1/2 right-[-12%] aspect-square w-[85%] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--color-accent)_16%,transparent)_0%,color-mix(in_oklab,var(--color-accent)_6%,transparent)_45%,transparent_70%)]" />
-          <div className="absolute top-1/2 right-[2%] aspect-square w-[58%] -translate-y-1/2 rounded-full border border-accent/25" />
-          <div className="absolute top-[18%] right-[30%] aspect-square w-[26%] rounded-full bg-accent/[0.08]" />
-        </div>
-      ) : (
-        <div className="relative h-[300px] sm:h-[380px] md:h-[460px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[62%] xl:w-[70%] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]">
+      {image?.graphic ? (
+        // An illustration (the Online Academy): shown whole on the right from 1024px, as tall as the hero
+        // (640px) where there's room and narrower beside the text where there isn't – never wider than
+        // twice the space right of the text's 540px column (plus a 40px gap) – so it never runs behind
+        // the text; its left and top/bottom edges fade into the paper. Below 1024px a band under the text,
+        // as with the photos. Decorative: the heading carries the meaning.
+        <div
+          aria-hidden="true"
+          style={
+            {
+              "--hero-ratio": `${image.graphic.width} / ${image.graphic.height}`,
+              "--hero-w": `${Math.round((640 * image.graphic.width) / image.graphic.height)}px`,
+            } as CSSProperties
+          }
+          className="relative h-[300px] sm:h-[380px] md:h-[460px] lg:absolute lg:top-1/2 lg:right-0 lg:h-auto lg:w-[min(var(--hero-w),calc(200vw-1256px))] lg:-translate-y-1/2 lg:aspect-(--hero-ratio) lg:[mask-image:linear-gradient(to_right,transparent_18%,black_45%),linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)] lg:[mask-composite:intersect]"
+        >
           <Image
             src={image.src}
-            alt={image.alt}
+            alt=""
             fill
             preload
-            sizes="(min-width: 1280px) 70vw, (min-width: 1024px) 62vw, 100vw"
+            sizes="(min-width: 1024px) 1140px, 100vw"
             style={{ "--band": image.position.band, "--background": image.position.background } as CSSProperties}
             className="object-cover object-(--band) mix-blend-multiply lg:object-(--background)"
           />
         </div>
+      ) : (
+        image && (
+          <div className="relative h-[300px] sm:h-[380px] md:h-[460px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[62%] xl:w-[70%] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              preload
+              sizes="(min-width: 1280px) 70vw, (min-width: 1024px) 62vw, 100vw"
+              style={{ "--band": image.position.band, "--background": image.position.background } as CSSProperties}
+              className="object-cover object-(--band) mix-blend-multiply lg:object-(--background)"
+            />
+          </div>
+        )
       )}
     </section>
   );

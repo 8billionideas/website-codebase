@@ -407,7 +407,7 @@ test("parent pages are their own: set images only (the /families and GCSE heroes
   sectionOrder("src/app/families/page.tsx", ["whyUs.stats", "<ParentSchoolsBand />", "<Faq"]);
   assert.match(read("src/app/families/page.tsx"), /<section className="bg-ink pt-section-tight pb-12">/);
   // The /families and /families/international-gcse heroes' background images, their paths, alt text and
-  // crops in parents.ts; the Online Academy hero has an empty slot (null: the violet shape) for now.
+  // crops in families.ts; the Online Academy hero has its illustration (decorative, alt "").
   const heroImages = [
     ["src/app/families/page.tsx", parents.parentsHome.hero.image, "/images/parents/parents-hero.webp", "A student smiling while learning on a laptop at home, with a model wind turbine and notebooks on the desk."],
     ["src/app/families/international-gcse/page.tsx", parents.parentsGcsePage.hero.image, "/images/parents/parents-gcse-hero.webp", "A student concentrating as he writes in a notebook, with a laptop and books on the desk."],
@@ -419,7 +419,17 @@ test("parent pages are their own: set images only (the /families and GCSE heroes
     assert.ok(image.position.band && image.position.background, src);
     assert.match(read(page), /image=\{hero\.image\}/, page);
   }
-  assert.equal(parents.parentsOnlineAcademyPage.hero.image, null);
+  // The Online Academy hero's illustration (December 2026): decorative, shown whole beside the text from
+  // 1024px, cropped from the right in the band below.
+  const oaHero = parents.parentsOnlineAcademyPage.hero.image;
+  assert.equal(oaHero.src, "/images/families/online-academy-hero.webp");
+  assert.equal(oaHero.alt, "");
+  assert.deepEqual(oaHero.graphic, { width: 1672, height: 941 });
+  assert.deepEqual(oaHero.position, { band: "100% 50%", background: "100% 50%" });
+  assert.ok(statSync(new URL(`../public${oaHero.src}`, import.meta.url)).size < 400 * 1024);
+  const hero = read("src/components/parents/ParentPageHero.tsx");
+  assert.match(hero, /aria-hidden="true"[\s\S]*lg:w-\[min\(var\(--hero-w\),calc\(200vw-1256px\)\)\]/);
+  assert.doesNotMatch(hero, /radial-gradient/);
   assert.equal(parents.parentEnquiryBand.heading, "Find the right learning pathway for your child.");
   assert.equal(
     parents.parentEnquiryBand.text,
@@ -771,7 +781,7 @@ test("/families/online-academy: who it's for, how learning works, eight skills, 
   const page = parents.parentsOnlineAcademyPage;
   assert.equal(`${page.hero.headingStart} ${page.hero.headingItalic}`, "Online learning that fits around your family");
   assert.equal(page.hero.secondaryCta.href, "#how-learning-works");
-  assert.equal(page.hero.image, null);
+  assert.equal(page.hero.image.src, "/images/families/online-academy-hero.webp");
   assert.match(read("src/app/families/online-academy/page.tsx"), /image=\{hero\.image\}/);
   assert.deepEqual(page.whoFor.cards.map((card) => card.title), [
     "Families who want flexibility",
