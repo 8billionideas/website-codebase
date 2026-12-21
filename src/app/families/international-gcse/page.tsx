@@ -49,20 +49,21 @@ export default function ParentsInternationalGcsePage() {
       />
 
       {/* "Your child's school doesn't need to offer it" (Cam, December 2026, from the section mock-up): the
-          heading on the left and the key message on the right from 1024px, then three numbered step cards
-          in a row from 1024px (stacked below), each with a round icon badge over its top edge, joined by a
-          dashed violet line behind them (only when they're in a row); hovering a card lifts it, softens its border
-          to violet and fills the badge. Each block fades up as it scrolls in. */}
+          eyebrow, heading and key message in one left-aligned column (the message under the heading, up to
+          640px wide; Cam, December 2026), then three numbered step cards in a row from 1024px (stacked
+          below), each with a round icon badge over its top edge, joined by a dashed violet line behind them
+          (only when they're in a row); hovering a card lifts it, softens its border to violet and fills the
+          badge. Each block fades up as it scrolls in. */}
       <section className="bg-paper py-section">
         <Container>
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.05fr_1fr] lg:items-end lg:gap-[72px] xl:grid-cols-[1.2fr_1fr]">
+          <div>
             <ParentReveal>
               <p className="mb-eyebrow text-[12px] uppercase tracking-[0.25em] text-accent">{fromHome.eyebrow}</p>
               <h2 className="text-balance text-[34px] font-light leading-[1.12] tracking-[-0.01em] text-ink md:text-[48px] xl:text-[52px]">
                 {fromHome.headingStart} <em className="text-accent xl:block xl:whitespace-nowrap">{fromHome.headingItalic}</em>
               </h2>
             </ParentReveal>
-            <ParentReveal as="p" className="max-w-[520px] text-[17px] leading-[1.7] text-ink/75 md:text-[18px]">
+            <ParentReveal as="p" className="mt-lead max-w-[640px] text-[17px] leading-[1.7] text-ink/75 md:text-[18px]">
               {fromHome.text}
             </ParentReveal>
           </div>
