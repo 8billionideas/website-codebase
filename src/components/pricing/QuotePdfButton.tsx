@@ -21,17 +21,15 @@ async function loadBase64(path: string) {
 }
 
 // "Download your quote (PDF)": the calculator's selection and totals as a one-page PDF, made in the
-// browser. Disabled until the quote is ready (the five-programme minimum), as the quote request is.
+// browser. Shown at the end of the pricing page's "Let's talk" card. Disabled until the quote is ready (the five-programme minimum), as the quote request is.
 export default function QuotePdfButton({
   quote,
   product,
-  describedBy,
   className,
 }: {
   quote: QuoteBreakdown;
   // The product's name in the GA events, as the quote request sends it.
   product: string;
-  describedBy?: string;
   className?: string;
 }) {
   const [status, setStatus] = useState<"idle" | "working" | "error">("idle");
@@ -66,17 +64,16 @@ export default function QuotePdfButton({
   return (
     <>
       <Button
-        variant="outline-dark"
+        variant="outline"
         onClick={download}
         disabled={!quote.quoteReady}
-        aria-describedby={describedBy}
         className={className}
       >
         <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
         Download your quote (PDF)
       </Button>
       {status === "error" && (
-        <p role="alert" className="mt-3 text-[14px] leading-[1.5] text-white/80">
+        <p role="alert" className="mt-3 text-[14px] leading-[1.5] text-ink/75">
           Something went wrong making your PDF. Please try again.
         </p>
       )}

@@ -22,7 +22,6 @@ export default function KitRequest({
       </p>
       <ContactRows
         contacts={KIT_CONTACTS}
-        subject={`Kit request – ${kitName}`}
         eventParams={{ form_name: formName, resource, resource_name: kitName }}
         className="mt-5 max-w-[520px]"
       />

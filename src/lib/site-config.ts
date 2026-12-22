@@ -18,32 +18,18 @@ export const ENQUIRY_CONTACTS: EmailContact[] = [JAMES, CAM];
 // Who gets the free kit requests (Future Jobs Kit 2.0, My First Job Kit, First CV Workshop).
 export const KIT_CONTACTS: EmailContact[] = [CAM];
 
-// Each enquiry's email subject, and its name in the GA events (as its form sent it).
-export const ENQUIRIES = {
-  contact: { subject: "Website enquiry – 8billionideas", formName: "contact" },
-  demo: { subject: "Demo request – 8billionideas website", formName: "demo_request" },
-  quote: { subject: "Quote request – 8billionideas website", formName: "quote_request" },
-  roar: { subject: "ROAR sign-up – 8billionideas website", formName: "roar_sign_up" },
-  "money-masters": { subject: "Money Masters request – 8billionideas website", formName: "money_masters_request" },
+// Each enquiry's name in the GA events (as its form sent it).
+export const ENQUIRY_FORM_NAMES = {
+  contact: "contact",
+  demo: "demo_request",
+  quote: "quote_request",
+  roar: "roar_sign_up",
+  "money-masters": "money_masters_request",
 } as const;
-export type EnquiryTopic = keyof typeof ENQUIRIES;
+export type EnquiryTopic = keyof typeof ENQUIRY_FORM_NAMES;
 
-// The contact card on /contact, with the subject for the topic (read by ContactCard).
+// The contact card on /contact, with the topic for its GA events (read by ContactCard).
 export const contactHref = (topic: EnquiryTopic) => `/contact?topic=${topic}#contact`;
-
-// Web compose screens, so nothing depends on the computer having an email app. body is optional.
-export function gmailComposeUrl(contacts: EmailContact[], subject: string, body?: string) {
-  const to = contacts.map((contact) => contact.email).join(",");
-  return `https://mail.google.com/mail/?view=cm&to=${to}&su=${encodeURIComponent(subject)}${
-    body ? `&body=${encodeURIComponent(body)}` : ""
-  }`;
-}
-export function outlookComposeUrl(contacts: EmailContact[], subject: string, body?: string) {
-  const to = contacts.map((contact) => contact.email).join(";");
-  return `https://outlook.office.com/mail/deeplink/compose?to=${to}&subject=${encodeURIComponent(subject)}${
-    body ? `&body=${encodeURIComponent(body)}` : ""
-  }`;
-}
 
 // Site-wide contact details and links (used by the footer). null hides an item.
 
