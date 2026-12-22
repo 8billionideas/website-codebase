@@ -8,11 +8,10 @@ import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
 import ParentPageHero from "@/components/parents/ParentPageHero";
 import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
 import ParentSteps from "@/components/parents/ParentSteps";
-import ParentToConfirm from "@/components/parents/ParentToConfirm";
 import { parentsAboutPage, SHOW_FAMILIES_TEAM } from "@/content/families";
 
-// Not indexed while the page has "[TO CONFIRM: …]" copy on it. Once it's all confirmed: remove robots, and
-// add the page to src/app/sitemap.ts.
+// Not indexed while the page has interim wording (the TO CONFIRM comments in parentsAboutPage). Once it's
+// settled: remove robots, and add the page to src/app/sitemap.ts.
 export const metadata: Metadata = {
   title: parentsAboutPage.metaTitle,
   description: parentsAboutPage.metaDescription,
@@ -89,7 +88,7 @@ export default function ParentsAboutPage() {
                 </h3>
                 <div>
                   <p className="max-w-[640px] text-[17px] leading-[1.65] text-ink/75 md:text-[18px]">{block.text}</p>
-                  {block.toConfirm && <ParentToConfirm className="mt-4">{block.toConfirm}</ParentToConfirm>}
+                  {block.note && <p className="mt-4 max-w-[640px] text-[17px] leading-[1.65] text-ink/75 md:text-[18px]">{block.note}</p>}
                   {block.link && (
                     <Link
                       href={block.link.href}
@@ -114,14 +113,12 @@ export default function ParentsAboutPage() {
               {team.photo ? (
                 <Image src={team.photo.src} alt={team.photo.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
               ) : (
-                <div className="absolute inset-0 flex items-center justify-center bg-accent/[0.09] p-6">
-                  <ParentToConfirm>{team.photoToConfirm}</ParentToConfirm>
-                </div>
+                <div aria-hidden="true" className="absolute inset-0 bg-accent/[0.09]" />
               )}
             </div>
             <div>
               <ParentSectionHeading eyebrow={team.eyebrow} headingStart={team.headingStart} headingItalic={team.headingItalic} />
-              <ParentToConfirm className="mt-lead">{team.toConfirm}</ParentToConfirm>
+              {team.note && <p className="mt-lead max-w-[640px] text-[18px] leading-[1.65] text-ink/75">{team.note}</p>}
             </div>
           </Container>
         </section>
@@ -130,8 +127,12 @@ export default function ParentsAboutPage() {
       {/* 07 What happens when you get in touch */}
       <section className="bg-paper py-section">
         <Container>
-          <ParentSectionHeading eyebrow={steps.eyebrow} headingStart={steps.headingStart} headingItalic={steps.headingItalic} />
-          <ParentToConfirm className="mt-lead">{steps.toConfirm}</ParentToConfirm>
+          <ParentSectionHeading
+            eyebrow={steps.eyebrow}
+            headingStart={steps.headingStart}
+            headingItalic={steps.headingItalic}
+            lead={steps.lead}
+          />
           <ParentSteps steps={steps.items} />
         </Container>
       </section>

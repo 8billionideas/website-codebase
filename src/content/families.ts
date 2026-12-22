@@ -739,8 +739,8 @@ export const SHOW_FAMILIES_TEAM = false;
 
 // /families/about (rebuilt for parents, December 2026). DRAFT – to be signed off. Only facts already on
 // /about (src/content/about-story.ts, AboutContent), the approved figures and the approved OxfordAQA
-// wording. toConfirm: shown on the page as "[TO CONFIRM: …]" (ParentToConfirm); once a line is confirmed,
-// move it into text and delete toConfirm. The page stays noindex while any are left.
+// wording. Two lines are interim wording for marketing review (Cam, December 2026), each with its open
+// question in a comment beginning TO CONFIRM. The page stays noindex until those are settled.
 export const parentsAboutPage = {
   hero: {
     eyebrow: "ABOUT US",
@@ -806,27 +806,31 @@ export const parentsAboutPage = {
       {
         title: "The Online Academy",
         text: "Flexible online learning from home, for ages 5 to 18.",
-        toConfirm:
-          "We work with trusted, accredited online school partners to deliver the Online Academy, and we stay your point of contact throughout.",
+        // Interim. TO CONFIRM: "We work with trusted, accredited online school partners to deliver the Online
+        // Academy, and we stay your point of contact throughout." – are all the partners accredited, and is
+        // "trusted" approved?
+        note: "Some parts of the Online Academy are delivered with our online school partners. We’ll explain exactly how it works for your child when we talk.",
         link: { label: "Explore the Online Academy", href: "/families/online-academy" },
       },
-    ] as { title: string; text: string; toConfirm?: string; link?: { label: string; href: string } }[],
+    ] as { title: string; text: string; note?: string; link?: { label: string; href: string } }[],
   },
-  // Hidden while SHOW_FAMILIES_TEAM is false. photo: null shows a labelled placeholder.
+  // Hidden while SHOW_FAMILIES_TEAM is false. TO CONFIRM: a short note to parents from our founder/CEO or the
+  // team, with their name and role, and a photo. While they're null, nothing (or a plain tint for the
+  // photo) shows in their place.
   team: {
     eyebrow: "OUR TEAM",
     headingStart: "The people",
     headingItalic: "behind it",
-    toConfirm: "a short note to parents from our founder/CEO or the team, with their name and role",
+    note: null as string | null,
     photo: null as { src: string; alt: string } | null,
-    photoToConfirm: "photo of our founder/CEO or the team",
   },
   // The steps say only what the families FAQs already do (a call, fees, the weekly commitment).
   steps: {
     eyebrow: "GETTING STARTED",
     headingStart: "What happens when",
     headingItalic: "you get in touch",
-    toConfirm: "You’ll have one point of contact at 8billionideas throughout.",
+    // Interim. TO CONFIRM: whether each family has one point of contact at 8billionideas throughout.
+    lead: "We’ll be your first point of contact and guide you through every step.",
     items: [
       {
         title: "Tell us about your child",

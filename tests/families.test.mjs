@@ -63,7 +63,6 @@ const PARENT_COMPONENTS = [
   "src/components/parents/ParentWhoFor.tsx",
   "src/components/parents/ParentWhoForPicker.tsx",
   "src/components/parents/ParentSteps.tsx",
-  "src/components/parents/ParentToConfirm.tsx",
 ];
 const parentCopy = () => JSON.stringify(parents) + parents.parentEnquiry.success("Sam");
 
@@ -1015,7 +1014,7 @@ test("/families/contact: Get in touch with the form on the page", () => {
   for (const file of PARENT_COMPONENTS) assert.doesNotMatch(read(file), /border-2 border-accent bg-white|ring-1 ring-accent|border-t-2/, file);
 });
 
-test("/families/about: its own page for parents, only confirmed facts, everything else marked [TO CONFIRM]", () => {
+test("/families/about: its own page for parents, interim wording where a fact is unconfirmed, no visible [TO CONFIRM]", () => {
   const page = "src/app/families/about/page.tsx";
   const about = parents.parentsAboutPage;
   sectionOrder(page, ["<ParentPageHero", "story.paragraphs.map", "<MissionBand", "beliefs.cards", "whatWeDo.blocks.map", "{SHOW_FAMILIES_TEAM && (", "<ParentSteps", "<ParentEnquiryBand"]);
@@ -1033,15 +1032,15 @@ test("/families/about: its own page for parents, only confirmed facts, everythin
   }
   assert.deepEqual(about.story.stats.map((stat) => stat.figure), ["350+", "1 million+"]);
   assert.equal(about.beliefs.cards.length, 3);
-  // The unconfirmed lines are only ever shown as placeholders; "deliver" and "accredited" nowhere else.
+  // The interim wording (Cam, December 2026); the open questions are code comments only, on every parent page.
   assert.equal(
-    about.whatWeDo.blocks[2].toConfirm,
-    "We work with trusted, accredited online school partners to deliver the Online Academy, and we stay your point of contact throughout."
+    about.whatWeDo.blocks[2].note,
+    "Some parts of the Online Academy are delivered with our online school partners. We’ll explain exactly how it works for your child when we talk."
   );
-  const confirmed = JSON.stringify(about, (key, value) => (/toConfirm/i.test(key) ? undefined : value));
-  assert.doesNotMatch(confirmed, /accredited|deliver|point of contact|our (school|teachers)|testimonial|TO CONFIRM/i);
-  assert.match(read("src/components/parents/ParentToConfirm.tsx"), /\[TO CONFIRM: \{children\}\]/);
-  assert.equal((code(page).match(/<ParentToConfirm/g) ?? []).length, 4);
+  assert.equal(about.steps.lead, "We’ll be your first point of contact and guide you through every step.");
+  assert.doesNotMatch(JSON.stringify(about), /accredited|trusted|our (school|teachers)\b|testimonial/i);
+  assert.doesNotMatch(parentCopy(), /TO CONFIRM/i);
+  for (const file of [...PARENT_PAGES, ...PARENT_COMPONENTS]) assert.doesNotMatch(code(file), /TO CONFIRM/i, file);
   // OxfordAQA's exact role, and the qualification's full name first.
   assert.equal(about.whatWeDo.blocks[1].title, "The OxfordAQA International GCSE Global Skills Projects");
   assert.match(about.whatWeDo.blocks[1].text, /OxfordAQA develops and awards the qualification, and 8billionideas is OxfordAQA’s teaching and learning partner for Global Skills Projects\./);
