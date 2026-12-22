@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Button from "@/components/ui/Button";
 import { trackEvent, type EventParams } from "@/lib/analytics";
-import { gmailComposeUrl, outlookComposeUrl, type EmailContact } from "@/lib/site-config";
+import type { EmailContact } from "@/lib/site-config";
 
 // Without the Clipboard API (older browsers, or permission refused): select the address on the page,
 // so it can be copied by hand, and try the browser's own copy command.
@@ -18,22 +18,15 @@ function selectAndCopy(element: HTMLElement | null) {
   return document.execCommand("copy");
 }
 
-const LINK =
-  "rounded-sm font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
-
-// Who to email: each person's name and address as text with a Copy button, then links to write the
-// email in Gmail or Outlook on the web. Never a mailto link, which opens the computer's email app.
-// eventParams go with every GA event (the address is sent as "james" or "cam", never in full).
+// Who to email: each person's name and address as text with a Copy button. Never a mailto link,
+// which opens the computer's email app.
+// eventParams go with the copy_email event (the address is sent as "james" or "cam", never in full).
 export default function ContactRows({
   contacts,
-  subject,
-  body,
   eventParams,
   className = "",
 }: {
   contacts: EmailContact[];
-  subject: string;
-  body?: string;
   eventParams: EventParams;
   className?: string;
 }) {
@@ -87,28 +80,6 @@ export default function ContactRows({
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-[14px] leading-[1.6] text-ink/70">
-        Or open in{" "}
-        <a
-          href={gmailComposeUrl(contacts, subject, body)}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => trackEvent("open_gmail", { ...eventParams, page })}
-          className={LINK}
-        >
-          Gmail<span className="sr-only"> (opens in a new tab)</span>
-        </a>{" "}
-        ·{" "}
-        <a
-          href={outlookComposeUrl(contacts, subject, body)}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => trackEvent("open_outlook", { ...eventParams, page })}
-          className={LINK}
-        >
-          Outlook<span className="sr-only"> (opens in a new tab)</span>
-        </a>
-      </p>
       <span role="status" className="sr-only">
         {status}
       </span>

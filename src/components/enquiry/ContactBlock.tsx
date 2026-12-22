@@ -1,29 +1,29 @@
-import type { Ref } from "react";
+import type { ReactNode, Ref } from "react";
 import { Mail } from "lucide-react";
 import ContactRows from "@/components/enquiry/ContactRows";
 import type { EventParams } from "@/lib/analytics";
-import { ENQUIRIES, ENQUIRY_CONTACTS, type EnquiryTopic } from "@/lib/site-config";
+import { ENQUIRY_CONTACTS, ENQUIRY_FORM_NAMES, type EnquiryTopic } from "@/lib/site-config";
 
 // "Let's talk": shown in place of an enquiry form while FORMS_ENABLED (src/lib/site-config.ts) is
 // false. card adds the white card; leave it off inside a pop-up, which is a card already.
+// children go under the email rows, as the last item.
 export default function ContactBlock({
   topic,
-  body,
   eventParams,
   card = false,
   headingId,
   headingRef,
   className = "",
+  children,
 }: {
   topic: EnquiryTopic;
-  body?: string;
   eventParams?: EventParams;
   card?: boolean;
   headingId?: string;
   headingRef?: Ref<HTMLHeadingElement>;
   className?: string;
+  children?: ReactNode;
 }) {
-  const { subject, formName } = ENQUIRIES[topic];
   return (
     <div
       className={`text-ink ${
@@ -46,11 +46,10 @@ export default function ContactBlock({
       </p>
       <ContactRows
         contacts={ENQUIRY_CONTACTS}
-        subject={subject}
-        body={body}
-        eventParams={{ form_name: formName, ...eventParams }}
+        eventParams={{ form_name: ENQUIRY_FORM_NAMES[topic], ...eventParams }}
         className="mt-6"
       />
+      {children}
     </div>
   );
 }

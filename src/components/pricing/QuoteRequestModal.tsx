@@ -12,7 +12,6 @@ import {
   QUOTE_ADD_ONS,
   PRICING_ESTIMATE_NOTE,
   addOnCost,
-  addOnSummary,
   formatMoney,
   getAddOn,
   getLiveGroup,
@@ -29,6 +28,7 @@ import {
 } from "@/lib/pricing";
 import { trackEvent } from "@/lib/analytics";
 import ContactBlock from "@/components/enquiry/ContactBlock";
+import QuotePdfButton from "@/components/pricing/QuotePdfButton";
 import { FORMS_ENABLED } from "@/lib/site-config";
 
 // Quote requests are submitted to the HubSpot Contact form (see HUBSPOT_QUOTE_FORM_ID).
@@ -146,21 +146,6 @@ function recapLine(selection: QuoteSelection, q: QuoteBreakdown) {
   parts.push(q.services.length ? plural(q.services.length, "extra", "extras") : "no extras");
   parts.push(`Total for the first year ${formatMoney(q.year1Total)}`);
   return parts.join(" · ");
-}
-
-// The Gmail and Outlook links' message while FORMS_ENABLED is false: the calculator's selection, any
-// extras and the total.
-function quoteEmailBody(selection: QuoteSelection, q: QuoteBreakdown, addOns: SelectedAddOn[]) {
-  const lines = ["My selection on the pricing page:", "", `Product: ${productLabel(selection)}`];
-  if (q.cc) {
-    lines.push(
-      `Number of programmes: ${q.cc.units} (${plural(q.cc.yearGroups, "year group", "year groups")} × ${plural(q.cc.pillars, "pillar", "pillars")})`
-    );
-  }
-  if (q.gcse) lines.push(`Number of students: ${q.gcse.students.toLocaleString("en-GB")}`);
-  if (addOns.length) lines.push(`Extras: ${addOnSummary(addOns)}`);
-  lines.push(`Total for the first year: ${formatMoney(q.year1Total)}`);
-  return lines.join("\n");
 }
 
 // Local time with its UTC offset: "2026-10-30T10:15:00+00:00".
@@ -989,12 +974,18 @@ export default function QuoteRequestModal({
               ) : (
                 <ContactBlock
                   topic="quote"
-                  body={quoteEmailBody(selection, q, selectedAddOns)}
                   eventParams={{ value: q.year1Total / 100, currency: "GBP", product: selection.product }}
                   headingId={headingId}
                   headingRef={headingRef}
                   className="mt-6"
-                />
+                >
+                  {/* The calculator's own selection and totals: the PDF doesn't include extras. */}
+                  <QuotePdfButton
+                    quote={priceQuote({ cc: selection.cc, gcse: selection.gcse })}
+                    product={selection.product}
+                    className="mt-6 w-full"
+                  />
+                </ContactBlock>
               )}
             </div>
           )}
