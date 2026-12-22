@@ -58,6 +58,8 @@ export const cvWorkshopDownload = {
   headingLine1: "Download your\u00a0free",
   headingLine2: "CV workshop",
   line: "Get your students excited for the world of work! Fill in the form to receive the download link straight to your inbox.",
+  // Shown instead of line while the form is off (FORMS_ENABLED in src/lib/site-config.ts).
+  emailLine: "Get your students excited for the world of work!",
   optInLead: "Want to hear from us?",
   submit: "Download now",
 };
