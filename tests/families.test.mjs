@@ -590,18 +590,16 @@ test("/families (rebuilt December 2026): hero, approach, for your family, learni
   assert.deepEqual(
     forFamilies.cards.map((card) => [card.title, card.href ?? `enquire:${card.enquire}`, card.image?.src ?? null]),
     [
-      ["Home education", "/families/online-academy", null],
-      ["Learning alongside school", "/families/international-gcse", null],
-      ["International families", "enquire:not-sure", null],
-      ["Skills for the future", "/families/online-academy", "/images/resources/hero-v2.webp"],
+      ["Home education", "/families/online-academy", "/images/families/family-learning-1-home.webp"],
+      ["Learning alongside school", "/families/international-gcse", "/images/families/family-learning-2-school.webp"],
+      ["International families", "enquire:not-sure", "/images/families/family-learning-3-travel.webp"],
+      ["Skills for the future", "/families/online-academy", "/images/families/family-learning-4-projects.webp"],
     ]
   );
   for (const card of forFamilies.cards) {
     assert.ok(card.ariaLabel.startsWith(`${card.title} – `), card.title);
-    if (card.image) assert.ok(exists(`public${card.image.src}`) && card.image.alt, card.title);
+    if (card.image) assert.ok(exists(`public${card.image.src}`) && card.image.alt && card.image.position, card.title);
   }
-  // An image already on the site (/resources).
-  assert.match(read("src/app/resources/page.tsx"), /\/images\/resources\/hero-v2\.webp/);
   const familyCards = read("src/components/parents/ParentFamilyCards.tsx");
   for (const pattern of [
     /md:grid-cols-2 lg:auto-rows-fr lg:grid-cols-5/,

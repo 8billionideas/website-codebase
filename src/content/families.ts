@@ -45,9 +45,8 @@ export type ParentWhoForOption = {
 export type ParentFamilyCard = {
   title: string;
   text: string;
-  // position: CSS object-position; bleed: how much of the photo's left edge (%) to crop off where it sits
-  // on top of the card (for photos with a faded left edge).
-  image: { src: string; alt: string; position: string; bleed?: number } | null;
+  // position: CSS object-position, set so faces are never cropped.
+  image: { src: string; alt: string; position: string } | null;
   ariaLabel: string;
 } & ({ href: string; enquire?: never } | { enquire: ParentInterest; href?: never });
 
@@ -217,41 +216,52 @@ export const parentsHome = {
     headingStart: "Learning that works",
     headingItalic: "for your family",
     // Each card links to its page (href) or opens the enquiry pop-up with an interest chosen (enquire).
-    // ariaLabel names where it goes (DRAFT). image: { src, alt, position } (an approved image already on
-    // the site: adults, or no faces – no photos of children without confirmed consent), or null for a
-    // placeholder (a light violet tint with the card's name) until there's one. Three still need images.
+    // ariaLabel names where it goes (DRAFT). image: { src, alt, position }, or null for a placeholder (a
+    // light violet tint with the card's name). The four images are Cam's (December 2026), cut from one
+    // sheet of four AI-generated pictures (its metadata says so); a photo of real children would still
+    // need confirmed consent. The wide cards' images are cropped to a tall slot from 1024px, so their
+    // position keeps the faces in it. Alt texts DRAFT.
     cards: [
       {
         title: "Home education",
         text: "A structured, skills-based programme that complements learning at home.",
-        image: null,
+        image: {
+          src: "/images/families/family-learning-1-home.webp",
+          alt: "A parent and her daughter working through a lesson together at home",
+          position: "72% 10%",
+        },
         href: "/families/online-academy",
         ariaLabel: "Home education – explore the Online Academy",
       },
       {
         title: "Learning alongside school",
         text: "Extra learning that builds practical skills alongside your child’s school studies.",
-        image: null,
+        image: {
+          src: "/images/families/family-learning-2-school.webp",
+          alt: "A student in school uniform smiling and taking notes in class",
+          position: "50% 20%",
+        },
         href: "/families/international-gcse",
         ariaLabel: "Learning alongside school – explore the International GCSE",
       },
       {
         title: "International families",
         text: "Learning that moves with you, wherever you live in the world.",
-        image: null,
+        image: {
+          src: "/images/families/family-learning-3-travel.webp",
+          alt: "Two parents and their child smiling together at an airport",
+          position: "50% 0%",
+        },
         enquire: "not-sure",
         ariaLabel: "International families – make an enquiry",
       },
       {
         title: "Skills for the future",
         text: "Confidence, creativity and real-world skills that prepare your child for what’s next.",
-        // /resources' hero (the Future Jobs Kit cards; hands only, no faces), its alt from there.
         image: {
-          src: "/images/resources/hero-v2.webp",
-          alt: "Students working with Future Jobs Kit cards spread across a classroom table",
-          position: "72% 45%",
-          // Its left third fades to white (it's /resources' hero): cropped off where it sits on top.
-          bleed: 40,
+          src: "/images/families/family-learning-4-projects.webp",
+          alt: "A student smiling while building a small robot at a desk",
+          position: "62% 0%",
         },
         href: "/families/online-academy",
         ariaLabel: "Skills for the future – explore the Online Academy",

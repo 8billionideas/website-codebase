@@ -1,6 +1,5 @@
 "use client";
 
-import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -24,7 +23,7 @@ const LAYOUT = [
 // The whole card is clickable through its one link or button (inside the heading; its ::after covers the
 // card), named by ariaLabel: three link to a page, International families opens the enquiry pop-up with
 // "Not sure yet". Hover (about 200ms): the card lifts 3px with a soft shadow and a violet border, the image
-// zooms to 1.03 and a small violet arrow slides in beside the heading (shown all the time on touch
+// zooms gently to 1.03 (400ms) and a small violet arrow slides in beside the heading (shown all the time on touch
 // screens); keyboard focus gives the same border and arrow with a focus ring. No movement with reduced
 // motion.
 export default function ParentFamilyCards({
@@ -78,27 +77,20 @@ export default function ParentFamilyCards({
               }`}
             >
               {card.image ? (
-                // bleed crops the photo's own faded left edge where the image sits on top of the card
-                // (below 1024px, or on a narrow card); a wide card's tall image is cropped by position.
-                <div
-                  className={`absolute inset-y-0 right-0 left-(--bleed) ${wide ? "lg:left-0" : ""}`}
-                  style={
-                    { "--bleed": `-${card.image.bleed ?? 0}%` } as CSSProperties
+                // sizes allow for the wide cards' tall slot from 1024px, where the image is scaled to the
+                // slot's height and so is wider than it.
+                <Image
+                  src={card.image.src}
+                  alt={card.image.alt}
+                  fill
+                  sizes={
+                    wide
+                      ? "(min-width: 1024px) 600px, (min-width: 768px) 46vw, 90vw"
+                      : "(min-width: 1200px) 440px, (min-width: 1024px) 37vw, (min-width: 768px) 46vw, 90vw"
                   }
-                >
-                  <Image
-                    src={card.image.src}
-                    alt={card.image.alt}
-                    fill
-                    sizes={
-                      wide
-                        ? "(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw"
-                        : "(min-width: 1024px) 36vw, (min-width: 768px) 50vw, 100vw"
-                    }
-                    style={{ objectPosition: card.image.position }}
-                    className="object-cover transition-transform duration-200 ease-out group-hover/card:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover/card:scale-100"
-                  />
-                </div>
+                  style={{ objectPosition: card.image.position }}
+                  className="object-cover transition-transform duration-400 ease-out group-hover/card:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover/card:scale-100"
+                />
               ) : (
                 // Placeholder until there's an approved image: the light violet tint and the card's name.
                 <div
