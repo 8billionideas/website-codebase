@@ -28,8 +28,8 @@ import {
   type SelectedAddOn,
 } from "@/lib/pricing";
 import { trackEvent } from "@/lib/analytics";
-import EnquiryEmail from "@/components/enquiry/EnquiryEmail";
-import { EMAIL_SUBJECTS, FORMS_ENABLED } from "@/lib/site-config";
+import ContactBlock from "@/components/enquiry/ContactBlock";
+import { FORMS_ENABLED } from "@/lib/site-config";
 
 // Quote requests are submitted to the HubSpot Contact form (see HUBSPOT_QUOTE_FORM_ID).
 // All fields are contact properties ("0-1/…"). Prices, totals and counts are sent as plain
@@ -148,7 +148,8 @@ function recapLine(selection: QuoteSelection, q: QuoteBreakdown) {
   return parts.join(" · ");
 }
 
-// The email's body while FORMS_ENABLED is false: the calculator's selection, any extras and the total.
+// The Gmail and Outlook links' message while FORMS_ENABLED is false: the calculator's selection, any
+// extras and the total.
 function quoteEmailBody(selection: QuoteSelection, q: QuoteBreakdown, addOns: SelectedAddOn[]) {
   const lines = ["My selection on the pricing page:", "", `Product: ${productLabel(selection)}`];
   if (q.cc) {
@@ -986,10 +987,10 @@ export default function QuoteRequestModal({
                   </form>
                 </>
               ) : (
-                <EnquiryEmail
-                  subject={EMAIL_SUBJECTS.quote}
+                <ContactBlock
+                  topic="quote"
                   body={quoteEmailBody(selection, q, selectedAddOns)}
-                  eventParams={{ form_name: "quote_request", value: q.year1Total / 100, currency: "GBP", product: selection.product }}
+                  eventParams={{ value: q.year1Total / 100, currency: "GBP", product: selection.product }}
                   headingId={headingId}
                   headingRef={headingRef}
                   className="mt-6"

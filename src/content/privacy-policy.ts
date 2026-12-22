@@ -1,6 +1,6 @@
 // /privacy-policy: the privacy notice, word for word as supplied (only the formatting – lists,
 // paragraphs, subheadings, links – is ours). Don't reword, correct or remove anything here.
-// Inline text is a string, or an array of strings and links. Links starting "mailto:" or "/" open in
+// Inline text is a string, or an array of strings and links. Links starting "/" open in
 // the same tab; full URLs open in a new one.
 
 export type Inline = string | { text: string; href: string };
@@ -19,7 +19,7 @@ export interface PolicySection {
   blocks: PolicyBlock[];
 }
 
-const EMAIL = { text: "hello@8billionideas.com", href: "mailto:hello@8billionideas.com" };
+const EMAIL = "hello@8billionideas.com";
 
 export const privacyPolicy = {
   title: "Privacy Policy",

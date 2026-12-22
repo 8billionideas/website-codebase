@@ -79,11 +79,8 @@ export default function Footer() {
             <p className="mt-5 max-w-[300px] text-[16px] leading-[1.6] text-white/75">
               We give every student on the planet the skills, belief and values to change the world.
             </p>
-            <p className="mt-5">
-              <a href={`mailto:${email}`} className={`text-[15px] text-white hover:underline ${FOCUS_RING}`}>
-                {email}
-              </a>
-            </p>
+            {/* Plain text, not a mailto link: nothing on the site opens the computer's email app. */}
+            <p className="mt-5 text-[15px] text-white">{email}</p>
             {phone && (
               <p className="mt-2">
                 <a href={`tel:${phone.replace(/\s/g, "")}`} className={`text-[15px] text-white hover:underline ${FOCUS_RING}`}>

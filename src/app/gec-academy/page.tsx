@@ -240,9 +240,7 @@ export default function GecAcademyPage() {
             </div>
             <p className="mt-6 text-[15px] leading-[1.6] text-ink/70">
               {gecCta.mailBefore}
-              <a href={`mailto:${GEC_EMAIL}`} className="font-medium text-ink underline decoration-ink/30 underline-offset-2 hover:decoration-ink">
-                {GEC_EMAIL}
-              </a>
+              <span className="font-medium text-ink">{GEC_EMAIL}</span>
             </p>
           </div>
         </Container>

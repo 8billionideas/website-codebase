@@ -5,8 +5,8 @@ import Logo from "@/components/layout/Logo";
 import Button from "@/components/ui/Button";
 import CriticalCurriculumName from "@/components/shared/CriticalCurriculumName";
 import RoarSignUpForm from "@/components/roar/RoarSignUpForm";
-import EnquiryEmail from "@/components/enquiry/EnquiryEmail";
-import { EMAIL_SUBJECTS, FORMS_ENABLED } from "@/lib/site-config";
+import ContactBlock from "@/components/enquiry/ContactBlock";
+import { FORMS_ENABLED } from "@/lib/site-config";
 import {
   LIONS_ROAR_URL,
   ROAR_FAQ_URL,
@@ -255,7 +255,7 @@ export default function RoarPage() {
           {FORMS_ENABLED ? (
             <RoarSignUpForm />
           ) : (
-            <EnquiryEmail subject={EMAIL_SUBJECTS.roar} eventParams={{ form_name: "roar_sign_up" }} card />
+            <ContactBlock topic="roar" card />
           )}
         </Container>
       </section>

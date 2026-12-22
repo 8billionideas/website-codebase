@@ -375,13 +375,10 @@ export default function MinervaPage() {
               <div className="rounded-2xl bg-white p-7 text-ink">
                 <h3 className="text-[22px] font-normal">{minervaRegister.helpHeading}</h3>
                 <p className="mt-3 text-[13px] uppercase tracking-[0.15em] text-ink/60">{minervaRegister.helpLabel}</p>
-                <a
-                  href={`mailto:${MINERVA_EMAIL}`}
-                  className="mt-1 inline-flex items-center gap-2 rounded-sm text-[16px] font-medium text-ink underline decoration-ink/30 underline-offset-2 hover:decoration-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
+                <p className="mt-1 flex items-center gap-2 text-[16px] font-medium text-ink">
                   <Mail className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                   {MINERVA_EMAIL}
-                </a>
+                </p>
               </div>
               <div className="rounded-2xl bg-white p-7 text-ink">
                 <h3 className="text-[22px] font-normal">{minervaRegister.includedHeading}</h3>
