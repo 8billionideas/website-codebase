@@ -228,7 +228,7 @@ export const parentsHome = {
         image: {
           src: "/images/families/family-learning-1-home.webp",
           alt: "A parent and her daughter working through a lesson together at home",
-          position: "72% 10%",
+          position: "74% 30%",
         },
         href: "/families/online-academy",
         ariaLabel: "Home education – explore the Online Academy",
@@ -261,7 +261,7 @@ export const parentsHome = {
         image: {
           src: "/images/families/family-learning-4-projects.webp",
           alt: "A student smiling while building a small robot at a desk",
-          position: "62% 0%",
+          position: "50% 40%",
         },
         href: "/families/online-academy",
         ariaLabel: "Skills for the future – explore the Online Academy",

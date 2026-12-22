@@ -7,7 +7,8 @@ import { useParentEnquiry } from "@/components/parents/ParentEnquiryProvider";
 import type { ParentFamilyCard } from "@/content/families";
 
 // Each card's place in the layout and its one variation (Cam, December 2026): 0 and 3 are wide (60% from
-// 1024px, the image on the left), 1 and 2 narrow (40%, the image on top). Learning alongside school has
+// 1024px, the image on the left, 60% of the card: the narrow card beside it sets the row's height, so a
+// narrower image would be a tall, zoomed-in crop), 1 and 2 narrow (40%, the image on top). Learning alongside school has
 // a thin violet rule across its top; International families has its text on a plum panel.
 const LAYOUT = [
   { wide: true, rule: false, plum: false },
@@ -72,8 +73,10 @@ export default function ParentFamilyCards({
               />
             )}
             <div
-              className={`relative aspect-[16/10] w-full shrink-0 overflow-hidden ${
-                wide ? "lg:aspect-auto lg:min-h-[280px] lg:w-[46%]" : ""
+              className={`relative aspect-[3/2] w-full shrink-0 overflow-hidden ${
+                wide
+                  ? "lg:aspect-auto lg:min-h-[280px] lg:w-[60%]"
+                  : "lg:aspect-[16/10]"
               }`}
             >
               {card.image ? (
@@ -85,7 +88,7 @@ export default function ParentFamilyCards({
                   fill
                   sizes={
                     wide
-                      ? "(min-width: 1024px) 600px, (min-width: 768px) 46vw, 90vw"
+                      ? "(min-width: 1024px) 640px, (min-width: 768px) 46vw, 90vw"
                       : "(min-width: 1200px) 440px, (min-width: 1024px) 37vw, (min-width: 768px) 46vw, 90vw"
                   }
                   style={{ objectPosition: card.image.position }}
@@ -104,7 +107,7 @@ export default function ParentFamilyCards({
               )}
             </div>
             <div
-              className={`flex flex-1 flex-col p-5 md:p-6 lg:p-7 ${wide ? "lg:justify-center" : ""} ${plum ? "bg-ink" : ""}`}
+              className={`flex flex-1 flex-col p-5 md:p-6 ${wide ? "lg:justify-center" : "lg:p-7"} ${plum ? "bg-ink" : ""}`}
             >
               <h3
                 className={`text-[22px] font-light leading-[1.25] tracking-[-0.01em] md:text-[24px] ${plum ? "text-white" : "text-ink"}`}

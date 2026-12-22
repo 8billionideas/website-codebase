@@ -604,6 +604,9 @@ test("/families (rebuilt December 2026): hero, approach, for your family, learni
   for (const pattern of [
     /md:grid-cols-2 lg:auto-rows-fr lg:grid-cols-5/,
     /lg:col-span-3 lg:flex-row/,
+    /aspect-\[3\/2\]/,
+    /lg:w-\[60%\]/,
+    /object-cover/,
     /lg:col-span-2/,
     /hover:-translate-y-\[3px\] hover:border-accent/,
     /group-hover\/card:scale-\[1\.03\]/,
