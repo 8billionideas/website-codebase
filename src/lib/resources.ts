@@ -100,12 +100,3 @@ export const KIT_DOWNLOAD_URLS: Record<"futureJobsKit" | "myFirstJobKit", string
   futureJobsKit: null,
   myFirstJobKit: null,
 };
-
-// Files for the direct "Download the kit" buttons, used while FORMS_ENABLED (src/lib/site-config.ts)
-// is false. With no file (null), the email block shows instead.
-export const DIRECT_DOWNLOADS: Record<"futureJobsKit" | "myFirstJobKit" | "cvWorkshop", string | null> = {
-  futureJobsKit: "/downloads/8billionideas-future-jobs-kit-2.0.pdf",
-  myFirstJobKit: "/downloads/8billionideas-my-first-job-kit.pdf",
-  // TODO: add the First CV Workshop file.
-  cvWorkshop: null,
-};

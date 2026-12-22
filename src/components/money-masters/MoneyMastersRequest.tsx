@@ -6,8 +6,7 @@ import ModalShell from "@/components/layout/ModalShell";
 import Button from "@/components/ui/Button";
 import { isMoneyMastersFormConfigured, submitMoneyMastersRequest } from "@/lib/hubspot";
 import { trackEvent } from "@/lib/analytics";
-import EnquiryEmailModal from "@/components/enquiry/EnquiryEmailModal";
-import { EMAIL_SUBJECTS, FORMS_ENABLED, siteConfig } from "@/lib/site-config";
+import { siteConfig } from "@/lib/site-config";
 import { EMIRATES, moneyMastersRequest } from "@/content/money-masters";
 
 const PRIVACY_POLICY_URL = siteConfig.legal.find((link) => link.label === "Privacy Policy")?.url ?? undefined;
@@ -313,22 +312,14 @@ export default function MoneyMastersRequestTrigger({
       <Button aria-haspopup="dialog" onClick={openModal} arrow className={className}>
         {label}
       </Button>
-      {session > 0 &&
-        (FORMS_ENABLED ? (
-          <MoneyMastersRequestModal
-            key={session}
-            open={open}
-            onClose={() => setOpen(false)}
-            returnFocusTo={() => triggerRef.current}
-          />
-        ) : (
-          <EnquiryEmailModal
-            open={open}
-            onClose={() => setOpen(false)}
-            returnFocusTo={() => triggerRef.current}
-            subject={EMAIL_SUBJECTS.moneyMasters}
-          />
-        ))}
+      {session > 0 && (
+        <MoneyMastersRequestModal
+          key={session}
+          open={open}
+          onClose={() => setOpen(false)}
+          returnFocusTo={() => triggerRef.current}
+        />
+      )}
     </>
   );
 }

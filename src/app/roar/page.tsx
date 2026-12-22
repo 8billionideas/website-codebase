@@ -5,8 +5,6 @@ import Logo from "@/components/layout/Logo";
 import Button from "@/components/ui/Button";
 import CriticalCurriculumName from "@/components/shared/CriticalCurriculumName";
 import RoarSignUpForm from "@/components/roar/RoarSignUpForm";
-import EnquiryEmail from "@/components/enquiry/EnquiryEmail";
-import { EMAIL_SUBJECTS, FORMS_ENABLED } from "@/lib/site-config";
 import {
   LIONS_ROAR_URL,
   ROAR_FAQ_URL,
@@ -250,9 +248,9 @@ export default function RoarPage() {
         <Container className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
           <div>
             <h2 className={H2}>{roarSignUp.heading}</h2>
-            <p className={`mt-lead ${BODY} text-white/80`}>{FORMS_ENABLED ? roarSignUp.line : roarSignUp.emailLine}</p>
+            <p className={`mt-lead ${BODY} text-white/80`}>{roarSignUp.line}</p>
           </div>
-          {FORMS_ENABLED ? <RoarSignUpForm /> : <EnquiryEmail subject={EMAIL_SUBJECTS.roar} card />}
+          <RoarSignUpForm />
         </Container>
       </section>
     </div>

@@ -119,7 +119,5 @@ export const roar8billionideas = {
 export const roarSignUp = {
   heading: "Sign up your school",
   line: "To be involved in ROAR, please contact the Lion who shared this link with you, or fill in the form below and we’ll get in touch as soon as possible.",
-  // Shown instead of line while the form is off (FORMS_ENABLED in src/lib/site-config.ts).
-  emailLine: "To be involved in ROAR, please contact the Lion who shared this link with you, or email us and we’ll get in touch as soon as possible.",
   submit: "Enquire now",
 };

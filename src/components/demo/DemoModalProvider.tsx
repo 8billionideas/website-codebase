@@ -3,8 +3,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import DemoRequestModal from "@/components/demo/DemoRequestModal";
-import EnquiryEmailModal from "@/components/enquiry/EnquiryEmailModal";
-import { EMAIL_SUBJECTS, FORMS_ENABLED } from "@/lib/site-config";
 
 type OpenDemo = (returnFocusTo?: HTMLElement | null) => void;
 
@@ -43,21 +41,12 @@ export default function DemoModalProvider({ children }: { children: ReactNode })
   return (
     <DemoModalContext.Provider value={openDemo}>
       {children}
-      {FORMS_ENABLED ? (
-        <DemoRequestModal
-          key={session}
-          open={open}
-          onClose={() => setOpen(false)}
-          returnFocusTo={() => returnFocusRef.current}
-        />
-      ) : (
-        <EnquiryEmailModal
-          open={open}
-          onClose={() => setOpen(false)}
-          returnFocusTo={() => returnFocusRef.current}
-          subject={EMAIL_SUBJECTS.demo}
-        />
-      )}
+      <DemoRequestModal
+        key={session}
+        open={open}
+        onClose={() => setOpen(false)}
+        returnFocusTo={() => returnFocusRef.current}
+      />
     </DemoModalContext.Provider>
   );
 }

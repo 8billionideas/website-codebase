@@ -5,10 +5,9 @@ import { Check } from "lucide-react";
 import ModalShell from "@/components/layout/ModalShell";
 import Button from "@/components/ui/Button";
 import { DOWNLOAD_OPT_IN_LEAD, DOWNLOAD_OPT_IN_TEXT, isKitDownloadConfigured, submitKitDownload } from "@/lib/hubspot";
-import DirectDownloadButton from "@/components/resources/DirectDownloadButton";
-import { DIRECT_DOWNLOADS, KIT_DOWNLOADS, KIT_DOWNLOAD_URLS } from "@/lib/resources";
+import { KIT_DOWNLOADS, KIT_DOWNLOAD_URLS } from "@/lib/resources";
 import { trackEvent } from "@/lib/analytics";
-import { FORMS_ENABLED, siteConfig } from "@/lib/site-config";
+import { siteConfig } from "@/lib/site-config";
 
 const PRIVACY_POLICY_URL = siteConfig.legal.find((link) => link.label === "Privacy Policy")?.url ?? undefined;
 
@@ -283,7 +282,6 @@ function KitDownloadModal({
 }
 
 // A kit's "Download free resource" button on /resources: opens the download pop-up for that kit.
-// While FORMS_ENABLED is false, it's a "Download the kit" button linking straight to the PDF.
 export default function KitDownloadTrigger({
   kitSlug,
   kitName,
@@ -304,14 +302,6 @@ export default function KitDownloadTrigger({
     triggerRef.current = event.currentTarget;
     setSession((n) => n + 1);
     setOpen(true);
-  }
-
-  const kit = KIT_DOWNLOADS[kitSlug];
-  const directUrl = DIRECT_DOWNLOADS[kit.key];
-  if (!FORMS_ENABLED && directUrl) {
-    return (
-      <DirectDownloadButton href={directUrl} formName="resource_download" resource={kit.resource} className={className} />
-    );
   }
 
   return (
