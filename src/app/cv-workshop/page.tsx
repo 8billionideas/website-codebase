@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import Container from "@/components/layout/Container";
 import Button from "@/components/ui/Button";
 import CvWorkshopForm from "@/components/cv-workshop/CvWorkshopForm";
+import KitRequest from "@/components/resources/KitRequest";
+import { CV_WORKSHOP_RESOURCE_NAME } from "@/lib/hubspot";
+import { FORMS_ENABLED } from "@/lib/site-config";
 import {
   CV_WORKSHOP_IMAGE,
   SHOW_CAREER_LEADERS_STAT,
@@ -33,7 +36,7 @@ function LessonImage() {
       href="#download"
       className="relative block aspect-video w-full overflow-hidden rounded-2xl shadow-[0_8px_24px_rgba(22,33,61,0.12)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-paper"
     >
-      <span className="sr-only">Go to the download form</span>
+      <span className="sr-only">{FORMS_ENABLED ? "Go to the download form" : "Go to the download section"}</span>
       <Image
         src={CV_WORKSHOP_IMAGE.src}
         alt={cvWorkshopResource.alt}
@@ -115,9 +118,20 @@ export default function CvWorkshopPage() {
               <br />
               <em className="text-accent">{cvWorkshopDownload.headingLine2}</em>
             </h2>
-            <p className={`mt-lead max-w-[520px] ${BODY} text-white/80`}>{cvWorkshopDownload.line}</p>
+            <p className={`mt-lead max-w-[520px] ${BODY} text-white/80`}>
+              {FORMS_ENABLED ? cvWorkshopDownload.line : cvWorkshopDownload.emailLine}
+            </p>
           </div>
-          <CvWorkshopForm />
+          {FORMS_ENABLED ? (
+            <CvWorkshopForm />
+          ) : (
+            <KitRequest
+              kitName={cvWorkshopResource.title}
+              formName={CV_WORKSHOP_RESOURCE_NAME}
+              resource="cv_workshop"
+              className="w-full max-w-[560px] rounded-2xl bg-white p-7 text-ink md:p-10"
+            />
+          )}
         </Container>
       </section>
     </div>

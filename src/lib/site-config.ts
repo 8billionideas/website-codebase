@@ -1,5 +1,37 @@
 import { KITS } from "@/lib/resources";
 
+// The one switch for every HubSpot form on the site (HubSpot was downgraded, December 2026).
+// false: the enquiry forms (contact, demo, quote, ROAR, Money Masters) show the "Let's talk" email
+// block, and the free kits are requested by email. true: every form comes back as it was.
+export const FORMS_ENABLED: boolean = false;
+
+// Who gets the enquiries (Request a demo, Contact us and the other enquiry forms). The names and
+// addresses are shown on /contact.
+export const ENQUIRY_CONTACTS = [
+  { name: "James Shave", email: "james@8billionideas.com" },
+  { name: "Cam Harris", email: "cam@8billionideas.com" },
+];
+export const ENQUIRY_EMAILS = ENQUIRY_CONTACTS.map((contact) => contact.email);
+
+// Who gets the free kit requests (Future Jobs Kit 2.0, My First Job Kit, First CV Workshop).
+export const KIT_EMAILS = ["cam@8billionideas.com"];
+export const KIT_REQUEST_BODY = "Name: \nSchool: \nRole: \nCountry: ";
+
+export const EMAIL_SUBJECTS = {
+  demo: "Demo request – 8billionideas website",
+  contact: "Website enquiry – 8billionideas",
+  quote: "Quote request – 8billionideas website",
+  roar: "ROAR sign-up – 8billionideas website",
+  moneyMasters: "Money Masters request – 8billionideas website",
+};
+
+// A mailto: link with a subject and, optionally, a body (its line breaks are sent as CRLF).
+export function mailtoLink(emails: readonly string[], subject: string, body?: string) {
+  const query = [`subject=${encodeURIComponent(subject)}`];
+  if (body) query.push(`body=${encodeURIComponent(body.replace(/\r?\n/g, "\r\n"))}`);
+  return `mailto:${emails.join(",")}?${query.join("&")}`;
+}
+
 // Site-wide contact details and links (used by the footer). null hides an item.
 
 export interface SiteLink {

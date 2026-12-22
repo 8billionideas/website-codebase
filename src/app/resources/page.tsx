@@ -11,6 +11,8 @@ import Link from "next/link";
 import { MONEY_MASTERS_IMAGE, SHOW_MONEY_MASTERS, moneyMastersResource } from "@/content/money-masters";
 import MoneyMastersRequestTrigger from "@/components/money-masters/MoneyMastersRequest";
 import KitDownloadTrigger from "@/components/resources/KitDownload";
+import KitRequest from "@/components/resources/KitRequest";
+import { FORMS_ENABLED } from "@/lib/site-config";
 import { CV_WORKSHOP_IMAGE, cvWorkshopResource } from "@/content/cv-workshop";
 
 export const metadata: Metadata = {
@@ -66,6 +68,15 @@ const RESOURCES = ALL_RESOURCES.filter((resource) => SHOW_MONEY_MASTERS || resou
 const EXTRA_ACTIONS: Record<string, ReactNode> = {
   "money-masters": <MoneyMastersRequestTrigger label="Request your cards" className="w-full" />,
 };
+
+// While FORMS_ENABLED is false, the free kits are requested by email: each kit's value in the GA events.
+const KIT_REQUESTS: Record<string, string> = FORMS_ENABLED
+  ? {}
+  : {
+      "future-jobs-kit": KIT_DOWNLOADS["future-jobs-kit"].resource,
+      "my-first-job-kit": KIT_DOWNLOADS["my-first-job-kit"].resource,
+      "cv-workshop": "cv_workshop",
+    };
 
 // Links to pages on this site open in the same tab; the kits' downloads open in a new one.
 const isInternal = (url: string) => url.startsWith("/");
@@ -216,7 +227,21 @@ function KitRow({ kit, index }: { kit: Resource; index: number }) {
             sm (a grid as wide as its widest button), full width below. */}
         <div className={EXTRA_ACTIONS[kit.slug] ? "mt-6 grid w-full gap-3 sm:w-max" : "mt-6"}>
           {/* The kits' button opens the download pop-up (the HubSpot resources form); the others link. */}
-          {KIT_DOWNLOADS[kit.slug] ? (
+          {KIT_REQUESTS[kit.slug] ? (
+            <>
+              <KitRequest kitName={kit.title} resource={KIT_REQUESTS[kit.slug]} />
+              {/* The First CV Workshop has its own page. */}
+              {isInternal(kit.url) && (
+                <Link
+                  href={kit.url}
+                  className="mt-5 inline-block rounded-sm text-[15px] font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  {kit.cta}
+                  <span className="sr-only"> about the {kit.title}</span>
+                </Link>
+              )}
+            </>
+          ) : KIT_DOWNLOADS[kit.slug] ? (
             <KitDownloadTrigger kitSlug={kit.slug} kitName={kit.title} label={kit.cta} />
           ) : (
             <Button
