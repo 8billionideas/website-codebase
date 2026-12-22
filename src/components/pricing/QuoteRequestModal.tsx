@@ -12,6 +12,7 @@ import {
   QUOTE_ADD_ONS,
   PRICING_ESTIMATE_NOTE,
   addOnCost,
+  addOnSummary,
   formatMoney,
   getAddOn,
   getLiveGroup,
@@ -27,6 +28,8 @@ import {
   type SelectedAddOn,
 } from "@/lib/pricing";
 import { trackEvent } from "@/lib/analytics";
+import EnquiryEmail from "@/components/enquiry/EnquiryEmail";
+import { EMAIL_SUBJECTS, FORMS_ENABLED } from "@/lib/site-config";
 
 // Quote requests are submitted to the HubSpot Contact form (see HUBSPOT_QUOTE_FORM_ID).
 // All fields are contact properties ("0-1/…"). Prices, totals and counts are sent as plain
@@ -143,6 +146,20 @@ function recapLine(selection: QuoteSelection, q: QuoteBreakdown) {
   parts.push(q.services.length ? plural(q.services.length, "extra", "extras") : "no extras");
   parts.push(`Total for the first year ${formatMoney(q.year1Total)}`);
   return parts.join(" · ");
+}
+
+// The email's body while FORMS_ENABLED is false: the calculator's selection, any extras and the total.
+function quoteEmailBody(selection: QuoteSelection, q: QuoteBreakdown, addOns: SelectedAddOn[]) {
+  const lines = ["My selection on the pricing page:", "", `Product: ${productLabel(selection)}`];
+  if (q.cc) {
+    lines.push(
+      `Number of programmes: ${q.cc.units} (${plural(q.cc.yearGroups, "year group", "year groups")} × ${plural(q.cc.pillars, "pillar", "pillars")})`
+    );
+  }
+  if (q.gcse) lines.push(`Number of students: ${q.gcse.students.toLocaleString("en-GB")}`);
+  if (addOns.length) lines.push(`Extras: ${addOnSummary(addOns)}`);
+  lines.push(`Total for the first year: ${formatMoney(q.year1Total)}`);
+  return lines.join("\n");
 }
 
 // Local time with its UTC offset: "2026-10-30T10:15:00+00:00".
@@ -896,75 +913,87 @@ export default function QuoteRequestModal({
                 <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 Back
               </button>
-              <h2 id={headingId} ref={headingRef} tabIndex={-1} className={`mt-4 ${HEADING}`}>
-                Your details
-              </h2>
-              <p className="mt-2 text-[17px] text-ink/60">It should only take a minute.</p>
+              {FORMS_ENABLED ? (
+                <>
+                  <h2 id={headingId} ref={headingRef} tabIndex={-1} className={`mt-4 ${HEADING}`}>
+                    Your details
+                  </h2>
+                  <p className="mt-2 text-[17px] text-ink/60">It should only take a minute.</p>
 
-              {/* 16px between rows, 12px between columns; two-column rows stack below 640px. */}
-              <form ref={formRef} noValidate onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4">
-                <div className="grid grid-cols-1 gap-x-3 gap-y-4 sm:grid-cols-2">
-                  {field("firstname", "First name", { autoComplete: "given-name", placeholder: "First name" })}
-                  {field("lastname", "Last name", { autoComplete: "family-name", placeholder: "Last name" })}
-                </div>
-                {field("email", "Work email", { type: "email", autoComplete: "email", placeholder: "name@school.com" })}
-                <div className="grid grid-cols-1 gap-x-3 gap-y-4 sm:grid-cols-2">
-                  {field("company", "School / organisation", { autoComplete: "organization", placeholder: "School name" })}
-                  {field("jobtitle", "Job title", { autoComplete: "organization-title", placeholder: "Your role" })}
-                </div>
-                <div>
-                  <label htmlFor={id("message")} className="block text-[14px] font-medium text-ink/80">
-                    Anything else we should know? (optional)
-                  </label>
-                  <textarea
-                    id={id("message")}
-                    name="message"
-                    rows={3}
-                    value={values.message}
-                    onChange={(e) => update("message", e.target.value)}
-                    className={`mt-2 resize-y rounded-2xl border-ink/15 py-3 leading-[1.5] ${INPUT_BASE}`}
-                  />
-                </div>
+                  {/* 16px between rows, 12px between columns; two-column rows stack below 640px. */}
+                  <form ref={formRef} noValidate onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4">
+                    <div className="grid grid-cols-1 gap-x-3 gap-y-4 sm:grid-cols-2">
+                      {field("firstname", "First name", { autoComplete: "given-name", placeholder: "First name" })}
+                      {field("lastname", "Last name", { autoComplete: "family-name", placeholder: "Last name" })}
+                    </div>
+                    {field("email", "Work email", { type: "email", autoComplete: "email", placeholder: "name@school.com" })}
+                    <div className="grid grid-cols-1 gap-x-3 gap-y-4 sm:grid-cols-2">
+                      {field("company", "School / organisation", { autoComplete: "organization", placeholder: "School name" })}
+                      {field("jobtitle", "Job title", { autoComplete: "organization-title", placeholder: "Your role" })}
+                    </div>
+                    <div>
+                      <label htmlFor={id("message")} className="block text-[14px] font-medium text-ink/80">
+                        Anything else we should know? (optional)
+                      </label>
+                      <textarea
+                        id={id("message")}
+                        name="message"
+                        rows={3}
+                        value={values.message}
+                        onChange={(e) => update("message", e.target.value)}
+                        className={`mt-2 resize-y rounded-2xl border-ink/15 py-3 leading-[1.5] ${INPUT_BASE}`}
+                      />
+                    </div>
 
-                {/* Honeypot: hidden from people and assistive tech; bots tend to fill it. */}
-                <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
-                  <label htmlFor={id("website")}>Website</label>
-                  <input ref={honeypotRef} id={id("website")} name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
-                </div>
+                    {/* Honeypot: hidden from people and assistive tech; bots tend to fill it. */}
+                    <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
+                      <label htmlFor={id("website")}>Website</label>
+                      <input ref={honeypotRef} id={id("website")} name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+                    </div>
 
-                {status === "error" && (
-                  <p role="alert" className="rounded-lg bg-[#B42318]/[0.08] px-4 py-3 text-[14px] text-[#B42318]">
-                    Something went wrong sending your details. Please try again.
-                  </p>
-                )}
+                    {status === "error" && (
+                      <p role="alert" className="rounded-lg bg-[#B42318]/[0.08] px-4 py-3 text-[14px] text-[#B42318]">
+                        Something went wrong sending your details. Please try again.
+                      </p>
+                    )}
 
-                <div className="mt-1">
-                  <p className="mb-3 text-[13px] leading-[1.5] text-ink/60">{recapLine(selection, q)}</p>
-                  <Button
-                    type="submit"
-                    size="form"
-                    arrow
-                    loading={status === "submitting"}
-                    disabled={status === "submitting" || !isQuoteFormConfigured}
-                    aria-describedby={!isQuoteFormConfigured ? id("not-connected") : undefined}
-                  >
-                    {status === "submitting" ? "Sending…" : "Request my quote"}
-                  </Button>
-                  {!isQuoteFormConfigured && (
-                    <p id={id("not-connected")} className="mt-2 text-center text-[13px] text-ink/55">
-                      Quote requests aren&apos;t connected yet (review version).
+                    <div className="mt-1">
+                      <p className="mb-3 text-[13px] leading-[1.5] text-ink/60">{recapLine(selection, q)}</p>
+                      <Button
+                        type="submit"
+                        size="form"
+                        arrow
+                        loading={status === "submitting"}
+                        disabled={status === "submitting" || !isQuoteFormConfigured}
+                        aria-describedby={!isQuoteFormConfigured ? id("not-connected") : undefined}
+                      >
+                        {status === "submitting" ? "Sending…" : "Request my quote"}
+                      </Button>
+                      {!isQuoteFormConfigured && (
+                        <p id={id("not-connected")} className="mt-2 text-center text-[13px] text-ink/55">
+                          Quote requests aren&apos;t connected yet (review version).
+                        </p>
+                      )}
+                    </div>
+
+                    <p className="text-center text-[14px] leading-[1.5] text-ink/65">
+                      By submitting, you agree to our{" "}
+                      <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2">
+                        Privacy Policy
+                      </a>
+                      .
                     </p>
-                  )}
-                </div>
-
-                <p className="text-center text-[14px] leading-[1.5] text-ink/65">
-                  By submitting, you agree to our{" "}
-                  <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2">
-                    Privacy Policy
-                  </a>
-                  .
-                </p>
-              </form>
+                  </form>
+                </>
+              ) : (
+                <EnquiryEmail
+                  subject={EMAIL_SUBJECTS.quote}
+                  body={quoteEmailBody(selection, q, selectedAddOns)}
+                  headingId={headingId}
+                  headingRef={headingRef}
+                  className="mt-4"
+                />
+              )}
             </div>
           )}
         </>

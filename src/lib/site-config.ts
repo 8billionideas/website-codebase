@@ -1,5 +1,29 @@
 import { KITS } from "@/lib/resources";
 
+// The one switch for every HubSpot form on the site (HubSpot was downgraded, December 2026).
+// false: the enquiry forms (contact, demo, quote, ROAR, Money Masters) show an "Email us" block, and
+// the resource downloads link straight to their files. true: every form comes back as it was.
+export const FORMS_ENABLED: boolean = false;
+
+// Who the "Email us" buttons write to. Change the addresses here only.
+export const CONTACT_EMAILS = ["james@8billionideas.com", "cam@8billionideas.com"];
+
+export const EMAIL_SUBJECTS = {
+  demo: "Demo request – 8billionideas website",
+  contact: "Website enquiry – 8billionideas",
+  quote: "Quote request – 8billionideas website",
+  roar: "ROAR sign-up – 8billionideas website",
+  moneyMasters: "Money Masters request – 8billionideas website",
+  cvWorkshop: "First CV Workshop request – 8billionideas website",
+};
+
+// A mailto: link to everyone in CONTACT_EMAILS. Line breaks in the body are sent as CRLF.
+export function contactMailto(subject: string, body?: string) {
+  const query = [`subject=${encodeURIComponent(subject)}`];
+  if (body) query.push(`body=${encodeURIComponent(body.replace(/\r?\n/g, "\r\n"))}`);
+  return `mailto:${CONTACT_EMAILS.join(",")}?${query.join("&")}`;
+}
+
 // Site-wide contact details and links (used by the footer). null hides an item.
 
 export interface SiteLink {
