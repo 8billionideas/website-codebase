@@ -63,6 +63,7 @@ const PARENT_COMPONENTS = [
   "src/components/parents/ParentWhoFor.tsx",
   "src/components/parents/ParentWhoForPicker.tsx",
   "src/components/parents/ParentSteps.tsx",
+  "src/components/parents/ParentImageSlot.tsx",
 ];
 const parentCopy = () => JSON.stringify(parents) + parents.parentEnquiry.success("Sam");
 
@@ -369,8 +370,8 @@ test("parent pages are their own: set images only (the /families and GCSE heroes
   for (const file of [...THREE_PAGES, ...PARENT_COMPONENTS]) {
     const source = code(file);
     // The heroes (the GCSE page's "Why it matters" photo was removed, December 2026), and the image slots of /families' "Learning that works for your
-    // family" cards (their paths in families.ts) and the partner-schools band's logo image.
-    if (!["src/components/parents/ParentPageHero.tsx", "src/components/parents/ParentFamilyCards.tsx", "src/components/parents/ParentSchoolsBand.tsx"].includes(file)) {
+    // family" cards (their paths in families.ts) and the partner-schools band's logo image; and /families/about's image slots (ParentImageSlot).
+    if (!["src/components/parents/ParentPageHero.tsx", "src/components/parents/ParentFamilyCards.tsx", "src/components/parents/ParentSchoolsBand.tsx", "src/components/parents/ParentImageSlot.tsx"].includes(file)) {
       assert.doesNotMatch(source, /next\/image|<img\b|<Image\b/, file);
     }
     assert.doesNotMatch(
@@ -1045,6 +1046,14 @@ test("/families/about: its own page for parents, interim wording where a fact is
   assert.equal(about.whatWeDo.blocks[1].title, "The OxfordAQA International GCSE Global Skills Projects");
   assert.match(about.whatWeDo.blocks[1].text, /OxfordAQA develops and awards the qualification, and 8billionideas is OxfordAQA’s teaching and learning partner for Global Skills Projects\./);
   assert.deepEqual(about.steps.items.map((step) => step.title), ["Tell us about your child", "We talk you through the options", "We help you choose the right route"]);
+  // The image slots: one config, a labelled placeholder until there's a photo; a photo needs its own alt text.
+  assert.deepEqual(Object.keys(parents.aboutImages), ["hero", "story", "beliefs", "learning", "internationalGcse", "onlineAcademy", "team"]);
+  for (const [key, image] of Object.entries(parents.aboutImages)) {
+    assert.ok(image.label && image.alt && image.position, key);
+    if (image.src) assert.ok(exists(`public${image.src}`) && !/^Placeholder/.test(image.alt), `${key}: the file exists and alt describes it`);
+  }
+  assert.deepEqual(about.whatWeDo.blocks.map((block) => block.image), ["learning", "internationalGcse", "onlineAcademy"].map((key) => parents.aboutImages[key]));
+  assert.deepEqual(code(page).match(/aspect-\[\d+\/\d+\]/g), ["aspect-[4/3]", "aspect-[4/3]", "aspect-[16/7]", "aspect-[3/2]", "aspect-[4/5]"]);
   // Hidden, and not indexed, until the copy is confirmed.
   assert.equal(parents.SHOW_FAMILIES_TEAM, false);
   assert.match(read(page), /robots: \{ index: false, follow: false \}/);

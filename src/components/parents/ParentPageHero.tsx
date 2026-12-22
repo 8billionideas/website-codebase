@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Container from "@/components/layout/Container";
 import EnquireButton from "@/components/parents/EnquireButton";
@@ -16,7 +16,8 @@ import type { ParentHeroImage } from "@/content/families";
 // books fall in the faded part); below 1024px it's a band under the text, cropped to the student. Each
 // image brings its own crops (object-position) for the band and the background. An illustration (image.graphic,
 // the Online Academy's eight icons) is shown whole instead – see below. image={null} gives the same
-// 640px hero with nothing on the right.
+// 640px hero with nothing on the right. aside (/families/about) puts a block of its own, such as an image
+// slot, beside the text from 1024px and below it on smaller screens.
 export default function ParentPageHero({
   eyebrow,
   headingStart,
@@ -27,6 +28,7 @@ export default function ParentPageHero({
   primary,
   secondary,
   image,
+  aside,
 }: {
   eyebrow: string;
   headingStart: string;
@@ -37,6 +39,7 @@ export default function ParentPageHero({
   primary?: { label: string; href: string };
   secondary?: { label: string; href: string };
   image?: ParentHeroImage | null;
+  aside?: ReactNode;
 }) {
   const content = (
     <>
@@ -71,6 +74,16 @@ export default function ParentPageHero({
     </>
   );
 
+  if (aside) {
+    return (
+      <section className="bg-paper pt-section pb-content lg:py-20">
+        <Container className="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_6fr] lg:items-center lg:gap-14 xl:gap-20">
+          <div>{content}</div>
+          {aside}
+        </Container>
+      </section>
+    );
+  }
   if (image === undefined) {
     return (
       <section className="bg-paper pt-section pb-content">

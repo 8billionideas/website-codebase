@@ -737,6 +737,67 @@ export const parentsOnlineAcademyPage = {
 // "The people behind it" on /families/about: hidden until there's an approved note and photo.
 export const SHOW_FAMILIES_TEAM = false;
 
+// /families/about's image slots (ParentImageSlot), placeholders until photos are confirmed (Cam, December
+// 2026). To add a photo: put a WebP in public/images/families/about/, set src to its path (e.g.
+// "/images/families/about/hero.webp") and rewrite alt to describe that photo. label is the placeholder's
+// text; position is the crop (CSS object-position). No photos of real children without confirmed consent.
+export type ParentImage = { src: string | null; alt: string; label: string; position: string };
+
+export const aboutImages = {
+  // 1600 × 1200 (4:3)
+  hero: {
+    src: null,
+    alt: "Placeholder alt text, for example: a parent and child learning together at a table",
+    label: "Hero photo – young people learning together / parent and child",
+    position: "50% 50%",
+  },
+  // 1600 × 1200 (4:3)
+  story: {
+    src: null,
+    alt: "Placeholder alt text, for example: two of our team leading a workshop in a school hall",
+    label: "Story photo – early days / team in a school",
+    position: "50% 50%",
+  },
+  // 2400 × 1050 (16:7); keep faces near the middle
+  beliefs: {
+    src: null,
+    alt: "Placeholder alt text, for example: a student presenting a project to a small group",
+    label: "Belief photo – student presenting a project",
+    position: "50% 50%",
+  },
+  // 1500 × 1000 (3:2)
+  learning: {
+    src: null,
+    alt: "Placeholder alt text, for example: a child building a model from recycled materials",
+    label: "Learning photo – hands-on project",
+    position: "50% 50%",
+  },
+  // 1500 × 1000 (3:2)
+  internationalGcse: {
+    src: null,
+    alt: "Placeholder alt text, for example: a student researching a project on a laptop",
+    label: "International GCSE photo – student working on a project",
+    position: "50% 50%",
+  },
+  // 1500 × 1000 (3:2)
+  onlineAcademy: {
+    src: null,
+    alt: "Placeholder alt text, for example: a child learning on a laptop at home",
+    label: "Online Academy photo – child learning from home",
+    position: "50% 50%",
+  },
+  // 1200 × 1500 (4:5); only shown when SHOW_FAMILIES_TEAM is true
+  team: {
+    src: null,
+    alt: "Placeholder alt text, for example: our founder smiling in the office",
+    label: "Founder/team photo",
+    position: "50% 50%",
+  },
+} as Record<
+  "hero" | "story" | "beliefs" | "learning" | "internationalGcse" | "onlineAcademy" | "team",
+  ParentImage
+>;
+
 // /families/about (rebuilt for parents, December 2026). DRAFT – to be signed off. Only facts already on
 // /about (src/content/about-story.ts, AboutContent), the approved figures and the approved OxfordAQA
 // wording. Two lines are interim wording for marketing review (Cam, December 2026), each with its open
@@ -794,16 +855,19 @@ export const parentsAboutPage = {
     headingItalic: "can learn with us",
     blocks: [
       {
+        image: aboutImages.learning,
         title: "The learning",
         text: "Practical, project-based learning across eight areas, from entrepreneurship and leadership to wellbeing and financial literacy.",
       },
       {
+        image: aboutImages.internationalGcse,
         // The page's first mention of the qualification: its full name (CLAUDE.md).
         title: "The OxfordAQA International GCSE Global Skills Projects",
         text: "A skills-based qualification your child earns through two projects rather than exams. OxfordAQA develops and awards the qualification, and 8billionideas is OxfordAQA’s teaching and learning partner for Global Skills Projects.",
         link: { label: "Explore the International GCSE", href: "/families/international-gcse" },
       },
       {
+        image: aboutImages.onlineAcademy,
         title: "The Online Academy",
         text: "Flexible online learning from home, for ages 5 to 18.",
         // Interim. TO CONFIRM: "We work with trusted, accredited online school partners to deliver the Online
@@ -812,17 +876,15 @@ export const parentsAboutPage = {
         note: "Some parts of the Online Academy are delivered with our online school partners. We’ll explain exactly how it works for your child when we talk.",
         link: { label: "Explore the Online Academy", href: "/families/online-academy" },
       },
-    ] as { title: string; text: string; note?: string; link?: { label: string; href: string } }[],
+    ] as { image: ParentImage; title: string; text: string; note?: string; link?: { label: string; href: string } }[],
   },
   // Hidden while SHOW_FAMILIES_TEAM is false. TO CONFIRM: a short note to parents from our founder/CEO or the
-  // team, with their name and role, and a photo. While they're null, nothing (or a plain tint for the
-  // photo) shows in their place.
+  // team, with their name and role (null shows nothing), and a photo (aboutImages.team).
   team: {
     eyebrow: "OUR TEAM",
     headingStart: "The people",
     headingItalic: "behind it",
     note: null as string | null,
-    photo: null as { src: string; alt: string } | null,
   },
   // The steps say only what the families FAQs already do (a call, fees, the weekly commitment).
   steps: {
