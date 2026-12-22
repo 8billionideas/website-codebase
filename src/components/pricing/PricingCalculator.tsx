@@ -39,6 +39,7 @@ import {
   type CcSelection,
 } from "@/lib/pricing";
 import Button from "@/components/ui/Button";
+import QuotePdfButton from "@/components/pricing/QuotePdfButton";
 import QuoteRequestModal, { type QuoteSelection } from "@/components/pricing/QuoteRequestModal";
 import { trackEvent } from "@/lib/analytics";
 
@@ -518,13 +519,15 @@ export default function PricingCalculator() {
         ? ["students"]
         : ["yearGroups", "pillars", "students"];
 
+  const productName = product === "cc" ? "Critical Curriculum" : product === "gcse" ? "International GCSE" : "Both";
+
   function openQuote(event: React.MouseEvent<HTMLButtonElement>) {
     // Never a CC quote below five programmes (the button is disabled then too).
     if (!quote.quoteReady) return;
     trackEvent("quote_click");
     quoteButtonRef.current = event.currentTarget;
     setQuoteSelection({
-      product: product === "cc" ? "Critical Curriculum" : product === "gcse" ? "International GCSE" : "Both",
+      product: productName,
       cc: showCC ? { yearGroups, pillars } : undefined,
       gcse: showGcse ? { students } : undefined,
     });
@@ -840,6 +843,12 @@ export default function PricingCalculator() {
           >
             Request a tailored quote
           </Button>
+          <QuotePdfButton
+            quote={quote}
+            product={productName}
+            describedBy={!quote.quoteReady && ccSelection ? ccMinimumId : undefined}
+            className="mt-3 w-full"
+          />
         </div>
       </div>
 

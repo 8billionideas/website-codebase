@@ -629,3 +629,57 @@ export function quoteBreakdownLines(q: QuoteBreakdown, submittedAt: string, vali
   lines.push(PRICING_EXCLUSIONS);
   return lines;
 }
+
+// ---- The quote PDF ("Download your quote (PDF)" on /pricing; drawn by src/lib/quote-pdf.ts).
+export interface QuoteDocumentSection {
+  title: string;
+  rows: [label: string, value: string][];
+}
+
+export interface QuoteDocument {
+  sections: QuoteDocumentSection[];
+  // The combined benefit's line, when it applies.
+  discount: [label: string, value: string] | null;
+  totalPerYear: string;
+  totalPerMonth: string;
+}
+
+// The calculator's selection and totals as the PDF shows them. null until the quote is ready (the
+// Critical Curriculum's five-programme minimum), so no PDF can be made below it.
+export function quoteDocument(q: QuoteBreakdown): QuoteDocument | null {
+  if (!q.quoteReady) return null;
+  const sections: QuoteDocumentSection[] = [];
+  if (q.cc) {
+    sections.push({
+      title: "Critical Curriculum",
+      rows: [
+        ["Year groups", String(q.cc.yearGroups)],
+        ["Pillars", String(q.cc.pillars)],
+        ["Programmes", String(q.cc.units)],
+        ["Price", `${formatMoney(q.cc.charge)} / year`],
+      ],
+    });
+  }
+  if (q.gcse) {
+    sections.push({
+      title: "OxfordAQA International GCSE Global Skills Projects",
+      rows: [
+        ["Students", q.gcse.students.toLocaleString("en-GB")],
+        ["Price per student", formatMoney(q.gcse.rate)],
+        ["Price", `${formatMoney(q.gcse.fee)} / year`],
+      ],
+    });
+  }
+  return {
+    sections,
+    discount: q.crossProduct.applied > 0 ? ["Discount for choosing both", `−${formatMoney(q.crossProduct.applied)}`] : null,
+    totalPerYear: formatMoney(q.annualRecurring),
+    totalPerMonth: formatMoney(q.monthlyRecurring),
+  };
+}
+
+// "8billionideas-quote-2026-12-22.pdf", by the visitor's own date.
+export function quoteFileName(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `8billionideas-quote-${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}.pdf`;
+}

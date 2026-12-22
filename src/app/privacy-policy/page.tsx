@@ -40,13 +40,6 @@ function InlineText({ content }: { content: Rich }) {
             </Link>
           );
         }
-        if (part.href.startsWith("mailto:")) {
-          return (
-            <a key={i} href={part.href} className={LINK}>
-              {part.text}
-            </a>
-          );
-        }
         return (
           <a key={i} href={part.href} target="_blank" rel="noopener noreferrer" className={`${LINK} break-words`}>
             {part.text}

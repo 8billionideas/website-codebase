@@ -1,35 +1,48 @@
 import { KITS } from "@/lib/resources";
 
 // The one switch for every HubSpot form on the site (HubSpot was downgraded, December 2026).
-// false: the enquiry forms (contact, demo, quote, ROAR, Money Masters) show the "Let's talk" email
-// block, and the free kits are requested by email. true: every form comes back as it was.
+// false: the enquiry forms show the "Let's talk" contact block, "Request a demo" buttons go to it on
+// /contact, and the free kits are requested by email. true: every form comes back as it was.
 export const FORMS_ENABLED: boolean = false;
 
-// Who gets the enquiries (Request a demo, Contact us and the other enquiry forms). The names and
-// addresses are shown on /contact.
-export const ENQUIRY_CONTACTS = [
-  { name: "James Shave", email: "james@8billionideas.com" },
-  { name: "Cam Harris", email: "cam@8billionideas.com" },
-];
-export const ENQUIRY_EMAILS = ENQUIRY_CONTACTS.map((contact) => contact.email);
+export interface EmailContact {
+  name: string;
+  email: string;
+}
 
+const JAMES: EmailContact = { name: "James Shave", email: "james@8billionideas.com" };
+const CAM: EmailContact = { name: "Cam Harris", email: "cam@8billionideas.com" };
+
+// Who gets the enquiries (demo, contact, quote and the other enquiry forms); also on the quote PDF.
+export const ENQUIRY_CONTACTS: EmailContact[] = [JAMES, CAM];
 // Who gets the free kit requests (Future Jobs Kit 2.0, My First Job Kit, First CV Workshop).
-export const KIT_EMAILS = ["cam@8billionideas.com"];
-export const KIT_REQUEST_BODY = "Name: \nSchool: \nRole: \nCountry: ";
+export const KIT_CONTACTS: EmailContact[] = [CAM];
 
-export const EMAIL_SUBJECTS = {
-  demo: "Demo request – 8billionideas website",
-  contact: "Website enquiry – 8billionideas",
-  quote: "Quote request – 8billionideas website",
-  roar: "ROAR sign-up – 8billionideas website",
-  moneyMasters: "Money Masters request – 8billionideas website",
-};
+// Each enquiry's email subject, and its name in the GA events (as its form sent it).
+export const ENQUIRIES = {
+  contact: { subject: "Website enquiry – 8billionideas", formName: "contact" },
+  demo: { subject: "Demo request – 8billionideas website", formName: "demo_request" },
+  quote: { subject: "Quote request – 8billionideas website", formName: "quote_request" },
+  roar: { subject: "ROAR sign-up – 8billionideas website", formName: "roar_sign_up" },
+  "money-masters": { subject: "Money Masters request – 8billionideas website", formName: "money_masters_request" },
+} as const;
+export type EnquiryTopic = keyof typeof ENQUIRIES;
 
-// A mailto: link with a subject and, optionally, a body (its line breaks are sent as CRLF).
-export function mailtoLink(emails: readonly string[], subject: string, body?: string) {
-  const query = [`subject=${encodeURIComponent(subject)}`];
-  if (body) query.push(`body=${encodeURIComponent(body.replace(/\r?\n/g, "\r\n"))}`);
-  return `mailto:${emails.join(",")}?${query.join("&")}`;
+// The contact card on /contact, with the subject for the topic (read by ContactCard).
+export const contactHref = (topic: EnquiryTopic) => `/contact?topic=${topic}#contact`;
+
+// Web compose screens, so nothing depends on the computer having an email app. body is optional.
+export function gmailComposeUrl(contacts: EmailContact[], subject: string, body?: string) {
+  const to = contacts.map((contact) => contact.email).join(",");
+  return `https://mail.google.com/mail/?view=cm&to=${to}&su=${encodeURIComponent(subject)}${
+    body ? `&body=${encodeURIComponent(body)}` : ""
+  }`;
+}
+export function outlookComposeUrl(contacts: EmailContact[], subject: string, body?: string) {
+  const to = contacts.map((contact) => contact.email).join(";");
+  return `https://outlook.office.com/mail/deeplink/compose?to=${to}&subject=${encodeURIComponent(subject)}${
+    body ? `&body=${encodeURIComponent(body)}` : ""
+  }`;
 }
 
 // Site-wide contact details and links (used by the footer). null hides an item.
