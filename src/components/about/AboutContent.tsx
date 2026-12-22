@@ -1,13 +1,11 @@
-// The body of the About us page, shared by /about and /families/about (the parent side shows the same
-// page inside its own header and nav). One source of truth: change it here.
+// The body of /about. (/families/about has its own page, written for parents.)
 import Image from "next/image";
 
 import Container from "@/components/layout/Container";
+import MissionBand from "@/components/about/MissionBand";
 import OurStorySection from "@/components/about/OurStorySection";
 import TrustSection from "@/components/about/TrustSection";
 import WorkWithUsSection from "@/components/about/WorkWithUsSection";
-import { aboutMission } from "@/content/about";
-import { parentsAboutPage } from "@/content/families";
 
 // hero-v2 (1942×809, soft focus, already faded to white on the left). The earlier hero is kept.
 const HERO_IMAGE = {
@@ -48,13 +46,7 @@ const WHY_WE_CARE_PHOTOS: { src: string; alt: string; position?: string }[] = [
   },
 ];
 
-// showMission: /families/about turns the mission band off (it's under the /families hero instead); /about
-// keeps it. families: /families/about's versions of the trust and "work with us" sections, written for
-// parents (parentsAboutPage), with the school-leader testimonials hidden (voice review, December 2026).
-export default function AboutContent({
-  showMission = true,
-  families = false,
-}: { showMission?: boolean; families?: boolean } = {}) {
+export default function AboutContent() {
   return (
     <>
       {/* 1. Hero */}
@@ -116,17 +108,7 @@ export default function AboutContent({
       </section>
 
       {/* 2. Mission band (ink) */}
-      {showMission && (
-        <section className="bg-ink py-section">
-          <Container>
-            {/* Centred on purpose, for this band only. */}
-            <p className="text-center text-[12px] uppercase tracking-[0.25em] text-accent">{aboutMission.eyebrow}</p>
-            <h2 className="mx-auto mt-eyebrow text-balance text-center text-[32px] font-light leading-[1.3] tracking-[-0.01em] text-white md:text-[52px]">
-              {aboutMission.headingStart} <em className="text-accent">{aboutMission.headingItalic}</em> {aboutMission.headingEnd}
-            </h2>
-          </Container>
-        </section>
-      )}
+      <MissionBand />
 
       {/* 3. Why we care */}
       <section className="bg-paper py-section">
@@ -188,11 +170,11 @@ export default function AboutContent({
       {/* Our story ends on navy (chapter 06), so no divider before the trust section's mint top. */}
       {/* 5. Trust: mint top part (stats, champion schools) and the ink testimonial band.
           Paper follows the ink band, so no divider after it. */}
-      {families ? <TrustSection copy={parentsAboutPage.trust} showTestimonials={false} /> : <TrustSection />}
+      <TrustSection />
 
       {/* 6. What it's like to work with us (paper). It follows the trust section's ink testimonial
           band and is followed by the shared dark "Book a demonstration" band, so no dividers. */}
-      {families ? <WorkWithUsSection copy={parentsAboutPage.workWithUs} /> : <WorkWithUsSection />}
+      <WorkWithUsSection />
     </>
   );
 }

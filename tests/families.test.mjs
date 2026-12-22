@@ -35,6 +35,7 @@ const PARENT_PAGES = [
   "src/app/families/international-gcse/page.tsx",
   "src/app/families/online-academy/page.tsx",
   "src/app/families/contact/page.tsx",
+  "src/app/families/about/page.tsx",
 ];
 const PARENT_COMPONENTS = [
   "src/components/parents/ParentPageHero.tsx",
@@ -61,6 +62,8 @@ const PARENT_COMPONENTS = [
   "src/components/parents/ParentSchoolsBand.tsx",
   "src/components/parents/ParentWhoFor.tsx",
   "src/components/parents/ParentWhoForPicker.tsx",
+  "src/components/parents/ParentSteps.tsx",
+  "src/components/parents/ParentToConfirm.tsx",
 ];
 const parentCopy = () => JSON.stringify(parents) + parents.parentEnquiry.success("Sam");
 
@@ -271,12 +274,13 @@ test("SEO: the homepage, both pages and contact are indexable with their own tit
     assert.match(source, new RegExp(`alternates: \\{ canonical: "${canonical.replace(/\//g, "\\/")}" \\}`), page);
     assert.match(source, /title: parents\w+\.metaTitle,\s+description: parents\w+\.metaDescription,/, page);
   }
-  const titles = [parents.parentsHome, parents.parentsGcsePage, parents.parentsOnlineAcademyPage, parents.parentsContactPage].map(
+  const titles = [parents.parentsHome, parents.parentsGcsePage, parents.parentsOnlineAcademyPage, parents.parentsContactPage, parents.parentsAboutPage].map(
     (page) => page.metaTitle
   );
-  assert.equal(new Set(titles).size, 4);
-  // /families/about keeps its canonical to /about; camps stays hidden and noindex.
-  assert.match(read("src/app/families/about/page.tsx"), /alternates: \{ canonical: "\/about" \}/);
+  assert.equal(new Set(titles).size, 5);
+  // /families/about has its own canonical (its own content since December 2026) but stays noindex and out
+  // of the sitemap until its copy is confirmed; camps stays hidden and noindex.
+  assert.match(read("src/app/families/about/page.tsx"), /alternates: \{ canonical: "\/families\/about" \}/);
   assert.match(read("src/app/families/camps/page.tsx"), /robots: \{ index: false, follow: false \}/);
   const sitemap = read("src/app/sitemap.ts");
   for (const path of Object.values(canonicals)) assert.ok(sitemap.includes(`"${path}",`), path);
@@ -334,6 +338,7 @@ test("content rules: no partner names, prices, codes, unconfirmed claims or test
     parents.parentsOnlineAcademyPage,
     parents.parentSkills,
     parents.parentLearningAreas,
+    parents.parentsAboutPage,
   ]);
   assert.doesNotMatch(pageCopy, /pillar|year groups?|your school\b|teachers deliver|curriculum mapping|key stage|\bYears? [3-9]\b|\bYears? 1[0-3]\b/i);
   for (const file of [...PARENT_PAGES, ...PARENT_COMPONENTS, "src/lib/parent-enquiry.ts"]) {
@@ -978,8 +983,10 @@ test("/families/online-academy: who it's for, how learning works, eight skills, 
   ]) {
     assert.match(picker, pattern);
   }
-  assert.match(oaPage, /text-\[88px\] font-light leading-none text-transparent/);
-  assert.match(oaPage, /group-focus-within:w-full group-hover:w-full/);
+  assert.match(oaPage, /<ParentSteps steps=\{howLearning\.steps\} \/>/);
+  const steps = read("src/components/parents/ParentSteps.tsx");
+  assert.match(steps, /text-\[88px\] font-light leading-none text-transparent/);
+  assert.match(steps, /group-focus-within:w-full group-hover:w-full/);
   assert.deepEqual(page.faq.items.map((item) => item.question), [
     "What ages is it for?",
     "What will my child learn?",
@@ -994,27 +1001,11 @@ test("/families/online-academy: who it's for, how learning works, eight skills, 
   sectionOrder("src/app/families/online-academy/page.tsx", ["<ParentPageHero", "<ParentWhoFor", "howLearning.steps", "<ParentLearningAreas", "<ParentSkills", "<ParentTimeline", "qualification.cta", "<Faq", "<ParentEnquiryBand"]);
 });
 
-test("/families/contact: Get in touch with the form on the page; /families/about without the mission", () => {
+test("/families/contact: Get in touch with the form on the page", () => {
   assert.equal(parents.parentsContactPage.heading, "Get in touch");
   const contact = read("src/app/families/contact/page.tsx");
   assert.match(contact, /<ParentEnquiryForm/);
   assert.match(contact, /enquire=\{false\}/);
-  // /families/about turns the mission band off (it's under the /families hero); /about keeps it. It also
-  // shows the families versions of the trust and "work with us" sections, with no testimonials (voice
-  // review, December 2026); /about is unchanged.
-  assert.match(read("src/app/families/about/page.tsx"), /return <AboutContent showMission=\{false\} families \/>;/);
-  assert.match(read("src/components/about/AboutContent.tsx"), /\{families \? <TrustSection copy=\{parentsAboutPage\.trust\} showTestimonials=\{false\} \/> : <TrustSection \/>\}/);
-  assert.match(read("src/components/about/AboutContent.tsx"), /\{families \? <WorkWithUsSection copy=\{parentsAboutPage\.workWithUs\} \/> : <WorkWithUsSection \/>\}/);
-  assert.match(read("src/components/about/TrustSection.tsx"), /\{showTestimonials && <TestimonialCarousel/);
-  const about = parents.parentsAboutPage;
-  assert.equal(`${about.trust.headingStart} ${about.trust.headingItalic}`, "Trusted by more than 350 schools");
-  assert.equal(`${about.workWithUs.headingStart} ${about.workWithUs.headingItalic}`, "We want getting started to feel easy");
-  assert.deepEqual(about.workWithUs.rows.map((row) => row.title), ["Tell us about your child", "We talk it through", "We recommend the right route"]);
-  assert.doesNotMatch(JSON.stringify(about), /your school|schools place|deliver|named contact|testimonial/i);
-  assert.match(read("src/app/about/page.tsx"), /<AboutContent \/>/);
-  const aboutContent = read("src/components/about/AboutContent.tsx");
-  assert.match(aboutContent, /showMission = true/);
-  assert.match(aboutContent, /\{showMission && \(/);
   // The parent side's type matches the schools side (the heavier weights, larger eyebrows and 2px outlines
   // reverted, December 2026); only the colour differs, with the lighter violet on navy for contrast.
   const css = read("src/app/globals.css");
@@ -1022,7 +1013,42 @@ test("/families/contact: Get in touch with the form on the page; /families/about
   assert.doesNotMatch(css, /btn-outline|audience-pill-outline|font-weight: 500|font-weight: 600/);
   assert.doesNotMatch(read("src/components/ui/Button.tsx"), /btn-outline/);
   for (const file of PARENT_COMPONENTS) assert.doesNotMatch(read(file), /border-2 border-accent bg-white|ring-1 ring-accent|border-t-2/, file);
-  assert.match(read("src/app/families/about/page.tsx"), /robots: \{ index: false, follow: false \}/);
+});
+
+test("/families/about: its own page for parents, only confirmed facts, everything else marked [TO CONFIRM]", () => {
+  const page = "src/app/families/about/page.tsx";
+  const about = parents.parentsAboutPage;
+  sectionOrder(page, ["<ParentPageHero", "story.paragraphs.map", "<MissionBand", "beliefs.cards", "whatWeDo.blocks.map", "{SHOW_FAMILIES_TEAM && (", "<ParentSteps", "<ParentEnquiryBand"]);
+  // None of the schools /about page's content, testimonials or CTAs; /about has no families options.
+  assert.doesNotMatch(code(page), /AboutContent|OurStorySection|TrustSection|WorkWithUsSection|Testimonial|DemoTrigger|quote/i);
+  assert.doesNotMatch(code("src/components/about/AboutContent.tsx"), /families|showMission/);
+  assert.match(read("src/components/about/AboutContent.tsx"), /<MissionBand \/>/);
+  // The story: 120 words at most, the start year and place from /about, its parents' question word for word.
+  const story = about.story.paragraphs.join(" ");
+  assert.ok(story.split(/\s+/).length <= 120, String(story.split(/\s+/).length));
+  const source = read("src/content/about-story.ts");
+  for (const fact of ["It was 2021", "Surbiton", "a couple of entrepreneurship programmes", "it was the parents that really got us", "genuinely emotional about what their children had achieved", "“Why hasn’t anyone done this before?”", "across careers, wellbeing and beyond"]) {
+    assert.ok(story.includes(fact), fact);
+    assert.ok(source.includes(fact), `/about: ${fact}`);
+  }
+  assert.deepEqual(about.story.stats.map((stat) => stat.figure), ["350+", "1 million+"]);
+  assert.equal(about.beliefs.cards.length, 3);
+  // The unconfirmed lines are only ever shown as placeholders; "deliver" and "accredited" nowhere else.
+  assert.equal(
+    about.whatWeDo.blocks[2].toConfirm,
+    "We work with trusted, accredited online school partners to deliver the Online Academy, and we stay your point of contact throughout."
+  );
+  const confirmed = JSON.stringify(about, (key, value) => (/toConfirm/i.test(key) ? undefined : value));
+  assert.doesNotMatch(confirmed, /accredited|deliver|point of contact|our (school|teachers)|testimonial|TO CONFIRM/i);
+  assert.match(read("src/components/parents/ParentToConfirm.tsx"), /\[TO CONFIRM: \{children\}\]/);
+  assert.equal((code(page).match(/<ParentToConfirm/g) ?? []).length, 4);
+  // OxfordAQA's exact role, and the qualification's full name first.
+  assert.equal(about.whatWeDo.blocks[1].title, "The OxfordAQA International GCSE Global Skills Projects");
+  assert.match(about.whatWeDo.blocks[1].text, /OxfordAQA develops and awards the qualification, and 8billionideas is OxfordAQA’s teaching and learning partner for Global Skills Projects\./);
+  assert.deepEqual(about.steps.items.map((step) => step.title), ["Tell us about your child", "We talk you through the options", "We help you choose the right route"]);
+  // Hidden, and not indexed, until the copy is confirmed.
+  assert.equal(parents.SHOW_FAMILIES_TEAM, false);
+  assert.match(read(page), /robots: \{ index: false, follow: false \}/);
 });
 
 test("camps are hidden: out of the parent nav, /families/camps is the 404, the code kept", async () => {

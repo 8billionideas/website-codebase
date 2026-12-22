@@ -734,49 +734,117 @@ export const parentsOnlineAcademyPage = {
     "Online learning from home that helps your child build confidence, creativity and real-world skills – wherever you live.",
 };
 
-// /families/about: the /about page (AboutContent) with two sections rewritten for parents and the school-
-// leader testimonials hidden (voice review, December 2026). DRAFT – to be signed off. Every line uses only
-// what the families pages already say (the FAQs: no need to choose a course first, a call about the options,
-// fees and weekly time, the right virtual school partner), so nothing new is promised.
+// "The people behind it" on /families/about: hidden until there's an approved note and photo.
+export const SHOW_FAMILIES_TEAM = false;
+
+// /families/about (rebuilt for parents, December 2026). DRAFT – to be signed off. Only facts already on
+// /about (src/content/about-story.ts, AboutContent), the approved figures and the approved OxfordAQA
+// wording. toConfirm: shown on the page as "[TO CONFIRM: …]" (ParentToConfirm); once a line is confirmed,
+// move it into text and delete toConfirm. The page stays noindex while any are left.
 export const parentsAboutPage = {
-  // "We're proud of the trust schools place in us" for schools: the approved figure as the heading, the
-  // stats kept, no paragraph about schools choosing partners.
-  trust: {
-    eyebrow: "WHO WE’VE WORKED WITH",
-    headingStart: "Trusted by",
-    headingItalic: "more than 350 schools",
-    lead: null as string | null,
-    partnerText: "For OxfordAQA’s Global Skills Projects",
-    logosLabel: "Schools and organisations we’ve worked with include",
+  hero: {
+    eyebrow: "ABOUT US",
+    headingStart: "Learning that prepares young people",
+    headingItalic: "for life",
+    // /about's hero paragraph, its first part.
+    lead: "We’re a team of educators, creators and people who care deeply about what happens to young people beyond the classroom.",
+    secondaryCta: { label: "See what we do", href: "#what-we-do" },
   },
-  // "We want working with us to feel easy" for schools: what happens when a family gets in touch.
-  workWithUs: {
-    eyebrow: "WHAT HAPPENS WHEN YOU GET IN TOUCH",
-    headingStart: "We want getting started",
-    headingItalic: "to feel easy",
-    lead: "Choosing the right learning for your child is a big decision, so we try to keep it simple.",
-    rows: [
+  // /about's story (chapters 01–03 and 06), shortened: 120 words at most.
+  story: {
+    eyebrow: "OUR STORY",
+    headingStart: "It started with",
+    headingItalic: "a slightly crazy idea",
+    paragraphs: [
+      "It was 2021, and everyone was stuck at home. A few of us got together in Surbiton, put together a couple of entrepreneurship programmes and took them into schools.",
+      "Students got stuck in. But it was the parents that really got us. They’d come up to us, genuinely emotional about what their children had achieved, and ask the same question: “Why hasn’t anyone done this before?”",
+      "So we kept going, building lessons across careers, wellbeing and beyond for ages 5 to 18. Now we’re opening that learning to families too, so your child can take part from home, even if their school doesn’t offer it.",
+    ],
+    // The approved figures, with /families' lines.
+    stats: parentsHome.whyUs.stats,
+  },
+  // Our mission: aboutMission (src/content/about.ts), in the same band as /about (MissionBand).
+  beliefs: {
+    eyebrow: "WHAT WE BELIEVE",
+    // From /about's "Why we care".
+    headingStart: "Being ready for the world",
+    headingItalic: "takes more than knowledge",
+    cards: [
       {
-        number: "01",
-        title: "Tell us about your child",
-        text: "Share a little about your child and where you’re based. There’s no need to choose a course first.",
-        tags: [],
+        icon: "GraduationCap",
+        title: "More than grades",
+        text: "Confidence to speak up, judgement to make decisions, resilience when things go wrong. We’ve never believed these are extras.",
       },
       {
-        number: "02",
-        title: "We talk it through",
-        text: "A member of our team will arrange a call to talk through your child’s options, including fees and the weekly commitment.",
-        tags: [],
+        icon: "Lightbulb",
+        title: "Learning by doing",
+        text: "Your child works on real projects: researching issues, developing ideas and presenting what they’ve created.",
       },
       {
-        number: "03",
-        title: "We recommend the right route",
-        text: "We’ll recommend the right route for your child and the right virtual school partner – one of the online schools we work with – for your family.",
-        tags: [],
+        icon: "Sparkles",
+        title: "Belief in what they can do",
+        text: "We want to give your child more opportunities, more confidence and more belief in what they’re capable of.",
       },
     ],
-    closing: null as { start: string; italic: string } | null,
   },
+  whatWeDo: {
+    id: "what-we-do",
+    eyebrow: "WHAT WE DO",
+    headingStart: "How your child",
+    headingItalic: "can learn with us",
+    blocks: [
+      {
+        title: "The learning",
+        text: "Practical, project-based learning across eight areas, from entrepreneurship and leadership to wellbeing and financial literacy.",
+      },
+      {
+        // The page's first mention of the qualification: its full name (CLAUDE.md).
+        title: "The OxfordAQA International GCSE Global Skills Projects",
+        text: "A skills-based qualification your child earns through two projects rather than exams. OxfordAQA develops and awards the qualification, and 8billionideas is OxfordAQA’s teaching and learning partner for Global Skills Projects.",
+        link: { label: "Explore the International GCSE", href: "/families/international-gcse" },
+      },
+      {
+        title: "The Online Academy",
+        text: "Flexible online learning from home, for ages 5 to 18.",
+        toConfirm:
+          "We work with trusted, accredited online school partners to deliver the Online Academy, and we stay your point of contact throughout.",
+        link: { label: "Explore the Online Academy", href: "/families/online-academy" },
+      },
+    ] as { title: string; text: string; toConfirm?: string; link?: { label: string; href: string } }[],
+  },
+  // Hidden while SHOW_FAMILIES_TEAM is false. photo: null shows a labelled placeholder.
+  team: {
+    eyebrow: "OUR TEAM",
+    headingStart: "The people",
+    headingItalic: "behind it",
+    toConfirm: "a short note to parents from our founder/CEO or the team, with their name and role",
+    photo: null as { src: string; alt: string } | null,
+    photoToConfirm: "photo of our founder/CEO or the team",
+  },
+  // The steps say only what the families FAQs already do (a call, fees, the weekly commitment).
+  steps: {
+    eyebrow: "GETTING STARTED",
+    headingStart: "What happens when",
+    headingItalic: "you get in touch",
+    toConfirm: "You’ll have one point of contact at 8billionideas throughout.",
+    items: [
+      {
+        title: "Tell us about your child",
+        text: "Share their age, where you’re based and how they’re learning at the moment.",
+      },
+      {
+        title: "We talk you through the options",
+        text: "On a call, we’ll go through what could suit your child, including fees and the weekly commitment.",
+      },
+      {
+        title: "We help you choose the right route",
+        text: "We’ll recommend the route that fits your child best and explain how to get started.",
+      },
+    ],
+  },
+  metaTitle: "About us | 8billionideas for families",
+  metaDescription:
+    "Who we are, how 8billionideas started and what we believe about preparing young people for life.",
 };
 
 // /families/contact
