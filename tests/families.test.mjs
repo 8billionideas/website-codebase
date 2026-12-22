@@ -162,7 +162,7 @@ test("the enquiry form: fields, labels, required ones and options", () => {
     phone: "Phone / WhatsApp",
     country: "Country",
     childAge: "Child’s age",
-    yearGroup: "Child’s current year group",
+    yearGroup: "Year group or grade",
     schooling: "Current schooling",
     interest: "Interested in",
     message: "Message",
@@ -292,6 +292,16 @@ test("footer and links: no Minerva or GEC anywhere; no partner pages on the pare
   const footer = read("src/components/layout/Footer.tsx");
   assert.match(footer, /const partners = parents\s+\? \[\]/);
   assert.match(footer, /\{partners\.length > 0 && \(/);
+  // The parent pages' footer (voice review, December 2026): families links and "For schools", no Pricing or
+  // schools pages; the logo goes to /families. The schools footer is unchanged.
+  assert.deepEqual(
+    nav.parentFooterColumns.flatMap((column) => column.links.map((link) => `${link.label} ${link.href}`)),
+    ["Families home /families", "International GCSE /families/international-gcse", "Online Academy /families/online-academy", "About us /families/about", "Contact us /families/contact", "For schools /"]
+  );
+  assert.match(footer, /\{parents \? \(\s*<nav aria-label="Footer"[^>]*>\s*\{parentFooterColumns\.map/);
+  assert.match(footer, /href=\{parents \? "\/families" : "\/"\}/);
+  for (const link of ["/pricing", "/curriculum", "/qualifications", "/case-studies", "/careers", "/cv-workshop"]) assert.ok(footer.includes(`href="${link}"`), link);
+  assert.equal(parents.parentEnquiry.title, "Tell us about your child");
   // No links to /minerva or /gec-academy outside those pages' own files.
   const files = [
     "src/lib/site-config.ts",
@@ -334,7 +344,7 @@ test("content rules: no partner names, prices, codes, unconfirmed claims or test
   // The ages answers match the Online Academy timeline (DRAFT, December 2026).
   assert.equal(
     parents.parentsOnlineAcademyPage.faq.items[0].paragraphs[0],
-    "From age 5 to 18. Children aged 5–11 follow our Critical Curriculum, students aged 11–12 can take our foundation course, students aged 13–14 can work towards the International GCSE Global Skills Projects, and students aged 14–18 can continue building career and life skills."
+    "From age 5 to 18. Children aged 5–11 learn across our eight learning areas, students aged 11–12 can take our foundation course, students aged 13–14 can work towards the International GCSE Global Skills Projects, and students aged 14–18 can continue building career and life skills."
   );
   assert.equal(
     parents.parentsGcsePage.faq.items[0].paragraphs[0],
@@ -441,11 +451,15 @@ test("parent pages are their own: set images only (the /families and GCSE heroes
   const hero = read("src/components/parents/ParentPageHero.tsx");
   assert.match(hero, /aria-hidden=\{image\.alt \? undefined : true\}[\s\S]*lg:w-\[min\(var\(--hero-w\),calc\(200vw-1256px\)\)\]/);
   assert.doesNotMatch(hero, /radial-gradient/);
-  assert.equal(parents.parentEnquiryBand.heading, "Find the right learning pathway for your child.");
+  // The product pages' closing band (voice review, December 2026): an italic payoff, no full stop, and a
+  // line that says what happens next.
+  assert.equal(`${parents.parentEnquiryBand.headingStart} ${parents.parentEnquiryBand.headingItalic}`, "Not sure which route is right? We’ll help you choose");
   assert.equal(
     parents.parentEnquiryBand.text,
-    "Whether you’re exploring the International GCSE or looking for a flexible online learning experience, our team can help you understand the options available. Tell us a little about your child and where you’re based, and a member of our team will be in touch to discuss the next steps."
+    "Tell us a little about your child and where you’re based. We’ll arrange a call to talk through the options and recommend the right route – there’s no need to choose one first."
   );
+  assert.equal(parents.parentEnquiryBand.heading, undefined);
+  assert.match(read("src/components/parents/ParentEnquiryBand.tsx"), /headingStart = parentEnquiryBand\.headingStart,\s*headingItalic = parentEnquiryBand\.headingItalic,/);
 });
 
 test("parent colour: the Families palette in one theme block, the schools side green", () => {
@@ -532,7 +546,7 @@ test("/families (rebuilt December 2026): hero, approach, for your family, learni
   assert.equal(`${hero.headingStart} ${hero.headingItalic}${hero.headingEnd}`, "An education that prepares your child for life.");
   assert.equal(
     hero.lead,
-    "8billionideas helps young people build the skills, beliefs and values to thrive – through our Online Academy and the International GCSE Global Skills Projects, available wherever you live."
+    "We help your child build the skills, belief and values to thrive – through our Online Academy and the OxfordAQA International GCSE Global Skills Projects, wherever you live."
   );
   assert.deepEqual(hero.primaryCta, { label: "Explore learning options", href: "#learning-options" });
   assert.deepEqual(hero.secondaryCta, { label: "Discover 8billionideas", href: "/families/about" });
@@ -551,7 +565,7 @@ test("/families (rebuilt December 2026): hero, approach, for your family, learni
   }
   assert.equal(
     approach,
-    "We believe developing the right skills, beliefs and values matters just as much as academic knowledge. Our learning is practical and project-based, helping young people build confidence and the skills they’ll use for life."
+    "We believe developing the right skills, belief and values matters just as much as academic knowledge. Our learning is practical and project-based, helping young people build confidence and the skills they’ll use for life."
   );
   const mission = home.slice(home.indexOf("{/* 02 "), home.indexOf("{/* 03 "));
   // The rule beside the statement is the only border: no box, no dividers, no logo, not centred.
@@ -607,8 +621,8 @@ test("/families (rebuilt December 2026): hero, approach, for your family, learni
   assert.equal(options.id, "learning-options");
   assert.match(home, /id=\{options\.id\} className="scroll-mt-20/);
   assert.equal(options.eyebrow, "LEARNING OPTIONS");
-  assert.equal(`${options.headingStart} ${options.headingItalic}`, "Find the right path for your child");
-  assert.equal(options.text, "Two ways to learn with 8billionideas – a recognised qualification, or flexible online learning across eight learning areas.");
+  assert.equal(`${options.headingStart} ${options.headingItalic}`, "Two ways to learn with us");
+  assert.equal(options.text, "A recognised qualification, or flexible online learning across eight learning areas.");
   assert.deepEqual(
     options.products.map((p) => [p.title, p.points, p.cta.label, p.cta.href]),
     [
@@ -685,7 +699,7 @@ test("/families (rebuilt December 2026): hero, approach, for your family, learni
     "How much does it cost?",
     "What happens after I enquire?",
   ]);
-  assert.equal(faq.items[0].paragraphs[0], "We’re a global education company helping young people build the skills, beliefs and values to thrive. We’ve partnered with more than 350 schools and reached more than 1 million students.");
+  assert.equal(faq.items[0].paragraphs[0], "We’re a global education company helping young people build the skills, belief and values to thrive. We’ve partnered with more than 350 schools and reached more than 1 million students.");
   assert.equal(faq.items[5].paragraphs[0], "Fees depend on your child’s route – we’ll talk you through them on a call.");
   assert.equal(faq.items[6].paragraphs[0], "A member of our team will be in touch to arrange a call, talk through your child’s options and recommend the right route.");
   // 08 The closing call to action: "Not sure yet" chosen in the enquiry form.
@@ -721,10 +735,22 @@ test("/families/international-gcse: studying from home first, why it matters wit
   // unconfirmed claims flagged.
   assert.equal(page.why.eyebrow, "WHY THE INTERNATIONAL GCSE");
   assert.equal(`${page.why.headingStart} ${page.why.headingItalic}`, "Why it matters for your child");
-  assert.deepEqual(page.why.facts, ["Awarded by OxfordAQA", "First taught in September 2026", "No exams – assessed through two projects"]);
-  assert.deepEqual(page.why.cards.map((card) => card.title), ["Internationally recognised", "A new kind of GCSE", "Real issues, real projects", "Skills that last", "A head start", "Available wherever you live"]);
-  assert.equal(page.why.cards[2].text, "Your child explores issues that matter to them through two practical projects – with no exams.");
-  assert.equal(page.why.cards[1].text, "First taught from September 2026, and designed around the skills young people need for the future.");
+  // Voice review (December 2026): the facts don't repeat cards 01–03, and card 06 no longer repeats
+  // "Studying from home"; still six cards.
+  assert.deepEqual(page.why.facts, ["First taught in September 2026", "No exams – assessed through project work", "Fits alongside your child’s other studies"]);
+  assert.deepEqual(page.why.cards.map((card) => card.title), ["Internationally recognised", "A new kind of GCSE", "Real issues, real projects", "Skills that last", "A head start", "One project a year"]);
+  assert.equal(page.why.cards[0].text, "An International GCSE, developed and awarded by OxfordAQA.");
+  assert.equal(page.why.cards[1].text, "Designed around the skills young people need for the future.");
+  assert.equal(page.why.cards[2].text, "Your child explores issues that matter to them through two practical projects.");
+  assert.equal(page.why.cards[4].text, "Students can start from 13–14, building confidence early, with a clear route on to A-levels and the International EPQ.");
+  assert.equal(page.why.cards[5].text, "Two years, with an individual project first and a group project in the second.");
+  for (const fact of page.why.facts) {
+    for (const card of page.why.cards.slice(0, 3)) assert.ok(!card.text.includes(fact) && !card.title.includes(fact), fact);
+  }
+  assert.ok(page.why.cards.every((card) => !/virtual school/.test(card.text)));
+  // The first mention of the qualification: its full name (voice review).
+  assert.match(page.hero.lead, /^The OxfordAQA International GCSE Global Skills Projects: /);
+  assert.deepEqual(page.qualification.projects.map((project) => project.label), ["FIRST YEAR", "SECOND YEAR"]);
   // The 60/40 bar was tried in card 03 and removed (cramped, December 2026).
   assert.ok(page.why.cards.every((card) => !("breakdown" in card)));
   // The topics are the individual project's.
@@ -735,17 +761,50 @@ test("/families/international-gcse: studying from home first, why it matters wit
   for (const flag of [/"INTERNATIONALLY RECOGNISED" TO CONFIRM WITH OXFORDAQA/, /INTERNATIONAL EPQ TO CONFIRM BEFORE LAUNCH/]) {
     assert.match(familiesSource, flag);
   }
-  // /qualifications' approved wording.
+  // /qualifications' approved wording, word for word except the subject: "your child" for "students"
+  // (voice review, December 2026). Each pair: /qualifications' line, then the families line.
   const qualifications = read("src/content/gcse.ts").replace(/'/g, "’");
-  assert.ok(qualifications.includes(page.qualification.projects[0].text));
-  assert.ok(qualifications.includes(page.qualification.projects[1].text));
-  assert.ok(qualifications.includes(page.assessed.text));
-  assert.ok(qualifications.includes(page.assessed.noExam.text));
+  const subjectOnly = [
+    [
+      "Students choose a topic that interests them and develop their own research question to investigate.",
+      page.qualification.projects[0].text,
+      "Your child chooses a topic that interests them and develops their own research question to investigate.",
+    ],
+    [
+      "Students work together on a student-led sustainability project, identifying a challenge that matters to them and developing solutions collaboratively.",
+      page.qualification.projects[1].text,
+      "Your child works with others on a student-led sustainability project, identifying a challenge that matters to them and developing solutions collaboratively.",
+    ],
+    [
+      "Students explore real-world topics, research their ideas, work independently and collaboratively, and demonstrate what they’ve learned through practical work.",
+      page.assessed.text.split(". ")[1],
+      "Your child explores real-world topics, researches their ideas, works independently and collaboratively, and demonstrates what they’ve learned through practical work.",
+    ],
+    [
+      "Students are assessed through their project work, giving them the opportunity to demonstrate their learning in a different way.",
+      page.assessed.noExam.text,
+      "Your child is assessed through their project work, giving them the opportunity to demonstrate their learning in a different way.",
+    ],
+    [
+      "Students choose a topic to investigate, carry out research and develop an individual project that demonstrates their understanding, ideas and ability to work independently.",
+      page.assessed.parts[0].text,
+      "Your child chooses a topic to investigate, carries out research and develops an individual project that demonstrates their understanding, ideas and ability to work independently.",
+    ],
+    [
+      "Students work together to explore a sustainability issue, plan a response and put their ideas into action through a collaborative project.",
+      page.assessed.parts[1].text,
+      "Your child works with others to explore a sustainability issue, plan a response and put their ideas into action through a collaborative project.",
+    ],
+  ];
+  for (const [approved, actual, expected] of subjectOnly) {
+    assert.ok(qualifications.includes(approved), approved);
+    assert.equal(actual, expected);
+  }
+  assert.ok(qualifications.includes(page.assessed.text.split(". ")[0]));
   // Each project card: three or four short points.
   for (const project of page.qualification.projects) assert.ok(project.points.length >= 3 && project.points.length <= 4);
   // One bar split by the actual weightings (60/40), each part described underneath in /qualifications' words.
   assert.deepEqual(page.assessed.parts.map((part) => part.weighting), [60, 40]);
-  for (const part of page.assessed.parts) assert.ok(qualifications.includes(part.text), part.title);
   assert.ok(qualifications.includes(`weighting: "${page.assessed.parts[0].weighting}%"`));
   const gcsePage = read("src/app/families/international-gcse/page.tsx");
   assert.match(gcsePage, /role="img"/);
@@ -773,7 +832,7 @@ test("/families/international-gcse: studying from home first, why it matters wit
   assert.match(read("src/components/parents/ParentThemeTabs.tsx"), /className="self-start rounded-xl/);
   assert.equal(
     page.fromHome.text,
-    "Your child doesn’t need to attend a school that offers the Global Skills GCSE to study the qualification. Through 8billionideas, families can explore how their child can access the qualification remotely through one of our virtual school partners."
+    "Your child doesn’t need to attend a school that offers the Global Skills Projects to study for the qualification. Through 8billionideas, they can take it online with one of our virtual school partners – online schools we work with."
   );
   // Given room (December 2026): the standard section spacing and three points beside the key message.
   assert.deepEqual(page.fromHome.points.map((point) => point.title), [
@@ -859,7 +918,7 @@ test("/families/online-academy: who it's for, how learning works, eight skills, 
   assert.equal(page.qualification.cta.href, "/families/international-gcse");
   // The progression timeline (DRAFT – confirm with the team): four stages, no closing line.
   assert.deepEqual(page.qualification.timeline.map((stage) => `${stage.ages} – ${stage.title}`), [
-    "Ages 5–11 – Online Academy: Critical Curriculum",
+    "Ages 5–11 – Online Academy",
     "Ages 11–12 – Foundation course",
     "Ages 13–14 – International GCSE Global Skills Projects",
     "Ages 14–18 – Career and life skills",
@@ -939,8 +998,18 @@ test("/families/contact: Get in touch with the form on the page; /families/about
   const contact = read("src/app/families/contact/page.tsx");
   assert.match(contact, /<ParentEnquiryForm/);
   assert.match(contact, /enquire=\{false\}/);
-  // /families/about turns the mission band off (it's under the /families hero); /about keeps it.
-  assert.match(read("src/app/families/about/page.tsx"), /return <AboutContent showMission=\{false\} \/>;/);
+  // /families/about turns the mission band off (it's under the /families hero); /about keeps it. It also
+  // shows the families versions of the trust and "work with us" sections, with no testimonials (voice
+  // review, December 2026); /about is unchanged.
+  assert.match(read("src/app/families/about/page.tsx"), /return <AboutContent showMission=\{false\} families \/>;/);
+  assert.match(read("src/components/about/AboutContent.tsx"), /\{families \? <TrustSection copy=\{parentsAboutPage\.trust\} showTestimonials=\{false\} \/> : <TrustSection \/>\}/);
+  assert.match(read("src/components/about/AboutContent.tsx"), /\{families \? <WorkWithUsSection copy=\{parentsAboutPage\.workWithUs\} \/> : <WorkWithUsSection \/>\}/);
+  assert.match(read("src/components/about/TrustSection.tsx"), /\{showTestimonials && <TestimonialCarousel/);
+  const about = parents.parentsAboutPage;
+  assert.equal(`${about.trust.headingStart} ${about.trust.headingItalic}`, "Trusted by more than 350 schools");
+  assert.equal(`${about.workWithUs.headingStart} ${about.workWithUs.headingItalic}`, "We want getting started to feel easy");
+  assert.deepEqual(about.workWithUs.rows.map((row) => row.title), ["Tell us about your child", "We talk it through", "We recommend the right route"]);
+  assert.doesNotMatch(JSON.stringify(about), /your school|schools place|deliver|named contact|testimonial/i);
   assert.match(read("src/app/about/page.tsx"), /<AboutContent \/>/);
   const aboutContent = read("src/components/about/AboutContent.tsx");
   assert.match(aboutContent, /showMission = true/);

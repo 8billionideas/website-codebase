@@ -85,26 +85,46 @@ function Stat({ figure, label, text }: { figure: ReactNode; label: string; text:
 // three columns: 36px at 768px, 52px at 1024px, 64px from 1280px.
 const FIGURE = "whitespace-nowrap text-[48px] font-light leading-none text-ink md:text-[36px] lg:text-[52px] xl:text-[64px]";
 
-export default function TrustSection() {
+export type TrustCopy = {
+  eyebrow: string;
+  headingStart: string;
+  headingItalic: string;
+  // null leaves the paragraph out.
+  lead: string | null;
+  partnerText: string;
+  logosLabel: string;
+};
+
+// /about's copy (the default). /families/about passes its own (parentsAboutPage.trust in
+// src/content/families.ts) and hides the testimonials (showTestimonials={false}).
+const SCHOOLS_COPY: TrustCopy = {
+  eyebrow: "THE TRUST SCHOOLS PLACE IN US",
+  headingStart: "We’re proud of the trust",
+  headingItalic: "schools place in us",
+  lead: "Schools don’t choose partners lightly, and we’ve never taken that trust for granted. Every partnership, every student reached and every school that chooses to keep working with us matters because it tells us that what we’re building is making a difference where it counts.",
+  partnerText: "Supporting schools to deliver Global Skills Projects",
+  logosLabel: "Trusted by schools and organisations including",
+};
+
+export default function TrustSection({
+  copy = SCHOOLS_COPY,
+  showTestimonials = true,
+}: { copy?: TrustCopy; showTestimonials?: boolean } = {}) {
   return (
     <section aria-labelledby="trust-heading">
       {/* Top part — accent-green at 6% over paper */}
       <div className="bg-[color-mix(in_srgb,var(--color-accent)_6%,var(--color-paper))] py-section">
         <Container>
-          <p className="text-[12px] uppercase tracking-[0.25em] text-ink/60">THE TRUST SCHOOLS PLACE IN US</p>
+          <p className="text-[12px] uppercase tracking-[0.25em] text-ink/60">{copy.eyebrow}</p>
           <h2
             id="trust-heading"
             className="mt-eyebrow text-balance text-[32px] font-light leading-[1.15] tracking-[-0.01em] text-ink md:text-[52px]"
           >
-            We&apos;re proud of the trust
+            {copy.headingStart}
             <br />
-            <em className="text-accent">schools place in us</em>
+            <em className="text-accent">{copy.headingItalic}</em>
           </h2>
-          <p className="mt-lead max-w-[720px] text-[18px] leading-[1.6] text-ink/70">
-            Schools don&apos;t choose partners lightly, and we&apos;ve never taken that trust for granted. Every
-            partnership, every student reached and every school that chooses to keep working with us matters
-            because it tells us that what we&apos;re building is making a difference where it counts.
-          </p>
+          {copy.lead && <p className="mt-lead max-w-[720px] text-[18px] leading-[1.6] text-ink/70">{copy.lead}</p>}
 
           {/* Stats */}
           <div className="mt-content grid grid-cols-1 divide-y divide-ink/12 md:grid-cols-3 md:divide-x md:divide-y-0">
@@ -123,7 +143,7 @@ export default function TrustSection() {
               // within 5px of "1 million+", less than the clear space it needs (the "O"'s height).
               figure={<OxfordAqaLogo variant="light" width={200} className="md:max-lg:[--oxfordaqa-logo-width:160px]" />}
               label="Teaching and learning partner"
-              text="Supporting schools to deliver Global Skills Projects"
+              text={copy.partnerText}
             />
           </div>
 
@@ -132,7 +152,7 @@ export default function TrustSection() {
             <div className="flex items-center gap-4">
               <span className="h-px flex-1 bg-ink/12" aria-hidden="true" />
               <p className="text-center text-[11px] uppercase tracking-[0.25em] text-ink/55">
-                Trusted by schools and organisations including
+                {copy.logosLabel}
               </p>
               <span className="h-px flex-1 bg-ink/12" aria-hidden="true" />
             </div>
@@ -163,7 +183,9 @@ export default function TrustSection() {
         </Container>
       </div>
 
-      <TestimonialCarousel testimonials={orderedTestimonials()} image={testimonialImage} />
+      {/* Hidden on /families/about (school leaders' quotes; no testimonials on the families pages). The
+          code stays, as the mission band's does. */}
+      {showTestimonials && <TestimonialCarousel testimonials={orderedTestimonials()} image={testimonialImage} />}
     </section>
   );
 }

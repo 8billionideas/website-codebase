@@ -5,10 +5,11 @@ import { parentEnquiryBand, type ParentInterest } from "@/content/families";
 // The closing band on /families, /families/international-gcse and /families/online-academy: a full-width
 // ink band (centred, like the schools pages' closing band) whose button opens the enquiry pop-up, with
 // "Interested in" set by the page unless the band sets it. /families gives its own heading (its final
-// phrase in italic, the lighter violet), line, button label and interest ("Not sure yet").
+// phrase in italic, the lighter violet), line, button label and interest ("Not sure yet"); the product
+// pages use the default, "Not sure which route is right? *We'll help you choose*".
 export default function ParentEnquiryBand({
-  headingStart = parentEnquiryBand.heading,
-  headingItalic,
+  headingStart = parentEnquiryBand.headingStart,
+  headingItalic = parentEnquiryBand.headingItalic,
   text = parentEnquiryBand.text,
   cta = parentEnquiryBand.cta,
   interest,

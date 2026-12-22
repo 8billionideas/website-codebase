@@ -9,7 +9,7 @@ import Logo from "@/components/layout/Logo";
 import LoginModal from "@/components/layout/LoginModal";
 import { footerPartners, siteConfig, type SocialNetwork } from "@/lib/site-config";
 import { SHOW_MONEY_MASTERS } from "@/content/money-masters";
-import { isParentsPath } from "@/content/nav";
+import { isParentsPath, parentFooterColumns } from "@/content/nav";
 
 const FOCUS_RING =
   "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-on-dark focus-visible:ring-offset-2 focus-visible:ring-offset-ink";
@@ -79,7 +79,8 @@ export default function Footer() {
           {/* Brand */}
           <div>
             {/* Same 40px box as the old logo, so the spacing below is unchanged. */}
-            <Link href="/" className={`inline-flex h-10 items-center ${FOCUS_RING}`}>
+            {/* The logo goes to the side's home: /families on the parent pages. */}
+            <Link href={parents ? "/families" : "/"} className={`inline-flex h-10 items-center ${FOCUS_RING}`}>
               <Logo variant="dark" className="h-[23px] w-auto" />
             </Link>
             <p className="mt-5 max-w-[300px] text-[16px] leading-[1.6] text-white/75">
@@ -116,7 +117,22 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Four link columns: 2 × 2 below xl, one row from xl. */}
+          {/* The parent pages' own two columns (parentFooterColumns: families pages and "For schools"),
+              side by side, 96px apart from xl. */}
+          {parents ? (
+            <nav aria-label="Footer" className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-8 xl:flex xl:justify-start xl:gap-24">
+              {parentFooterColumns.map((column) => (
+                <FooterColumn key={column.heading} heading={column.heading}>
+                  {column.links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} className={COLUMN_LINK}>{link.label}</Link>
+                    </li>
+                  ))}
+                </FooterColumn>
+              ))}
+            </nav>
+          ) : (
+          /* Four link columns: 2 × 2 below xl, one row from xl. */
           <nav
             aria-label="Footer"
             className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-8 xl:flex xl:justify-between xl:gap-6"
@@ -165,6 +181,7 @@ export default function Footer() {
               </li>
             </FooterColumn>
           </nav>
+          )}
 
         </div>
 

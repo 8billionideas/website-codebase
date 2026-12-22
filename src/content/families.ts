@@ -53,9 +53,11 @@ export type ParentFamilyCard = {
 
 // The closing band on /families, /families/international-gcse and /families/online-academy. Its button
 // opens the enquiry pop-up (with "Interested in" set by the page).
+// Voice review (December 2026): a heading with an italic payoff and a shorter line that says what happens.
 export const parentEnquiryBand = {
-  heading: "Find the right learning pathway for your child.",
-  text: "Whether you’re exploring the International GCSE or looking for a flexible online learning experience, our team can help you understand the options available. Tell us a little about your child and where you’re based, and a member of our team will be in touch to discuss the next steps.",
+  headingStart: "Not sure which route is right?",
+  headingItalic: "We’ll help you choose",
+  text: "Tell us a little about your child and where you’re based. We’ll arrange a call to talk through the options and recommend the right route – there’s no need to choose one first.",
   cta: ENQUIRE_NOW,
 };
 
@@ -194,7 +196,8 @@ export const parentsHome = {
     headingStart: "An education that prepares your child",
     headingItalic: "for life",
     headingEnd: ".",
-    lead: "8billionideas helps young people build the skills, beliefs and values to thrive – through our Online Academy and the International GCSE Global Skills Projects, available wherever you live.",
+    // The page's first mention of the qualification: its full name (voice review, December 2026).
+    lead: "We help your child build the skills, belief and values to thrive – through our Online Academy and the OxfordAQA International GCSE Global Skills Projects, wherever you live.",
     // Scrolls to the learning options (#learning-options).
     primaryCta: { label: "Explore learning options", href: "#learning-options" },
     secondaryCta: { label: "Discover 8billionideas", href: "/families/about" },
@@ -208,7 +211,7 @@ export const parentsHome = {
   },
   // Under the mission line (aboutMission, word for word from /about).
   approach:
-    "We believe developing the right skills, beliefs and values matters just as much as academic knowledge. Our learning is practical and project-based, helping young people build confidence and the skills they’ll use for life.",
+    "We believe developing the right skills, belief and values matters just as much as academic knowledge. Our learning is practical and project-based, helping young people build confidence and the skills they’ll use for life.",
   forFamilies: {
     eyebrow: "WHY FAMILIES COME TO US",
     headingStart: "Learning that works",
@@ -258,9 +261,11 @@ export const parentsHome = {
   options: {
     id: "learning-options",
     eyebrow: "LEARNING OPTIONS",
-    headingStart: "Find the right path",
-    headingItalic: "for your child",
-    text: "Two ways to learn with 8billionideas – a recognised qualification, or flexible online learning across eight learning areas.",
+    // Not "Find the right path for your child": the closing band says that (voice review, December 2026).
+    headingStart: "Two ways",
+    headingItalic: "to learn with us",
+    // Not "Two ways to learn with 8billionideas – …": the heading says it (voice review, December 2026).
+    text: "A recognised qualification, or flexible online learning across eight learning areas.",
     products: [
       {
         id: "international-gcse",
@@ -325,7 +330,7 @@ export const parentsHome = {
       {
         question: "Who is 8billionideas?",
         paragraphs: [
-          "We’re a global education company helping young people build the skills, beliefs and values to thrive. We’ve partnered with more than 350 schools and reached more than 1 million students.",
+          "We’re a global education company helping young people build the skills, belief and values to thrive. We’ve partnered with more than 350 schools and reached more than 1 million students.",
         ],
       },
       {
@@ -369,7 +374,8 @@ export const parentsGcsePage = {
     headingItalic: "from home",
     // Names OxfordAQA with the qualification on its first mention.
     // "Your child's school doesn't need to offer it" is the heading of its own section further down.
-    lead: "A skills-based, project-led qualification, developed and awarded by OxfordAQA.",
+    // The page's first mention: the full name, with "project-led" explained (voice review, December 2026).
+    lead: "The OxfordAQA International GCSE Global Skills Projects: a skills-based qualification your child earns through two projects rather than exams.",
     primaryCta: ENQUIRE_NOW,
     secondaryCta: { label: "How it works", href: "#how-the-qualification-works" },
     // The hero's background (Cam, December 2026; gcse-hero-bg-v3.webp): the 8billionideas × OxfordAQA
@@ -395,11 +401,13 @@ export const parentsGcsePage = {
     headingItalic: "for your child",
     intro:
       "A new kind of International GCSE, built around the skills young people need now. Your child learns by doing – researching real issues, working with others and presenting their ideas – and earns a recognised qualification along the way.",
+    // Each fact says something the cards don't (voice review, December 2026): OxfordAQA is card 01, the
+    // two projects card 03. "Fits alongside…" is the FAQ's answer on other studies.
     facts: [
-      "Awarded by OxfordAQA",
       // First teaching September 2026 (Cam, December 2026).
       "First taught in September 2026",
-      "No exams – assessed through two projects",
+      "No exams – assessed through project work",
+      "Fits alongside your child’s other studies",
     ],
     // No 60/40 bar in "Real issues, real projects": tried full width at the foot with more room above it, but it
     // made the card taller than the others and its labels wrapped at every width, so it was removed (Cam,
@@ -407,8 +415,9 @@ export const parentsGcsePage = {
     cards: [
       // "INTERNATIONALLY RECOGNISED" TO CONFIRM WITH OXFORDAQA (CLAUDE.md open items: recognition claims).
       { title: "Internationally recognised", text: "An International GCSE, developed and awarded by OxfordAQA." },
-      { title: "A new kind of GCSE", text: "First taught from September 2026, and designed around the skills young people need for the future." },
-      { title: "Real issues, real projects", text: "Your child explores issues that matter to them through two practical projects – with no exams." },
+      // The date and "no exams" are in the facts (voice review, December 2026).
+      { title: "A new kind of GCSE", text: "Designed around the skills young people need for the future." },
+      { title: "Real issues, real projects", text: "Your child explores issues that matter to them through two practical projects." },
       {
         title: "Skills that last",
         text: "Critical thinking, problem-solving, leadership, collaboration, research and report-writing – skills valued well beyond school.",
@@ -416,7 +425,9 @@ export const parentsGcsePage = {
       // THE ROUTE ON TO A-LEVELS AND THE INTERNATIONAL EPQ TO CONFIRM BEFORE LAUNCH (the only IEPQ wording on
       // the site is a partner's, which the families pages don't name).
       { title: "A head start", text: "Students can start from 13–14, building confidence early, with a clear route on to A-levels and the International EPQ." },
-      { title: "Available wherever you live", text: "Your child can study for it online through one of our virtual school partners." },
+      // Was "Available wherever you live", which repeated "Studying from home" (voice review, December 2026);
+      // now the FAQ's "Two years, with one project each year" and the projects' order.
+      { title: "One project a year", text: "Two years, with an individual project first and a group project in the second." },
     ],
   },
   qualification: {
@@ -425,10 +436,12 @@ export const parentsGcsePage = {
     headingItalic: "works",
     projects: [
       {
-        label: "YEAR 1",
+        // "FIRST YEAR", not "YEAR 1", which parents read as the school year for ages 5–6 (voice review).
+        label: "FIRST YEAR",
         title: "Individual project",
-        // /qualifications' Individual Project line (gcse.projectThemes.individual.line), word for word.
-        text: "Students choose a topic that interests them and develop their own research question to investigate.",
+        // /qualifications' Individual Project line (gcse.projectThemes.individual.line), word for word except
+        // the subject: "your child" for "students" (voice review, December 2026).
+        text: "Your child chooses a topic that interests them and develops their own research question to investigate.",
         // From /qualifications: the individual project (gcse.qualification.projects) and what students do
         // throughout the qualification (Research, Plan, Create, Present, Reflect).
         points: [
@@ -439,9 +452,9 @@ export const parentsGcsePage = {
         ],
       },
       {
-        label: "YEAR 2",
+        label: "SECOND YEAR",
         title: "Group project",
-        text: "Students work together on a student-led sustainability project, identifying a challenge that matters to them and developing solutions collaboratively.",
+        text: "Your child works with others on a student-led sustainability project, identifying a challenge that matters to them and developing solutions collaboratively.",
         // From /qualifications: the group sustainability action project (gcse.qualification.projects and
         // gcse.projectThemes.group).
         points: [
@@ -464,11 +477,12 @@ export const parentsGcsePage = {
     headingItalic: "in their individual project",
     lead: "In the individual project (60% of the qualification), your child chooses a topic that matters to them. Here are some of the areas they can explore.",
   },
-  // /qualifications' approved assessment wording (gcse.qualification), word for word.
+  // /qualifications' approved assessment wording (gcse.qualification), word for word except the subject:
+  // "your child" for "students" (voice review, December 2026).
   assessed: {
     headingStart: "How it’s",
     headingItalic: "assessed",
-    text: "The Global Skills Projects qualification is assessed through two projects rather than a traditional written exam. Students explore real-world topics, research their ideas, work independently and collaboratively, and demonstrate what they’ve learned through practical work.",
+    text: "The Global Skills Projects qualification is assessed through two projects rather than a traditional written exam. Your child explores real-world topics, researches their ideas, works independently and collaboratively, and demonstrates what they’ve learned through practical work.",
     // The two parts and their weightings, from gcse.qualification.projects, word for word. label is the
     // short name in the assessment bar (ParentAssessmentBar, on /families' International GCSE card; Cam,
     // December 2026).
@@ -477,26 +491,27 @@ export const parentsGcsePage = {
         title: "Individual project",
         label: "Individual project",
         weighting: 60,
-        text: "Students choose a topic to investigate, carry out research and develop an individual project that demonstrates their understanding, ideas and ability to work independently.",
+        text: "Your child chooses a topic to investigate, carries out research and develops an individual project that demonstrates their understanding, ideas and ability to work independently.",
       },
       {
         title: "Group sustainability action project",
         label: "Group project",
         weighting: 40,
-        text: "Students work together to explore a sustainability issue, plan a response and put their ideas into action through a collaborative project.",
+        text: "Your child works with others to explore a sustainability issue, plan a response and put their ideas into action through a collaborative project.",
       },
     ],
     noExam: {
       title: "No written examination",
-      text: "Students are assessed through their project work, giving them the opportunity to demonstrate their learning in a different way.",
+      text: "Your child is assessed through their project work, giving them the opportunity to demonstrate their learning in a different way.",
     },
   },
   fromHome: {
     eyebrow: "STUDYING FROM HOME",
     headingStart: "Your child’s school",
     headingItalic: "doesn’t need to offer it",
-    // The agreed key message, word for word.
-    text: "Your child doesn’t need to attend a school that offers the Global Skills GCSE to study the qualification. Through 8billionideas, families can explore how their child can access the qualification remotely through one of our virtual school partners.",
+    // The agreed key message, with the qualification's proper name, spoken to the parent and "virtual
+    // school partner" explained (voice review, December 2026; meaning unchanged).
+    text: "Your child doesn’t need to attend a school that offers the Global Skills Projects to study for the qualification. Through 8billionideas, they can take it online with one of our virtual school partners – online schools we work with.",
     // DRAFT (December 2026).
     points: [
       { icon: "House", title: "Studied from home", text: "Your child takes the qualification remotely, wherever you live." },
@@ -525,7 +540,7 @@ export const parentsGcsePage = {
         // Shortened: the full key message is the "Studying from home" section just above.
         paragraphs: ["No. Families can access the qualification through 8billionideas, even if their child’s school doesn’t offer it."],
       },
-      { question: "Can my child study from home?", paragraphs: ["Yes, through one of our virtual school partners."] },
+      { question: "Can my child study from home?", paragraphs: ["Yes. Your child studies online with one of the online schools we work with, and we’ll help arrange it."] },
       { question: "How long does it take?", paragraphs: ["Two years, with one project each year."] },
       { question: "How is it assessed?", paragraphs: ["Through your child’s two projects – there are no exams."] },
       {
@@ -556,7 +571,7 @@ export const parentsOnlineAcademyPage = {
     eyebrow: "ONLINE ACADEMY",
     headingStart: "Online learning that fits",
     headingItalic: "around your family",
-    lead: "Engaging online learning from home, helping your child build confidence, creativity and real-world skills – wherever you live.",
+    lead: "Online learning from home that helps your child build confidence, creativity and real-world skills – wherever you live.",
     primaryCta: ENQUIRE_NOW,
     secondaryCta: { label: "How it works", href: "#how-learning-works" },
     // The background (Cam, December 2026): eight icons on the right, over a soft violet arc. Decorative
@@ -586,7 +601,7 @@ export const parentsOnlineAcademyPage = {
         icon: "Globe",
         label: "We travel or are relocating",
         title: "Learning that moves with you",
-        text: "Your child keeps learning wherever you are, so a move doesn’t mean starting again. All they need is a computer and an internet connection.",
+        text: "Your child keeps learning wherever you are, so a move doesn’t mean starting again. All they need is a computer and a reliable internet connection.",
         link: { label: "Talk to us about your move", enquire: "online-academy" },
       },
       {
@@ -623,7 +638,7 @@ export const parentsOnlineAcademyPage = {
     steps: [
       {
         title: "Online sessions",
-        text: "Your child joins engaging online sessions from home. They explore new topics through discussion, activities and challenges.",
+        text: "Your child joins online sessions from home. They explore new topics through discussion, activities and challenges.",
       },
       {
         title: "Projects and challenges",
@@ -649,7 +664,8 @@ export const parentsOnlineAcademyPage = {
     timeline: [
       {
         ages: "Ages 5–11",
-        title: "Online Academy: Critical Curriculum",
+        // Not "Critical Curriculum", the schools product (voice review, December 2026).
+        title: "Online Academy",
         text: "Skills-based learning across eight learning areas, building confidence, creativity and real-world skills.",
       },
       { ages: "Ages 11–12", title: "Foundation course", text: "Build the core skills and get ready for the qualification." },
@@ -672,9 +688,10 @@ export const parentsOnlineAcademyPage = {
     items: [
       {
         question: "What ages is it for?",
-        // DRAFT (December 2026), to match the timeline. "Critical Curriculum" as in Cam's wording.
+        // DRAFT (December 2026), to match the timeline; "the eight learning areas" instead of "Critical
+        // Curriculum", the schools product (voice review, December 2026).
         paragraphs: [
-          "From age 5 to 18. Children aged 5–11 follow our Critical Curriculum, students aged 11–12 can take our foundation course, students aged 13–14 can work towards the International GCSE Global Skills Projects, and students aged 14–18 can continue building career and life skills.",
+          "From age 5 to 18. Children aged 5–11 learn across our eight learning areas, students aged 11–12 can take our foundation course, students aged 13–14 can work towards the International GCSE Global Skills Projects, and students aged 14–18 can continue building career and life skills.",
         ],
       },
       // New questions DRAFT (December 2026) – confirm with the team.
@@ -686,7 +703,7 @@ export const parentsOnlineAcademyPage = {
       },
       {
         question: "Can we join from anywhere in the world?",
-        paragraphs: ["Yes. Tell us where you are and we’ll recommend the right virtual school partner for your family."],
+        paragraphs: ["Yes. Tell us where you are and we’ll recommend the right virtual school partner – one of the online schools we work with – for your family."],
       },
       {
         question: "How much time does it take each week?",
@@ -696,7 +713,7 @@ export const parentsOnlineAcademyPage = {
         question: "Can it lead to a qualification?",
         paragraphs: ["Yes – your child can work towards the International GCSE Global Skills Projects, developed and awarded by OxfordAQA."],
       },
-      { question: "What does my child need?", paragraphs: ["A computer or tablet and a reliable internet connection."] },
+      { question: "What does my child need?", paragraphs: ["A computer and a reliable internet connection."] },
       { question: "How much does it cost?", paragraphs: [FEES_ANSWER] },
       { question: "What happens after we enquire?", paragraphs: [AFTER_ENQUIRY_ANSWER] },
       { question: "How do we get started?", paragraphs: ["Get in touch and we’ll set up a call to talk you through everything."] },
@@ -704,7 +721,52 @@ export const parentsOnlineAcademyPage = {
   },
   metaTitle: "Online learning that fits around your family | 8billionideas",
   metaDescription:
-    "Engaging online learning from home, helping your child build confidence, creativity and real-world skills – wherever you live.",
+    "Online learning from home that helps your child build confidence, creativity and real-world skills – wherever you live.",
+};
+
+// /families/about: the /about page (AboutContent) with two sections rewritten for parents and the school-
+// leader testimonials hidden (voice review, December 2026). DRAFT – to be signed off. Every line uses only
+// what the families pages already say (the FAQs: no need to choose a course first, a call about the options,
+// fees and weekly time, the right virtual school partner), so nothing new is promised.
+export const parentsAboutPage = {
+  // "We're proud of the trust schools place in us" for schools: the approved figure as the heading, the
+  // stats kept, no paragraph about schools choosing partners.
+  trust: {
+    eyebrow: "WHO WE’VE WORKED WITH",
+    headingStart: "Trusted by",
+    headingItalic: "more than 350 schools",
+    lead: null as string | null,
+    partnerText: "For OxfordAQA’s Global Skills Projects",
+    logosLabel: "Schools and organisations we’ve worked with include",
+  },
+  // "We want working with us to feel easy" for schools: what happens when a family gets in touch.
+  workWithUs: {
+    eyebrow: "WHAT HAPPENS WHEN YOU GET IN TOUCH",
+    headingStart: "We want getting started",
+    headingItalic: "to feel easy",
+    lead: "Choosing the right learning for your child is a big decision, so we try to keep it simple.",
+    rows: [
+      {
+        number: "01",
+        title: "Tell us about your child",
+        text: "Share a little about your child and where you’re based. There’s no need to choose a course first.",
+        tags: [],
+      },
+      {
+        number: "02",
+        title: "We talk it through",
+        text: "A member of our team will arrange a call to talk through your child’s options, including fees and the weekly commitment.",
+        tags: [],
+      },
+      {
+        number: "03",
+        title: "We recommend the right route",
+        text: "We’ll recommend the right route for your child and the right virtual school partner – one of the online schools we work with – for your family.",
+        tags: [],
+      },
+    ],
+    closing: null as { start: string; italic: string } | null,
+  },
 };
 
 // /families/contact
@@ -721,7 +783,7 @@ export const parentsContactPage = {
 // (src/components/parents/ParentEnquiryForm.tsx). The privacy lines, marketing checkbox and the
 // sending-failed message are the /contact form's.
 export const parentEnquiry = {
-  title: "Tell us a bit more",
+  title: "Tell us about your child",
   interests: {
     "international-gcse": "International GCSE",
     "online-academy": "Online Academy",
@@ -735,7 +797,7 @@ export const parentEnquiry = {
     phone: "Phone / WhatsApp",
     country: "Country",
     childAge: "Child’s age",
-    yearGroup: "Child’s current year group",
+    yearGroup: "Year group or grade",
     schooling: "Current schooling",
     interest: "Interested in",
     message: "Message",

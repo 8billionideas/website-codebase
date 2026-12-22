@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import AboutContent from "@/components/about/AboutContent";
 
 // /families/about: the About us page (the same content as /about) inside the parent header and nav, without
-// the mission band (it's under the /families hero).
+// the mission band (it's under the /families hero), with the trust and "work with us" sections written for
+// parents and no testimonials (AboutContent's families option).
 // Not indexed; the canonical is /about.
 export const metadata: Metadata = {
   title: "About Us | 8billionideas",
@@ -13,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function ParentsAboutPage() {
-  return <AboutContent showMission={false} />;
+  return <AboutContent showMission={false} families />;
 }

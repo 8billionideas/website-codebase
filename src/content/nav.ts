@@ -43,6 +43,27 @@ export const parentNavItems: NavItem[] = [
   { label: "Contact us", href: "/families/contact" },
 ];
 
+// The footer's link columns on /families and every route under it (voice review, December 2026): families
+// pages and a way back to the schools side; no Pricing, schools pages, resources, careers or Log in.
+export const parentFooterColumns = [
+  {
+    heading: "Explore",
+    links: [
+      { label: "Families home", href: "/families" },
+      { label: "International GCSE", href: "/families/international-gcse" },
+      { label: "Online Academy", href: "/families/online-academy" },
+    ],
+  },
+  {
+    heading: "Company",
+    links: [
+      { label: "About us", href: "/families/about" },
+      { label: "Contact us", href: "/families/contact" },
+      { label: "For schools", href: "/" },
+    ],
+  },
+];
+
 // The "For schools | For families" switch in the header.
 export const audienceSwitch = {
   label: "Site sections",

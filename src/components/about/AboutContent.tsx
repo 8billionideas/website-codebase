@@ -7,6 +7,7 @@ import OurStorySection from "@/components/about/OurStorySection";
 import TrustSection from "@/components/about/TrustSection";
 import WorkWithUsSection from "@/components/about/WorkWithUsSection";
 import { aboutMission } from "@/content/about";
+import { parentsAboutPage } from "@/content/families";
 
 // hero-v2 (1942×809, soft focus, already faded to white on the left). The earlier hero is kept.
 const HERO_IMAGE = {
@@ -48,8 +49,12 @@ const WHY_WE_CARE_PHOTOS: { src: string; alt: string; position?: string }[] = [
 ];
 
 // showMission: /families/about turns the mission band off (it's under the /families hero instead); /about
-// keeps it.
-export default function AboutContent({ showMission = true }: { showMission?: boolean } = {}) {
+// keeps it. families: /families/about's versions of the trust and "work with us" sections, written for
+// parents (parentsAboutPage), with the school-leader testimonials hidden (voice review, December 2026).
+export default function AboutContent({
+  showMission = true,
+  families = false,
+}: { showMission?: boolean; families?: boolean } = {}) {
   return (
     <>
       {/* 1. Hero */}
@@ -183,11 +188,11 @@ export default function AboutContent({ showMission = true }: { showMission?: boo
       {/* Our story ends on navy (chapter 06), so no divider before the trust section's mint top. */}
       {/* 5. Trust: mint top part (stats, champion schools) and the ink testimonial band.
           Paper follows the ink band, so no divider after it. */}
-      <TrustSection />
+      {families ? <TrustSection copy={parentsAboutPage.trust} showTestimonials={false} /> : <TrustSection />}
 
       {/* 6. What it's like to work with us (paper). It follows the trust section's ink testimonial
           band and is followed by the shared dark "Book a demonstration" band, so no dividers. */}
-      <WorkWithUsSection />
+      {families ? <WorkWithUsSection copy={parentsAboutPage.workWithUs} /> : <WorkWithUsSection />}
     </>
   );
 }
