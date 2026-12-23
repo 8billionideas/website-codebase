@@ -2,6 +2,8 @@ export type Resource = {
   slug: string;
   type: string;
   title: string;
+  // The end of the title, word for word: shown in violet on /resources.
+  titleEnd: string;
   // null renders nothing (no empty line or placeholder text).
   description: string | null;
   tags: string[] | null;
@@ -13,21 +15,23 @@ export type Resource = {
     src: string;
     alt: string;
     position: string;
-    // "cover" (default) fills the frame; "contain" shows the whole image; "photo" shows a full
-    // photo as a rounded 16:9 card, as wide as the "contain" images' box.
-    fit?: "cover" | "contain" | "photo";
-    // "contain" only: the share of the frame the image may use (default 1), to balance products
-    // whose files have different amounts of white space around them.
-    scale?: number;
+    // "contain": a product shot, shown whole. "photo": a full photo, as a rounded 16:9 card.
+    fit: "contain" | "photo";
+    // "contain" only: the file's size and where the product sits in it, in pixels, so products whose
+    // files have different empty margins are drawn at the same size.
+    artwork?: { width: number; height: number; left: number; top: number; right: number; bottom: number };
+    // "contain" only: the file has a white background rather than a transparent one.
+    onWhite?: boolean;
   } | null;
 };
 
-// Shown as alternating rows, in this order.
+// Shown as alternating sections, in this order.
 export const KITS: Resource[] = [
   {
     slug: "future-jobs-kit",
     type: "DIGITAL ASSET",
     title: "Future Jobs Kit 2.0",
+    titleEnd: "Kit 2.0",
     description:
       "Help your students explore future careers through engaging classroom discussion and ready-to-use activities. The Future Jobs Kit 2.0 introduces 52 real and emerging career paths, giving students a glimpse into what the world of work could look like in the future.",
     tags: ["Free PDF", "Classroom ready", "Career exploration", "Printable activity"],
@@ -44,12 +48,14 @@ export const KITS: Resource[] = [
       alt: "Future Jobs Kit 2.0 by 8billionideas: a box of illustrated future job cards, including a Commercial Space Pilot card.",
       position: "center center",
       fit: "contain",
+      artwork: { width: 1600, height: 1280, left: 284, top: 256, right: 1260, bottom: 1054 },
     },
   },
   {
     slug: "my-first-job-kit",
     type: "DIGITAL ASSET",
     title: "My First Job Kit",
+    titleEnd: "Kit",
     description:
       "Introduce younger students to the world of work through a fun collection of career cards and classroom activities. My First Job Kit helps students explore different professions, discover new interests and start thinking more confidently about the possibilities ahead.",
     tags: ["Free PDF", "Classroom ready", "Career exploration", "For younger students"],
@@ -67,9 +73,8 @@ export const KITS: Resource[] = [
       alt: "My First Job Kit by 8billionideas: a box of 50 job cards with a Vet card in front",
       position: "center center",
       fit: "contain",
-      // Its artwork fills 92.6% × 90.3% of the file, the Future Jobs Kit's 87.5% × 79.3% (the files
-      // are the same shape), so 91% of the frame gives both products about the same area.
-      scale: 0.91,
+      artwork: { width: 1600, height: 1225, left: 59, top: 59, right: 1500, bottom: 1164 },
+      onWhite: true,
     },
   },
 ];
