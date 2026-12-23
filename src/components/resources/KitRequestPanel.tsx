@@ -45,7 +45,7 @@ export default function KitRequestPanel({ kitName, resource }: { kitName: string
         <Mail className="h-12 w-12 text-[#0E7C5A]" strokeWidth={1.25} aria-hidden="true" />
         <span className="hidden w-px self-stretch bg-[#0E7C5A] min-[769px]:block" aria-hidden="true" />
         <div>
-          <h3 className="text-[18px] font-bold leading-[1.4]">Free for schools.</h3>
+          <h3 className="text-[18px] font-normal leading-[1.4]">Free for schools.</h3>
           <p className="mt-1 text-[15px] leading-[1.6] text-ink/80">
             Email us with the kit name and your school, and we&apos;ll send it straight to you.
           </p>
