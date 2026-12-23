@@ -22,6 +22,9 @@ export type Resource = {
     artwork?: { width: number; height: number; left: number; top: number; right: number; bottom: number };
     // "contain" only: the file has a white background rather than a transparent one.
     onWhite?: boolean;
+    // Round the product itself, in the file's pixels: keeps what's behind an onWhite file from showing
+    // through the product.
+    outline?: [x: number, y: number][];
   } | null;
 };
 
@@ -75,6 +78,13 @@ export const KITS: Resource[] = [
       fit: "contain",
       artwork: { width: 1600, height: 1225, left: 59, top: 59, right: 1500, bottom: 1164 },
       onWhite: true,
+      outline: [
+        [509, 62], [1214, 320], [1405, 350], [1417, 362], [1409, 470], [1400, 474], [1372, 476], [1420, 558],
+        [1478, 590], [1489, 606], [1485, 625], [1300, 912], [1285, 928], [1262, 934], [1200, 922], [1096, 890],
+        [1092, 932], [1084, 935], [960, 838], [760, 768], [640, 960], [540, 1135], [520, 1154], [500, 1158],
+        [480, 1152], [100, 975], [72, 955], [62, 930], [68, 905], [150, 765], [275, 558], [242, 550],
+        [232, 396], [250, 375],
+      ],
     },
   },
 ];
