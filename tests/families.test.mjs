@@ -371,8 +371,8 @@ test("parent pages are their own: set images only (the /families and GCSE heroes
   for (const file of [...THREE_PAGES, ...PARENT_COMPONENTS]) {
     const source = code(file);
     // The heroes (the GCSE page's "Why it matters" photo was removed, December 2026), and the image slots of /families' "Learning that works for your
-    // family" cards (their paths in families.ts) and the partner-schools band's logo image; and /families/about's image slots (ParentImageSlot); and /families/contact's student photo (FamiliesGetInTouch); and /families' closing band's background (ParentEnquiryBand).
-    if (!["src/components/parents/ParentPageHero.tsx", "src/components/parents/ParentFamilyCards.tsx", "src/components/parents/ParentSchoolsBand.tsx", "src/components/parents/ParentImageSlot.tsx", "src/components/parents/FamiliesGetInTouch.tsx", "src/components/parents/ParentEnquiryBand.tsx"].includes(file)) {
+    // family" cards (their paths in families.ts) and the partner-schools band's logo image; and /families/about's image slots (ParentImageSlot); and /families/contact's student photo (FamiliesGetInTouch).
+    if (!["src/components/parents/ParentPageHero.tsx", "src/components/parents/ParentFamilyCards.tsx", "src/components/parents/ParentSchoolsBand.tsx", "src/components/parents/ParentImageSlot.tsx", "src/components/parents/FamiliesGetInTouch.tsx"].includes(file)) {
       assert.doesNotMatch(source, /next\/image|<img\b|<Image\b/, file);
     }
     assert.doesNotMatch(
@@ -715,8 +715,6 @@ test("/families (rebuilt December 2026): hero, approach, for your family, learni
   assert.equal(closing.text, "Tell us a little about your child and where you’re based, and a member of our team will be in touch.");
   assert.equal(closing.cta, "Find the right path");
   assert.equal(closing.interest, "not-sure");
-  assert.ok(exists(`public${closing.image}`));
-  assert.match(home, /image=\{closing\.image\}/);
   assert.match(home, /interest=\{closing\.interest\}/);
   assert.match(read("src/components/parents/EnquireButton.tsx"), /openEnquiry\(returnFocusTo \? returnFocusTo\(\) : trigger, interest\)/);
   assert.match(read("src/components/parents/ParentEnquiryProvider.tsx"), /setPage\(interest \? \{ \.\.\.page, interest \} : page\)/);
