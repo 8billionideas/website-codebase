@@ -159,6 +159,7 @@ export default function ParentsPage() {
         text={closing.text}
         cta={closing.cta}
         interest={closing.interest}
+        image={closing.image}
       />
     </>
   );

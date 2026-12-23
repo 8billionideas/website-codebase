@@ -370,6 +370,8 @@ export const parentsHome = {
     text: "Tell us a little about your child and where you’re based, and a member of our team will be in touch.",
     cta: "Find the right path",
     interest: "not-sure" as ParentInterest,
+    // The band's background: a globe on the right, plain purple on the left.
+    image: "/images/families/families-pathway-bg.webp",
   },
   metaTitle: "Learning that prepares your child for life | 8billionideas for families",
   metaDescription:
