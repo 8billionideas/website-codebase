@@ -55,6 +55,10 @@ const VARIANT_CLASSES: Record<Variant, string> = {
   ].join(" "),
 };
 
+// For a solid button that should turn a darker green on hover instead of white.
+export const DARKER_HOVER =
+  "not-disabled:hover:border-transparent! not-disabled:hover:bg-[#1CBB89]! not-disabled:hover:shadow-none! not-disabled:active:bg-[#19A97B]!";
+
 export function buttonClasses(size: Size = "default", className = "", variant: Variant = "solid") {
   return [
     "group inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border text-center font-medium",

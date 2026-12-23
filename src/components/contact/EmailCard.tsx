@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Check, Clock, Copy, Mail } from "lucide-react";
-import Button from "@/components/ui/Button";
+import Button, { DARKER_HOVER } from "@/components/ui/Button";
 import { trackEvent } from "@/lib/analytics";
 import { copyText } from "@/lib/copy-text";
 import { ENQUIRY_CONTACTS, ENQUIRY_FORM_NAMES, type EnquiryTopic } from "@/lib/site-config";
@@ -24,7 +24,7 @@ function formName() {
   return ENQUIRY_FORM_NAMES[topic && Object.hasOwn(ENQUIRY_FORM_NAMES, topic) ? (topic as EnquiryTopic) : "contact"];
 }
 
-// The "Copied" label above a button. Announced by the card's role="status" instead.
+// The "Copied" label above a person's copy button. Announced by the card's role="status" instead.
 function CopiedTip() {
   return (
     <span
@@ -51,10 +51,10 @@ export default function EmailCard() {
   async function copy(text: string) {
     if (text === BOTH) trackEvent("copy_both_emails", { form_name: formName(), page });
     else trackEvent("copy_email", { form_name: formName(), contact: text.split("@")[0], page });
-    const ok = await copyText(text, texts.current[text]);
+    const ok = await copyText(text, text === BOTH ? null : texts.current[text]);
     setCopied(ok ? text : null);
     const what = text === BOTH ? "Both emails" : text;
-    setStatus(ok ? `${what} copied` : `${what} selected`);
+    setStatus(ok ? `${what} copied` : `${what} ${text === BOTH ? "not copied" : "selected"}`);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
       setCopied(null);
@@ -125,32 +125,19 @@ export default function EmailCard() {
         <span className="h-px flex-1 bg-ink/10" />
       </div>
 
-      <div className="relative">
-        {/* "!": the green replaces the shared outline button's ink. */}
-        <Button
-          variant="outline"
-          onClick={() => copy(BOTH)}
-          className="w-full border-[#0E7C5A]! text-[#0E7C5A]! hover:bg-accent/[0.12]! focus-visible:ring-[#0E7C5A]!"
-        >
-          {copied === BOTH ? (
+      <Button onClick={() => copy(BOTH)} className={`w-full focus-visible:ring-[#0E7C5A]! ${DARKER_HOVER}`}>
+        {copied === BOTH ? (
+          <>
             <Check className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-          ) : (
+            Copied!
+          </>
+        ) : (
+          <>
             <Copy className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-          )}
-          Copy both emails
-        </Button>
-        {copied === BOTH && <CopiedTip />}
-        {/* What copyText selects if the browser has no Clipboard API. */}
-        <span
-          ref={(element) => {
-            texts.current[BOTH] = element;
-          }}
-          className="sr-only"
-          aria-hidden="true"
-        >
-          {BOTH}
-        </span>
-      </div>
+            Copy both emails
+          </>
+        )}
+      </Button>
 
       <p className="mt-5 flex items-center justify-center gap-2 text-[14px] leading-[1.6] text-ink/75">
         <Clock className="h-4 w-4 shrink-0 text-[#0E7C5A]" strokeWidth={1.5} aria-hidden="true" />
