@@ -7,6 +7,10 @@ import { trackEvent } from "@/lib/analytics";
 import { quoteDocument, quoteFileName, type QuoteBreakdown } from "@/lib/pricing";
 import { ENQUIRY_CONTACTS } from "@/lib/site-config";
 
+// The site's solid green button, but turning a darker green on hover instead of white.
+const HOVER =
+  "not-disabled:hover:border-transparent! not-disabled:hover:bg-[#1CBB89]! not-disabled:hover:shadow-none! not-disabled:active:bg-[#19A97B]!";
+
 async function load(path: string) {
   const response = await fetch(path);
   if (!response.ok) throw new Error(`Couldn't load ${path}`);
@@ -64,10 +68,9 @@ export default function QuotePdfButton({
   return (
     <>
       <Button
-        variant="outline"
         onClick={download}
         disabled={!quote.quoteReady}
-        className={className}
+        className={`${HOVER} ${className ?? ""}`}
       >
         <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
         Download your quote (PDF)
