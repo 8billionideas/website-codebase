@@ -5,6 +5,7 @@ import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { Globe, GraduationCap, House, Sparkles, type LucideIcon } from "lucide-react";
 import { useParentEnquiry } from "@/components/parents/ParentEnquiryProvider";
 import type { ParentWhoForOption } from "@/content/families";
+import { FAMILIES_CONTACT_HREF, FAMILIES_ENQUIRY_FORM_ENABLED } from "@/lib/site-config";
 
 const ICONS: Record<string, LucideIcon> = { Globe, GraduationCap, House, Sparkles };
 
@@ -96,6 +97,8 @@ export default function ParentWhoForPicker({ label, options }: { label: string; 
         {options.map((option, i) => {
           const active = i === selected;
           const { link } = option;
+          // While the enquiry form is off, its link goes to /families/contact.
+          const href = link.href ?? FAMILIES_CONTACT_HREF;
           return (
             <div
               key={option.label}
@@ -109,7 +112,7 @@ export default function ParentWhoForPicker({ label, options }: { label: string; 
               <h3 className="text-[24px] font-light leading-[1.2] text-ink lg:text-[28px]">{option.title}</h3>
               <p className="mt-3 max-w-[560px] text-[16px] leading-[1.65] text-ink/75">{option.text}</p>
               <div className="mt-1.5">
-                {link.enquire ? (
+                {link.enquire && FAMILIES_ENQUIRY_FORM_ENABLED ? (
                   <button
                     type="button"
                     aria-haspopup="dialog"
@@ -119,13 +122,13 @@ export default function ParentWhoForPicker({ label, options }: { label: string; 
                     {link.label}
                     <span aria-hidden="true">&nbsp;→</span>
                   </button>
-                ) : link.href.startsWith("#") ? (
-                  <a href={link.href} className={LINK_CLASS}>
+                ) : href.startsWith("#") ? (
+                  <a href={href} className={LINK_CLASS}>
                     {link.label}
                     <span aria-hidden="true">&nbsp;→</span>
                   </a>
                 ) : (
-                  <Link href={link.href} className={LINK_CLASS}>
+                  <Link href={href} className={LINK_CLASS}>
                     {link.label}
                     <span aria-hidden="true">&nbsp;→</span>
                   </Link>

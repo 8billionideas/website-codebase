@@ -53,6 +53,8 @@ const PARENT_COMPONENTS = [
   "src/components/parents/ParentEnquiryModal.tsx",
   "src/components/parents/ParentEnquiryProvider.tsx",
   "src/components/parents/EnquireButton.tsx",
+  "src/components/parents/FamiliesGetInTouch.tsx",
+  "src/components/parents/FamiliesEmailPill.tsx",
   "src/components/parents/CountryCombobox.tsx",
   "src/components/parents/ParentPathwayCards.tsx",
   "src/components/parents/ParentFamilyCards.tsx",
@@ -90,7 +92,7 @@ test("the map, region pills, region routing and stored region are gone", () => {
   }
 });
 
-test("parent navigation: Home and four links, Enquire now on the right and in the mobile menu, the switch kept", () => {
+test("parent navigation: Home and three links, Enquire now on the right and in the mobile menu, the switch kept", () => {
   assert.deepEqual(
     nav.parentNavItems.map((item) => [item.label, item.href]),
     [
@@ -98,7 +100,6 @@ test("parent navigation: Home and four links, Enquire now on the right and in th
       ["International GCSE", "/families/international-gcse"],
       ["Online Academy", "/families/online-academy"],
       ["About us", "/families/about"],
-      ["Contact us", "/families/contact"],
     ]
   );
   // Home is active on /families only, not on every page under it.
@@ -120,8 +121,8 @@ test("parent navigation: Home and four links, Enquire now on the right and in th
   assert.match(navbar, /<AudienceSwitch parents=\{parents\} \/>/);
   assert.match(navbar, /const items = parents \? parentNavItems : navItems;/);
   assert.match(navbar, /href=\{parents \? "\/families" : "\/"\}/);
-  assert.match(navbar, /\{parents && <EnquireButton \/>\}/);
-  assert.match(navbar, /<EnquireButton\s+className="w-full"\s+onBeforeOpen=\{closeMobile\}\s+returnFocusTo=\{\(\) => menuToggleRef\.current\}/);
+  assert.match(navbar, /\{parents && <EnquireButton className="focus-visible:ring-accent!" \/>\}/);
+  assert.match(navbar, /<EnquireButton\s+className="w-full focus-visible:ring-accent!"\s+onBeforeOpen=\{closeMobile\}\s+returnFocusTo=\{\(\) => menuToggleRef\.current\}/);
   // Login and Request a demo stay schools-only.
   assert.equal(navbar.match(/\{!parents && \(/g)?.length, 2);
   assert.equal(parents.ENQUIRE_NOW, "Enquire now");
@@ -132,7 +133,7 @@ test("one shared enquiry pop-up: the root layout's provider, loaded on first use
   assert.match(layout, /<ParentEnquiryProvider>[\s\S]*<Navbar \/>[\s\S]*<Footer \/>[\s\S]*<\/ParentEnquiryProvider>/);
   const provider = read("src/components/parents/ParentEnquiryProvider.tsx");
   assert.match(provider, /dynamic\(\(\) => import\("@\/components\/parents\/ParentEnquiryModal"\), \{ ssr: false \}\)/);
-  assert.match(provider, /\{session > 0 && \(/);
+  assert.match(provider, /\{FAMILIES_ENQUIRY_FORM_ENABLED && session > 0 && \(/);
   assert.match(provider, /key=\{session\}/);
   const modal = read("src/components/parents/ParentEnquiryModal.tsx");
   assert.match(modal, /variant="scroll-sheet"/);
@@ -370,8 +371,8 @@ test("parent pages are their own: set images only (the /families and GCSE heroes
   for (const file of [...THREE_PAGES, ...PARENT_COMPONENTS]) {
     const source = code(file);
     // The heroes (the GCSE page's "Why it matters" photo was removed, December 2026), and the image slots of /families' "Learning that works for your
-    // family" cards (their paths in families.ts) and the partner-schools band's logo image; and /families/about's image slots (ParentImageSlot).
-    if (!["src/components/parents/ParentPageHero.tsx", "src/components/parents/ParentFamilyCards.tsx", "src/components/parents/ParentSchoolsBand.tsx", "src/components/parents/ParentImageSlot.tsx"].includes(file)) {
+    // family" cards (their paths in families.ts) and the partner-schools band's logo image; and /families/about's image slots (ParentImageSlot); and /families/contact's student photo (FamiliesGetInTouch).
+    if (!["src/components/parents/ParentPageHero.tsx", "src/components/parents/ParentFamilyCards.tsx", "src/components/parents/ParentSchoolsBand.tsx", "src/components/parents/ParentImageSlot.tsx", "src/components/parents/FamiliesGetInTouch.tsx"].includes(file)) {
       assert.doesNotMatch(source, /next\/image|<img\b|<Image\b/, file);
     }
     assert.doesNotMatch(
@@ -491,8 +492,9 @@ test("parent colour: the Families palette in one theme block, the schools side g
   assert.match(read("src/components/layout/AudienceSwitch.tsx"), /flex h-10 items-center[^"]*duration-150[^"]*focus-visible:outline-none/);
   assert.match(read("src/components/layout/AudienceSwitch.tsx"), /group-focus-visible:ring-2 group-focus-visible:ring-white group-focus-visible:ring-offset-4 group-focus-visible:ring-offset-ink/);
   assert.doesNotMatch(read("src/components/layout/AudienceSwitch.tsx"), /rounded-full|border-|bg-accent /);
-  // No hard-coded greens on the parent side; navy sections use the on-dark accent.
-  for (const file of [...THREE_PAGES, ...PARENT_COMPONENTS]) assert.doesNotMatch(read(file), /#21d199|#0e7c5a|#26c794/i, file);
+  // No hard-coded greens on the parent side, except /families/contact's green eyebrow, heading and card dashes (Cam,
+  // December 2026); navy sections use the on-dark accent.
+  for (const file of [...THREE_PAGES, ...PARENT_COMPONENTS].filter((file) => !file.endsWith("/FamiliesGetInTouch.tsx"))) assert.doesNotMatch(read(file), /#21d199|#0e7c5a|#26c794/i, file);
   assert.match(read("src/components/parents/ParentSectionHeading.tsx"), /dark \? "text-accent-on-dark" : "text-accent"/);
 });
 
@@ -1001,9 +1003,31 @@ test("/families/online-academy: who it's for, how learning works, eight skills, 
   sectionOrder("src/app/families/online-academy/page.tsx", ["<ParentPageHero", "<ParentWhoFor", "howLearning.steps", "<ParentLearningAreas", "<ParentSkills", "<ParentTimeline", "qualification.cta", "<Faq", "<ParentEnquiryBand"]);
 });
 
-test("/families/contact: Get in touch with the form on the page", () => {
-  assert.equal(parents.parentsContactPage.heading, "Get in touch");
+test("/families/contact: Get in touch with the address to copy; the enquiry form is off and every enquiry button goes there", () => {
+  const page = parents.parentsContactPage;
+  assert.equal(`${page.headingStart} ${page.headingItalic}`, "Get in touch");
+  assert.equal(page.lead, "Have a question about our programmes, online learning or anything else? We’re here to help.");
+  assert.deepEqual(page.benefits.map((benefit) => benefit.title), ["Friendly support", "Quick response", "Global education"]);
+  assert.equal(page.photo.alt, "A smiling girl with headphones learning online at home");
+  assert.ok(exists(`public${page.photo.src}`));
+  assert.equal(siteConfig.FAMILIES_ENQUIRY_FORM_ENABLED, false);
+  assert.equal(siteConfig.FAMILIES_CONTACT_HREF, "/families/contact");
+  assert.equal(siteConfig.FAMILIES_EMAIL, "onlineacademy@8billionideas.com");
+  // The buttons, the International families card and the picker's link all follow the switch.
+  const button = read("src/components/parents/EnquireButton.tsx");
+  assert.match(button, /if \(!FAMILIES_ENQUIRY_FORM_ENABLED\) \{\s*return \(\s*<Button href=\{FAMILIES_CONTACT_HREF\}/);
+  assert.match(read("src/components/parents/ParentFamilyCards.tsx"), /card\.href \?\? \(FAMILIES_ENQUIRY_FORM_ENABLED \? undefined : FAMILIES_CONTACT_HREF\)/);
+  assert.match(read("src/components/parents/ParentWhoForPicker.tsx"), /link\.href \?\? FAMILIES_CONTACT_HREF/);
+  // The address is copied, never a mailto link, and never sent to GA. Phones don't download the photo.
+  const pill = code("src/components/parents/FamiliesEmailPill.tsx");
+  assert.match(pill, /trackEvent\("copy_email", \{ page: "families_contact" \}\)/);
+  assert.match(pill, /role="status"/);
+  const section = code("src/components/parents/FamiliesGetInTouch.tsx");
+  assert.doesNotMatch(pill + section, /mailto|<a /);
+  assert.match(section, /<source media="\(min-width: 769px\)" srcSet=\{photo\.src\}/);
+  // The form comes back with the switch.
   const contact = read("src/app/families/contact/page.tsx");
+  assert.match(contact, /if \(!FAMILIES_ENQUIRY_FORM_ENABLED\) return <FamiliesGetInTouch \/>;/);
   assert.match(contact, /<ParentEnquiryForm/);
   assert.match(contact, /enquire=\{false\}/);
   // The parent side's type matches the schools side (the heavier weights, larger eyebrows and 2px outlines

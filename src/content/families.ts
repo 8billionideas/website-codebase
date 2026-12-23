@@ -916,14 +916,31 @@ export const parentsAboutPage = {
 // /families/contact
 export const parentsContactPage = {
   eyebrow: "CONTACT US",
-  heading: "Get in touch",
-  lead: "Tell us a little about your child and where you’re based, and a member of our team will be in touch to discuss the next steps.",
+  headingStart: "Get in",
+  headingItalic: "touch",
+  lead: "Have a question about our programmes, online learning or anything else? We’re here to help.",
+  // The lead while the enquiry form is on the page (FAMILIES_ENQUIRY_FORM_ENABLED in src/lib/site-config.ts).
+  formLead: "Tell us a little about your child and where you’re based, and a member of our team will be in touch to discuss the next steps.",
+  photo: {
+    src: "/images/families/families-contact-student.webp",
+    alt: "A smiling girl with headphones learning online at home",
+  },
+  card: {
+    heading: "Email our team",
+    text: "We’d love to hear from you. Whether you’re exploring our qualifications, need help with your child’s learning or just have a quick question, drop us an email.",
+  },
+  // icon: a lucide icon name (FamiliesGetInTouch).
+  benefits: [
+    { icon: "Headphones", title: "Friendly support", text: "We’re here to help." },
+    { icon: "Zap", title: "Quick response", text: "Within one working day." },
+    { icon: "Globe", title: "Global education", text: "From anywhere in the world." },
+  ],
   metaTitle: "Contact us | 8billionideas for families",
-  metaDescription:
-    "Tell us a little about your child and where you’re based, and a member of the 8billionideas team will be in touch to discuss the next steps.",
+  metaDescription: "Have a question about our programmes, online learning or anything else? We’re here to help.",
 };
 
-// The enquiry form: in the pop-up from every "Enquire now" button and inline on /families/contact
+// The enquiry form, off while FAMILIES_ENQUIRY_FORM_ENABLED (src/lib/site-config.ts) is false: in the
+// pop-up from every "Enquire now" button and inline on /families/contact
 // (src/components/parents/ParentEnquiryForm.tsx). The privacy lines, marketing checkbox and the
 // sending-failed message are the /contact form's.
 export const parentEnquiry = {

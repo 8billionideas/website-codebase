@@ -222,8 +222,8 @@ function DemoButton({
 
 export default function Navbar() {
   const pathname = usePathname();
-  // Any /families route shows the parent navigation: the logo to /families, and "Enquire now" (the parent
-  // enquiry pop-up) instead of Login and Request a demo.
+  // Any /families route shows the parent navigation: the logo to /families, and "Enquire now" (to
+  // /families/contact) instead of Login and Request a demo.
   const parents = isParentsPath(pathname);
   const items = parents ? parentNavItems : navItems;
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -307,7 +307,7 @@ export default function Navbar() {
             })}
           </ul>
 
-          {parents && <EnquireButton />}
+          {parents && <EnquireButton className="focus-visible:ring-accent!" />}
 
           {!parents && (
             <div className="flex items-center gap-6 text-body">
@@ -406,9 +406,9 @@ export default function Navbar() {
 
           {parents && (
             <div className="mt-4 border-t border-surface pt-4">
-              {/* The mobile menu (and this button) closes first, so focus returns to the menu toggle. */}
+              {/* Closes the menu; if the enquiry pop-up is on, focus then returns to the menu toggle. */}
               <EnquireButton
-                className="w-full"
+                className="w-full focus-visible:ring-accent!"
                 onBeforeOpen={closeMobile}
                 returnFocusTo={() => menuToggleRef.current}
               />

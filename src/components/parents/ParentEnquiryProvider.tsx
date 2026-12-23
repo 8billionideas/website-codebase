@@ -4,7 +4,10 @@ import { createContext, useCallback, useContext, useRef, useState, type ReactNod
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { parentEnquiryPage, type ParentInterest } from "@/content/families";
+import { FAMILIES_ENQUIRY_FORM_ENABLED } from "@/lib/site-config";
 
+// While FAMILIES_ENQUIRY_FORM_ENABLED (src/lib/site-config.ts) is false nothing opens or loads it: the
+// buttons link to /families/contact instead.
 // Opens the parent enquiry pop-up from any "Enquire now" button (EnquireButton), including the one in
 // the header. In the root layout, like the demo pop-up's provider, so the header can reach it; the
 // pop-up's code loads only when it's first opened, so the schools pages don't carry it. Each opening
@@ -48,7 +51,7 @@ export default function ParentEnquiryProvider({ children }: { children: ReactNod
   return (
     <ParentEnquiryContext.Provider value={openEnquiry}>
       {children}
-      {session > 0 && (
+      {FAMILIES_ENQUIRY_FORM_ENABLED && session > 0 && (
         <ParentEnquiryModal
           key={session}
           open={open}

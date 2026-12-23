@@ -33,14 +33,13 @@ export const navItems: NavItem[] = [
 ];
 
 // The header on /families and every page under it (the logo links to /families there, and "Enquire now"
-// opens the parent enquiry pop-up). Camps is hidden while SHOW_PARENT_CAMPS (src/content/camps.ts) is
+// goes to /families/contact, so there's no separate Contact us link). Camps is hidden while SHOW_PARENT_CAMPS (src/content/camps.ts) is
 // false.
 export const parentNavItems: NavItem[] = [
   { label: "Home", href: "/families", exact: true },
   { label: "International GCSE", href: "/families/international-gcse" },
   { label: "Online Academy", href: "/families/online-academy" },
   { label: "About us", href: "/families/about" },
-  { label: "Contact us", href: "/families/contact" },
 ];
 
 // The footer's link columns on /families and every route under it (voice review, December 2026): families

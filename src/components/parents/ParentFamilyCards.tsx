@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useParentEnquiry } from "@/components/parents/ParentEnquiryProvider";
 import type { ParentFamilyCard } from "@/content/families";
+import { FAMILIES_CONTACT_HREF, FAMILIES_ENQUIRY_FORM_ENABLED } from "@/lib/site-config";
 
 // Each card's place in the layout and its one variation (Cam, December 2026): 0 and 3 are wide (60% from
 // 1024px, the image on the left, 60% of the card: the narrow card beside it sets the row's height, so a
@@ -57,6 +58,8 @@ export default function ParentFamilyCards({
             </span>
           </>
         );
+        // While the enquiry form is off, a card that opened it links to /families/contact.
+        const href = card.href ?? (FAMILIES_ENQUIRY_FORM_ENABLED ? undefined : FAMILIES_CONTACT_HREF);
         const target =
           "text-left after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none";
         return (
@@ -112,9 +115,9 @@ export default function ParentFamilyCards({
               <h3
                 className={`text-[22px] font-light leading-[1.25] tracking-[-0.01em] md:text-[24px] ${plum ? "text-white" : "text-ink"}`}
               >
-                {card.href ? (
+                {href ? (
                   <Link
-                    href={card.href}
+                    href={href}
                     aria-label={card.ariaLabel}
                     className={target}
                   >

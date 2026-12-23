@@ -5,6 +5,14 @@ import { KITS } from "@/lib/resources";
 // /contact, and the free kits are requested by email. true: every form comes back as it was.
 export const FORMS_ENABLED: boolean = false;
 
+// The families enquiry form (the "Enquire now" pop-up and the form on /families/contact), which also
+// posts to HubSpot. false: every families enquiry button links to /families/contact, which shows
+// FAMILIES_EMAIL to copy, and the form is never loaded. true: the pop-up and the form come back.
+export const FAMILIES_ENQUIRY_FORM_ENABLED: boolean = false;
+export const FAMILIES_CONTACT_HREF = "/families/contact";
+// Who families email.
+export const FAMILIES_EMAIL = "onlineacademy@8billionideas.com";
+
 export interface EmailContact {
   name: string;
   email: string;

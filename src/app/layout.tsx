@@ -50,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CookieBanner />
         <GoogleAnalytics />
         <DemoModalProvider>
-          {/* The parent side's "Enquire now" pop-up (its code loads only when first opened). */}
+          {/* The parent side's "Enquire now" pop-up, off while FAMILIES_ENQUIRY_FORM_ENABLED is false. */}
           <ParentEnquiryProvider>
             <Navbar />
             <main className="flex-1">{children}</main>
