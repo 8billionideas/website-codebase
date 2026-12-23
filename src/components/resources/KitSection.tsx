@@ -50,40 +50,30 @@ function fade(direction: string, start: number, end: number) {
   return `linear-gradient(${direction}, transparent ${stop(start * 0.65)}, black ${stop(start)}, black ${stop(end)}, transparent ${stop(end + (1 - end) * 0.35)})`;
 }
 
-// One kit's stretch of the green wave that runs down the page behind all of them (from lg). It enters at
-// the top edge and leaves at the bottom edge at exactly half the width, heading straight down, so each
-// kit's stretch carries on into the next; in between it swings out behind the image. The kits must stay
-// stacked with no margin between them. The mint area fades out before the joins, where it changes sides,
-// and the wave fades in above the first kit and out below the last.
-function Wave({ id, imageLeft }: { id: string; imageLeft: boolean }) {
-  const x = (n: number) => (imageLeft ? n : 100 - n);
-  const curve = `C50 24 ${x(30)} 26 ${x(30)} 50C${x(30)} 74 50 76 50 100`;
-  // The strokes run on about 2px past both edges and are solid colours, so the stretches overlap
-  // without a hairline (or a darker line) where a kit's height isn't a whole number of pixels.
-  const line = `M50 -0.2V0${curve}V100.2`;
+// The soft green area behind a kit's image (from lg): mint at the page's edge, paler towards the text,
+// where it ends in one large blurred curve. It fades out at the top and bottom, so there is no seam
+// where the next kit's area is on the other side. The shape runs past the page's edge so that the blur
+// doesn't lighten it there (the section clips it). The colours are the accent at 20% and 7% on paper,
+// as solid tints: blurring see-through ones leaves faint stripes.
+function SoftArea({ id, imageLeft }: { id: string; imageLeft: boolean }) {
   return (
-    <svg
-      viewBox="0 0 100 100"
-      preserveAspectRatio="none"
-      className="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible group-first/kit:[mask-image:linear-gradient(to_bottom,transparent,black_12%)] group-last/kit:[mask-image:linear-gradient(to_top,transparent,black_12%)] lg:block"
+    <div
+      className="pointer-events-none absolute inset-0 hidden [mask-image:linear-gradient(to_bottom,transparent,rgb(0_0_0/0.15)_5%,rgb(0_0_0/0.5)_10%,rgb(0_0_0/0.85)_15%,black_20%,black_80%,rgb(0_0_0/0.85)_85%,rgb(0_0_0/0.5)_90%,rgb(0_0_0/0.15)_95%,transparent)] lg:block"
       aria-hidden="true"
-      data-kit-wave
+      data-kit-area
     >
-      <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0.04" stopColor="#21D199" stopOpacity="0" />
-        <stop offset="0.35" stopColor="#21D199" stopOpacity="0.07" />
-        <stop offset="0.65" stopColor="#21D199" stopOpacity="0.07" />
-        <stop offset="0.96" stopColor="#21D199" stopOpacity="0" />
-      </linearGradient>
-      <path d={`M50 0${curve}H${x(0)}V0Z`} fill={`url(#${id})`} />
-      <path
-        d={line}
-        className="fill-none stroke-[color-mix(in_srgb,var(--color-accent)_20%,var(--color-paper))]"
-        strokeWidth="32"
-        vectorEffect="non-scaling-stroke"
-      />
-      <path d={line} className="fill-none stroke-[#0E7C5A]" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-    </svg>
+      <svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        className={`h-full w-full overflow-visible blur-[16px] ${imageLeft ? "" : "-scale-x-100"}`}
+      >
+        <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="44" y2="0">
+          <stop offset="0" stopColor="#D3F4E7" />
+          <stop offset="1" stopColor="#EFFAF3" />
+        </linearGradient>
+        <path d="M-10 0H49C42 20 39 34 39.5 50C40 68 45 82 49 100H-10Z" fill={`url(#${id})`} />
+      </svg>
+    </div>
   );
 }
 
@@ -128,7 +118,7 @@ function KitImage({ image }: { image: Resource["image"] }) {
           top: `${(-top / h) * 100}%`,
         }}
       >
-        {/* Multiply blends a file with a white background into the page. The wave would show through the
+        {/* Multiply blends a file with a white background into the page. The green would tint the
             product too, so the product's outline is filled with the page's colour behind it. */}
         {image.outline && (
           <div
@@ -159,7 +149,7 @@ function KitImage({ image }: { image: Resource["image"] }) {
 }
 
 // One kit on /resources: the product in one half and the text in the other, straight on the page's own
-// background, with the green wave behind the image. Sides alternate from lg; below that the image is on top.
+// background, with a soft green area behind the image. Sides alternate from lg; below that the image is on top.
 export default function KitSection({
   kit,
   imageLeft,
@@ -185,24 +175,24 @@ export default function KitSection({
       id={kit.slug}
       className="group/kit relative grid scroll-mt-16 overflow-x-clip grid-cols-1 gap-y-8 py-8 first:pt-16 last:pb-16 lg:scroll-mt-4 lg:grid-cols-2 lg:py-20 lg:first:pt-20 lg:last:pb-20"
     >
-      <Wave id={`${kit.slug}-wave`} imageLeft={imageLeft} />
+      <SoftArea id={`${kit.slug}-soft`} imageLeft={imageLeft} />
       <div
         className={`relative flex items-center justify-center px-10 pb-14 md:pb-20 lg:pb-0 ${
           imageLeft ? "lg:pr-[24%]" : "lg:order-2 lg:pl-[24%]"
         }`}
       >
-        {/* Below lg: a mint area behind the image instead, fading in at the top and curved at the bottom. */}
+        {/* Below lg: a mint area behind the image instead, fading in at the top, with a soft curve at the bottom. */}
         <svg
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute -top-8 left-0 h-[calc(100%_+_32px)] w-full lg:hidden"
+          className="pointer-events-none absolute -top-8 left-0 h-[calc(100%_+_32px)] w-full overflow-visible blur-[8px] lg:hidden"
           aria-hidden="true"
         >
           <linearGradient id={`${kit.slug}-area`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#21D199" stopOpacity="0" />
-            <stop offset="0.55" stopColor="#21D199" stopOpacity="0.14" />
+            <stop offset="0" stopColor="#FFFDFA" />
+            <stop offset="0.55" stopColor="#E0F7EC" />
           </linearGradient>
-          <path d="M0 0H100V86C70 104.7 30 104.7 0 86Z" fill={`url(#${kit.slug}-area)`} />
+          <path d="M-10 0H110V80C70 103 30 103 -10 80Z" fill={`url(#${kit.slug}-area)`} />
         </svg>
         <div className="relative w-full max-w-[560px]">
           {/* On site (First CV Workshop, Money Masters): the image is a link too. The button is the same
@@ -225,9 +215,10 @@ export default function KitSection({
         <p className={`w-fit rounded-full bg-accent/[0.12] px-4 py-1.5 text-[12px] font-medium uppercase leading-[1.5] tracking-[0.18em] ${DARK_GREEN}`}>
           {kit.type}
         </p>
-        <h2 className="mt-5 text-balance text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-ink md:text-[44px] xl:text-[52px]">
-          {titleStart}
-          <span className={DARK_GREEN}>{kit.titleEnd}</span>
+        <h2 className="mt-5 text-balance text-[32px] font-light leading-[1.15] tracking-[-0.01em] text-ink md:text-[52px]">
+          {/* If it needs two lines, it breaks before the accent. */}
+          <span className="inline-block">{titleStart.trim()}</span>{" "}
+          <em className="inline-block text-accent">{kit.titleEnd}</em>
         </h2>
         {kit.description && <p className="mt-5 text-[16px] leading-[1.65] text-ink/75">{kit.description}</p>}
 

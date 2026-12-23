@@ -108,8 +108,7 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      {/* The kits, on the page's own background, with the image side alternating on desktop. No margins
-          between them: one wave runs down behind all three (see KitSection). */}
+      {/* The kits, on the page's own background, with the image side alternating on desktop. */}
       <div>
         {RESOURCES.map((kit, i) => (
           <KitSection
