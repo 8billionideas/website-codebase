@@ -110,7 +110,7 @@ function KitImage({ image }: { image: Resource["image"] }) {
 }
 
 // One kit on /resources: the product in one half and the text in the other, straight on the page's own
-// background. Sides alternate from lg; below that the image is on top.
+// background, with a mint wave between them. Sides alternate from lg; below that the image is on top.
 export default function KitSection({
   kit,
   imageLeft,
@@ -131,11 +131,34 @@ export default function KitSection({
 
   return (
     // id: the footer's resource links jump here (scroll-mt clears the sticky nav).
-    <article id={kit.slug} className="grid scroll-mt-24 grid-cols-1 gap-y-10 lg:grid-cols-2">
+    <article id={kit.slug} className="grid scroll-mt-24 grid-cols-1 gap-y-8 lg:grid-cols-2">
       <div
-        className={`flex items-center justify-center px-10 lg:px-[calc(20px_+_12%)] ${imageLeft ? "" : "lg:order-2"}`}
+        className={`relative flex items-center justify-center px-10 pb-16 md:pb-20 lg:pb-0 ${
+          imageLeft ? "lg:pr-[24%]" : "lg:order-2 lg:pl-[24%]"
+        }`}
       >
-        <div className="w-full max-w-[560px]">
+        {/* The mint wave between the image and the text: under the image below lg, beside it from lg
+            (mirrored when the image is on the right), where it runs on into the gaps between the kits
+            and fades out at both ends, so it never stops in a straight edge. */}
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute bottom-0 left-0 h-12 w-full fill-accent/[0.16] md:h-16 lg:hidden"
+          aria-hidden="true"
+        >
+          <path d="M0 0C28 92 72 92 100 0V28C72 124 28 124 0 28Z" />
+        </svg>
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          className={`pointer-events-none absolute -top-11 hidden h-[calc(100%_+_88px)] w-[24%] fill-accent/[0.16] [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)] lg:block ${
+            imageLeft ? "right-0" : "left-0 -scale-x-100"
+          }`}
+          aria-hidden="true"
+        >
+          <path d="M34 0C-6 24-8 52 14 72C28 85 52 92 60 100H80C70 91 42 85 28 71C8 50 14 24 58 0Z" />
+        </svg>
+        <div className="relative w-full max-w-[560px]">
           {/* On site (First CV Workshop, Money Masters): the image is a link too. The button is the same
               link, so the keyboard skips this one. */}
           {internal ? (
