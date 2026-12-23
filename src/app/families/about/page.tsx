@@ -23,8 +23,7 @@ export const metadata: Metadata = {
 // bottom: 01 the hero, 02 our story (light tint, with the two approved figures), 03 our mission (the same
 // band as /about), 04 what we believe (three cards), 05 what we do (light tint, three cards), 06 the people
 // behind it (hidden while SHOW_FAMILIES_TEAM is false), 07 what happens when you get in touch (three steps)
-// and 08 the closing band, as on the product pages. Its image slots (aboutImages in src/content/families.ts)
-// show labelled placeholders until photos are confirmed.
+// and 08 the closing band, as on the product pages. Its photos are aboutImages in src/content/families.ts.
 export default function ParentsAboutPage() {
   const { hero, story, beliefs, whatWeDo, team, steps } = parentsAboutPage;
   return (

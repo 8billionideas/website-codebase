@@ -737,59 +737,63 @@ export const parentsOnlineAcademyPage = {
 // "The people behind it" on /families/about: hidden until there's an approved note and photo.
 export const SHOW_FAMILIES_TEAM = false;
 
-// /families/about's image slots (ParentImageSlot), placeholders until photos are confirmed (Cam, December
-// 2026). To add a photo: put a WebP in public/images/families/about/, set src to its path (e.g.
-// "/images/families/about/hero.webp") and rewrite alt to describe that photo. label is the placeholder's
-// text; position is the crop (CSS object-position). No photos of real children without confirmed consent.
-export type ParentImage = { src: string | null; alt: string; label: string; position: string };
+// /families/about's photos (ParentImageSlot; Cam's final set, December 2026), WebP in
+// public/images/families/about/. ALT-about-learning-workshop-day.webp there is a spare for the learning
+// card. src null shows a placeholder with the label instead; position is the crop (CSS object-position).
+// No photos of real children without confirmed consent: awaitingConsent true keeps the placeholder on the page
+// (and the photo's file out of git) until it's confirmed.
+export type ParentImage = { src: string | null; alt: string; label: string; position: string; awaitingConsent?: boolean };
 
 export const aboutImages = {
   // 1600 × 1200 (4:3)
   hero: {
-    src: null,
-    alt: "Placeholder alt text, for example: a parent and child learning together at a table",
+    // Waiting for consent (Cam, December 2026). The file is on Cam's computer only, listed in
+    // .git/info/exclude. Once consent is confirmed: add the file with "git add -f", then remove awaitingConsent.
+    awaitingConsent: true,
+    src: "/images/families/about/about-hero-students-presenting.webp",
+    alt: "Students presenting an app they designed to their classmates",
     label: "Hero photo – young people learning together / parent and child",
     position: "50% 50%",
   },
   // 1600 × 1200 (4:3)
   story: {
-    src: null,
-    alt: "Placeholder alt text, for example: two of our team leading a workshop in a school hall",
+    src: "/images/families/about/about-story-team-in-school.webp",
+    alt: "Two members of the 8billionideas team at a school event",
     label: "Story photo – early days / team in a school",
-    position: "50% 50%",
+    position: "50% 0%",
   },
   // 2400 × 1050 (16:7); keep faces near the middle
   beliefs: {
-    src: null,
-    alt: "Placeholder alt text, for example: a student presenting a project to a small group",
+    src: "/images/families/about/about-belief-showcase.webp",
+    alt: "A facilitator leading a student showcase in a school theatre",
     label: "Belief photo – student presenting a project",
     position: "50% 50%",
   },
   // 1500 × 1000 (3:2)
   learning: {
-    src: null,
-    alt: "Placeholder alt text, for example: a child building a model from recycled materials",
+    src: "/images/families/about/about-learning-student-paintings.webp",
+    alt: "Six colourful cupcake paintings made by students during a wellbeing day",
     label: "Learning photo – hands-on project",
     position: "50% 50%",
   },
   // 1500 × 1000 (3:2)
   internationalGcse: {
-    src: null,
-    alt: "Placeholder alt text, for example: a student researching a project on a laptop",
+    src: "/images/families/about/about-gcse-classroom.webp",
+    alt: "International GCSE students starting their first Global Skills Projects lesson",
     label: "International GCSE photo – student working on a project",
     position: "50% 50%",
   },
   // 1500 × 1000 (3:2)
   onlineAcademy: {
-    src: null,
-    alt: "Placeholder alt text, for example: a child learning on a laptop at home",
+    src: "/images/families/family-learning-1-home.webp",
+    alt: "A parent and her daughter working through a lesson together at home",
     label: "Online Academy photo – child learning from home",
     position: "50% 50%",
   },
   // 1200 × 1500 (4:5); only shown when SHOW_FAMILIES_TEAM is true
   team: {
-    src: null,
-    alt: "Placeholder alt text, for example: our founder smiling in the office",
+    src: "/images/families/about/about-team-david-presenting.webp",
+    alt: "Our CEO presenting to educators at Global Skills Week in Dubai",
     label: "Founder/team photo",
     position: "50% 50%",
   },

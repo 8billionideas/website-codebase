@@ -327,7 +327,11 @@ test("footer and links: no Minerva or GEC anywhere; no partner pages on the pare
 test("content rules: no partner names, prices, codes, unconfirmed claims or testimonials on /families", () => {
   const banned =
     /minerva|\bmva\b|\bgec\b|typeform|canvas|SIB25|sibling|discount|normally costs|first global|1,000\+|IEPQ|Sarah M|camp|safeguard|24\/7|experienced teachers|\blive (online|sessions?|lessons?|class)/i;
-  assert.doesNotMatch(parentCopy(), banned);
+  // "first global" bans claims to a first global qualification; the /families/about classroom photo's alt text
+  // (Cam, December 2026) is about a class's first lesson, so that one phrase is left out of the check.
+  const classroomAlt = "students starting their first Global Skills Projects lesson";
+  assert.ok(parents.aboutImages.internationalGcse.alt.endsWith(classroomAlt));
+  assert.doesNotMatch(parentCopy().replaceAll(classroomAlt, ""), banned);
   // No prices (currency signs are only checked in the copy: "$" is code in the components). "How much
   // does it cost?" is answered without figures.
   assert.doesNotMatch(parentCopy(), /[£$€]|\d\s?(gbp|usd|aed)|\bper (student|year|month|term)\b|\bfee\b|\bpaid\b/i);
@@ -1070,13 +1074,15 @@ test("/families/about: its own page for parents, interim wording where a fact is
   assert.equal(about.whatWeDo.blocks[1].title, "The OxfordAQA International GCSE Global Skills Projects");
   assert.match(about.whatWeDo.blocks[1].text, /OxfordAQA develops and awards the qualification, and 8billionideas is OxfordAQA’s teaching and learning partner for Global Skills Projects\./);
   assert.deepEqual(about.steps.items.map((step) => step.title), ["Tell us about your child", "We talk you through the options", "We help you choose the right route"]);
-  // The image slots: one config, a labelled placeholder until there's a photo; a photo needs its own alt text.
+  // The photos: one config, all set (Cam's final set, December 2026), each with its own alt text; only the hero is preloaded.
   assert.deepEqual(Object.keys(parents.aboutImages), ["hero", "story", "beliefs", "learning", "internationalGcse", "onlineAcademy", "team"]);
   for (const [key, image] of Object.entries(parents.aboutImages)) {
     assert.ok(image.label && image.alt && image.position, key);
-    if (image.src) assert.ok(exists(`public${image.src}`) && !/^Placeholder/.test(image.alt), `${key}: the file exists and alt describes it`);
+    assert.ok(image.src && !/^Placeholder/.test(image.alt), `${key}: has a photo, and alt describes it`);
+    if (!image.awaitingConsent) assert.ok(exists(`public${image.src}`), `${key}: the file exists`);
   }
   assert.deepEqual(about.whatWeDo.blocks.map((block) => block.image), ["learning", "internationalGcse", "onlineAcademy"].map((key) => parents.aboutImages[key]));
+  assert.equal(code(page).match(/\bpreload\b/g)?.length, 1);
   assert.deepEqual(code(page).match(/aspect-\[\d+\/\d+\]/g), ["aspect-[4/3]", "aspect-[4/3]", "aspect-[16/7]", "aspect-[3/2]", "aspect-[4/5]"]);
   // Hidden, and not indexed, until the copy is confirmed.
   assert.equal(parents.SHOW_FAMILIES_TEAM, false);
