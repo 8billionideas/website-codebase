@@ -2,14 +2,10 @@
 
 import { useState } from "react";
 import { Download } from "lucide-react";
-import Button from "@/components/ui/Button";
+import Button, { DARKER_HOVER } from "@/components/ui/Button";
 import { trackEvent } from "@/lib/analytics";
 import { quoteDocument, quoteFileName, type QuoteBreakdown } from "@/lib/pricing";
 import { ENQUIRY_CONTACTS } from "@/lib/site-config";
-
-// The site's solid green button, but turning a darker green on hover instead of white.
-const HOVER =
-  "not-disabled:hover:border-transparent! not-disabled:hover:bg-[#1CBB89]! not-disabled:hover:shadow-none! not-disabled:active:bg-[#19A97B]!";
 
 async function load(path: string) {
   const response = await fetch(path);
@@ -70,7 +66,7 @@ export default function QuotePdfButton({
       <Button
         onClick={download}
         disabled={!quote.quoteReady}
-        className={`${HOVER} ${className ?? ""}`}
+        className={`${DARKER_HOVER} ${className ?? ""}`}
       >
         <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
         Download your quote (PDF)
