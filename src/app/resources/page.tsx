@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Fragment, type CSSProperties, type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Metadata } from "next";
 import Container from "@/components/layout/Container";
 import DemoTrigger from "@/components/demo/DemoTrigger";
@@ -108,23 +108,17 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      {/* The kits, on the page's own background, with the image side alternating on desktop and a faint
-          line halfway between them. */}
-      <div className="py-16 lg:py-24">
+      {/* The kits, on the page's own background, with the image side alternating on desktop. No margins
+          between them: one wave runs down behind all three (see KitSection). */}
+      <div>
         {RESOURCES.map((kit, i) => (
-          <Fragment key={kit.slug}>
-            {i > 0 && (
-              <Container className="py-[30px] lg:py-11">
-                <div className="h-px bg-ink/[0.08]" aria-hidden="true" />
-              </Container>
-            )}
-            <KitSection
-              kit={kit}
-              imageLeft={i % 2 === 0}
-              requestResource={KIT_REQUESTS[kit.slug]}
-              extraAction={EXTRA_ACTIONS[kit.slug]}
-            />
-          </Fragment>
+          <KitSection
+            key={kit.slug}
+            kit={kit}
+            imageLeft={i % 2 === 0}
+            requestResource={KIT_REQUESTS[kit.slug]}
+            extraAction={EXTRA_ACTIONS[kit.slug]}
+          />
         ))}
       </div>
 

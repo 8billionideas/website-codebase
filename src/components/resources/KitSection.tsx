@@ -50,6 +50,43 @@ function fade(direction: string, start: number, end: number) {
   return `linear-gradient(${direction}, transparent ${stop(start * 0.65)}, black ${stop(start)}, black ${stop(end)}, transparent ${stop(end + (1 - end) * 0.35)})`;
 }
 
+// One kit's stretch of the green wave that runs down the page behind all of them (from lg). It enters at
+// the top edge and leaves at the bottom edge at exactly half the width, heading straight down, so each
+// kit's stretch carries on into the next; in between it swings out behind the image. The kits must stay
+// stacked with no margin between them. The mint area fades out before the joins, where it changes sides,
+// and the wave fades in above the first kit and out below the last.
+function Wave({ id, imageLeft }: { id: string; imageLeft: boolean }) {
+  const x = (n: number) => (imageLeft ? n : 100 - n);
+  const curve = `C50 24 ${x(30)} 26 ${x(30)} 50C${x(30)} 74 50 76 50 100`;
+  // The strokes run on about 2px past both edges and are solid colours, so the stretches overlap
+  // without a hairline (or a darker line) where a kit's height isn't a whole number of pixels.
+  const line = `M50 -0.2V0${curve}V100.2`;
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+      className="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible group-first/kit:[mask-image:linear-gradient(to_bottom,transparent,black_12%)] group-last/kit:[mask-image:linear-gradient(to_top,transparent,black_12%)] lg:block"
+      aria-hidden="true"
+      data-kit-wave
+    >
+      <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0.04" stopColor="#21D199" stopOpacity="0" />
+        <stop offset="0.35" stopColor="#21D199" stopOpacity="0.07" />
+        <stop offset="0.65" stopColor="#21D199" stopOpacity="0.07" />
+        <stop offset="0.96" stopColor="#21D199" stopOpacity="0" />
+      </linearGradient>
+      <path d={`M50 0${curve}H${x(0)}V0Z`} fill={`url(#${id})`} />
+      <path
+        d={line}
+        className="fill-none stroke-[color-mix(in_srgb,var(--color-accent)_20%,var(--color-paper))]"
+        strokeWidth="32"
+        vectorEffect="non-scaling-stroke"
+      />
+      <path d={line} className="fill-none stroke-[#0E7C5A]" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
 function KitImage({ image }: { image: Resource["image"] }) {
   if (!image) {
     return (
@@ -91,7 +128,19 @@ function KitImage({ image }: { image: Resource["image"] }) {
           top: `${(-top / h) * 100}%`,
         }}
       >
-        {/* Multiply blends a file with a white background into the page. */}
+        {/* Multiply blends a file with a white background into the page. The wave would show through the
+            product too, so the product's outline is filled with the page's colour behind it. */}
+        {image.outline && (
+          <div
+            className="absolute inset-0 bg-paper"
+            style={{
+              clipPath: `polygon(${image.outline
+                .map(([px, py]) => `${((px / width) * 100).toFixed(2)}% ${((py / height) * 100).toFixed(2)}%`)
+                .join(", ")})`,
+            }}
+            aria-hidden="true"
+          />
+        )}
         <Image
           src={image.src}
           alt={image.alt}
@@ -110,7 +159,7 @@ function KitImage({ image }: { image: Resource["image"] }) {
 }
 
 // One kit on /resources: the product in one half and the text in the other, straight on the page's own
-// background, with a mint wave between them. Sides alternate from lg; below that the image is on top.
+// background, with the green wave behind the image. Sides alternate from lg; below that the image is on top.
 export default function KitSection({
   kit,
   imageLeft,
@@ -131,32 +180,29 @@ export default function KitSection({
 
   return (
     // id: the footer's resource links jump here (scroll-mt clears the sticky nav).
-    <article id={kit.slug} className="grid scroll-mt-24 grid-cols-1 gap-y-8 lg:grid-cols-2">
+    // overflow-x-clip: a product file's empty margin can reach past the screen on a phone.
+    <article
+      id={kit.slug}
+      className="group/kit relative grid scroll-mt-16 overflow-x-clip grid-cols-1 gap-y-8 py-8 first:pt-16 last:pb-16 lg:scroll-mt-4 lg:grid-cols-2 lg:py-20 lg:first:pt-20 lg:last:pb-20"
+    >
+      <Wave id={`${kit.slug}-wave`} imageLeft={imageLeft} />
       <div
-        className={`relative flex items-center justify-center px-10 pb-16 md:pb-20 lg:pb-0 ${
+        className={`relative flex items-center justify-center px-10 pb-14 md:pb-20 lg:pb-0 ${
           imageLeft ? "lg:pr-[24%]" : "lg:order-2 lg:pl-[24%]"
         }`}
       >
-        {/* The mint wave between the image and the text: under the image below lg, beside it from lg
-            (mirrored when the image is on the right), where it runs on into the gaps between the kits
-            and fades out at both ends, so it never stops in a straight edge. */}
+        {/* Below lg: a mint area behind the image instead, fading in at the top and curved at the bottom. */}
         <svg
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute bottom-0 left-0 h-12 w-full fill-accent/[0.16] md:h-16 lg:hidden"
+          className="pointer-events-none absolute -top-8 left-0 h-[calc(100%_+_32px)] w-full lg:hidden"
           aria-hidden="true"
         >
-          <path d="M0 0C28 92 72 92 100 0V28C72 124 28 124 0 28Z" />
-        </svg>
-        <svg
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          className={`pointer-events-none absolute -top-11 hidden h-[calc(100%_+_88px)] w-[24%] fill-accent/[0.16] [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)] lg:block ${
-            imageLeft ? "right-0" : "left-0 -scale-x-100"
-          }`}
-          aria-hidden="true"
-        >
-          <path d="M34 0C-6 24-8 52 14 72C28 85 52 92 60 100H80C70 91 42 85 28 71C8 50 14 24 58 0Z" />
+          <linearGradient id={`${kit.slug}-area`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#21D199" stopOpacity="0" />
+            <stop offset="0.55" stopColor="#21D199" stopOpacity="0.14" />
+          </linearGradient>
+          <path d="M0 0H100V86C70 104.7 30 104.7 0 86Z" fill={`url(#${kit.slug}-area)`} />
         </svg>
         <div className="relative w-full max-w-[560px]">
           {/* On site (First CV Workshop, Money Masters): the image is a link too. The button is the same
@@ -172,7 +218,7 @@ export default function KitSection({
       </div>
 
       <div
-        className={`flex flex-col justify-center px-6 md:px-12 ${
+        className={`relative flex flex-col justify-center px-6 md:px-12 ${
           imageLeft ? `lg:pl-8 ${INSET_RIGHT}` : `lg:pr-8 ${INSET_LEFT}`
         }`}
       >
