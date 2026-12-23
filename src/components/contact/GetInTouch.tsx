@@ -8,8 +8,9 @@ const BENEFITS: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Globe, title: "Global expertise", text: "Support for schools worldwide." },
 ];
 
-// The accent green, darkened to meet WCAG AA as small text on paper (as on /gec-academy).
-const EYEBROW_GREEN = "text-[#0E7C5A]";
+// The accent green, darkened to meet WCAG AA as text and line icons on paper and mint (as on
+// /resources).
+const DARK_GREEN = "text-[#0E7C5A]";
 
 // /contact's opening section while FORMS_ENABLED (src/lib/site-config.ts) is false: the student photo,
 // the page heading, three benefits and the email card. Below lg everything stacks (photo, heading,
@@ -24,7 +25,7 @@ export default function GetInTouch() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 50% 60% at 88% 70%, rgba(104,64,252,0.07) 0%, rgba(104,64,252,0) 100%), radial-gradient(ellipse 40% 45% at 42% 12%, rgba(104,64,252,0.05) 0%, rgba(104,64,252,0) 100%)",
+              "radial-gradient(ellipse 50% 60% at 88% 70%, rgba(33,209,153,0.1) 0%, rgba(33,209,153,0) 100%), radial-gradient(ellipse 40% 45% at 42% 12%, rgba(33,209,153,0.07) 0%, rgba(33,209,153,0) 100%)",
           }}
         />
         <div className="absolute -right-[220px] -top-[300px] h-[620px] w-[620px] rounded-full border-[90px] border-accent/[0.08]" />
@@ -47,7 +48,7 @@ export default function GetInTouch() {
       <div className="px-6 pb-section pt-10 lg:ml-[clamp(300px,27vw,460px)] lg:pl-4 lg:pr-8 lg:py-14 xl:pl-6 xl:pr-12 xl:py-16">
         <div className="mx-auto max-w-[720px] lg:max-w-[1040px]">
           <div className="mx-auto max-w-[680px] text-center">
-            <p className={`flex items-center justify-center gap-3 text-[12px] uppercase tracking-[0.25em] ${EYEBROW_GREEN}`}>
+            <p className={`flex items-center justify-center gap-3 text-[12px] uppercase tracking-[0.25em] ${DARK_GREEN}`}>
               <span className="h-px w-8 bg-accent" aria-hidden="true" />
               CONTACT US
               <span className="h-px w-8 bg-accent" aria-hidden="true" />
@@ -67,8 +68,8 @@ export default function GetInTouch() {
             <ul className="list-none space-y-7 p-0 lg:order-first">
               {BENEFITS.map(({ icon: Icon, title, text }) => (
                 <li key={title} className="flex items-start gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand/[0.09]">
-                    <Icon className="h-[22px] w-[22px] text-brand" strokeWidth={1.5} aria-hidden="true" />
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/[0.12]">
+                    <Icon className={`h-[22px] w-[22px] ${DARK_GREEN}`} strokeWidth={1.5} aria-hidden="true" />
                   </span>
                   <div>
                     <h2 className="text-[17px] font-medium leading-[1.4] text-ink">{title}</h2>
