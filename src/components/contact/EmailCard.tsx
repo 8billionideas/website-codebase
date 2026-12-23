@@ -28,7 +28,7 @@ function formName() {
 function CopiedTip() {
   return (
     <span
-      className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-[12px] font-medium leading-[1.4] text-white"
+      className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0E7C5A] px-3 py-1 text-[12px] font-medium leading-[1.4] text-white"
       aria-hidden="true"
     >
       Copied
@@ -69,8 +69,8 @@ export default function EmailCard() {
       className="@container scroll-mt-24 rounded-3xl border border-ink/10 bg-white p-5 text-ink shadow-[0_8px_24px_rgba(22,33,61,0.08)] sm:p-6 lg:scroll-mt-[26rem]"
     >
       <div className="flex items-center gap-4">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand/[0.09]">
-          <Mail className="h-[22px] w-[22px] text-brand" strokeWidth={1.5} aria-hidden="true" />
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/[0.12]">
+          <Mail className="h-[22px] w-[22px] text-[#0E7C5A]" strokeWidth={1.5} aria-hidden="true" />
         </span>
         <h2 className="text-[26px] font-light leading-[1.2] tracking-[-0.01em] md:text-[30px]">Email us directly</h2>
       </div>
@@ -85,7 +85,7 @@ export default function EmailCard() {
               <Image src={photo} alt="" width={40} height={40} className="h-10 w-10 shrink-0 rounded-full object-cover" />
             ) : (
               <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-[14px] font-medium text-white"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/[0.12] text-[14px] font-medium text-[#0E7C5A]"
                 aria-hidden="true"
               >
                 {initials(name)}
@@ -97,7 +97,7 @@ export default function EmailCard() {
                 ref={(element) => {
                   texts.current[email] = element;
                 }}
-                className="[overflow-wrap:anywhere] text-[12px] leading-[1.6] text-brand @min-[640px]:text-[13px]"
+                className="[overflow-wrap:anywhere] text-[12px] leading-[1.6] text-[#0E7C5A] @min-[640px]:text-[13px]"
               >
                 {email}
               </p>
@@ -106,7 +106,7 @@ export default function EmailCard() {
               type="button"
               onClick={() => copy(email)}
               aria-label={`Copy ${email}`}
-              className="relative flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-ink/50 text-ink transition-colors hover:border-ink hover:bg-ink/[0.05] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand focus-visible:ring-offset-2 lg:@min-[540px]:h-10 lg:@min-[540px]:w-10"
+              className="relative flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#0E7C5A] text-[#0E7C5A] transition-colors hover:bg-accent/[0.12] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#0E7C5A] focus-visible:ring-offset-2 lg:@min-[540px]:h-10 lg:@min-[540px]:w-10"
             >
               {copied === email ? (
                 <Check className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
@@ -126,7 +126,12 @@ export default function EmailCard() {
       </div>
 
       <div className="relative">
-        <Button variant="outline" onClick={() => copy(BOTH)} className="w-full">
+        {/* "!": the green replaces the shared outline button's ink. */}
+        <Button
+          variant="outline"
+          onClick={() => copy(BOTH)}
+          className="w-full border-[#0E7C5A]! text-[#0E7C5A]! hover:bg-accent/[0.12]! focus-visible:ring-[#0E7C5A]!"
+        >
           {copied === BOTH ? (
             <Check className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
           ) : (
@@ -148,7 +153,7 @@ export default function EmailCard() {
       </div>
 
       <p className="mt-5 flex items-center justify-center gap-2 text-[14px] leading-[1.6] text-ink/75">
-        <Clock className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+        <Clock className="h-4 w-4 shrink-0 text-[#0E7C5A]" strokeWidth={1.5} aria-hidden="true" />
         We aim to respond within one working day.
       </p>
       <span role="status" className="sr-only">
