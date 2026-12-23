@@ -4,19 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Button from "@/components/ui/Button";
 import { trackEvent, type EventParams } from "@/lib/analytics";
+import { copyText } from "@/lib/copy-text";
 import type { EmailContact } from "@/lib/site-config";
-
-// Without the Clipboard API (older browsers, or permission refused): select the address on the page,
-// so it can be copied by hand, and try the browser's own copy command.
-function selectAndCopy(element: HTMLElement | null) {
-  const selection = window.getSelection();
-  if (!element || !selection) return false;
-  const range = document.createRange();
-  range.selectNodeContents(element);
-  selection.removeAllRanges();
-  selection.addRange(range);
-  return document.execCommand("copy");
-}
 
 // Who to email: each person's name and address as text with a Copy button. Never a mailto link,
 // which opens the computer's email app.
@@ -39,12 +28,7 @@ export default function ContactRows({
 
   async function copy(email: string) {
     trackEvent("copy_email", { ...eventParams, contact: email.split("@")[0], page });
-    let ok = true;
-    try {
-      await navigator.clipboard.writeText(email);
-    } catch {
-      ok = selectAndCopy(addresses.current[email]);
-    }
+    const ok = await copyText(email, addresses.current[email]);
     setCopied(ok ? email : null);
     setStatus(ok ? `${email} copied` : `${email} selected`);
     clearTimeout(timer.current);
