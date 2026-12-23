@@ -11,7 +11,7 @@ import Link from "next/link";
 import { MONEY_MASTERS_IMAGE, SHOW_MONEY_MASTERS, moneyMastersResource } from "@/content/money-masters";
 import MoneyMastersRequestTrigger from "@/components/money-masters/MoneyMastersRequest";
 import KitDownloadTrigger from "@/components/resources/KitDownload";
-import KitRequest from "@/components/resources/KitRequest";
+import KitRequestPanel from "@/components/resources/KitRequestPanel";
 import { FORMS_ENABLED } from "@/lib/site-config";
 import { CV_WORKSHOP_IMAGE, cvWorkshopResource } from "@/content/cv-workshop";
 
@@ -229,7 +229,7 @@ function KitRow({ kit, index }: { kit: Resource; index: number }) {
           {/* The kits' button opens the download pop-up (the HubSpot resources form); the others link. */}
           {KIT_REQUESTS[kit.slug] ? (
             <>
-              <KitRequest kitName={kit.title} resource={KIT_REQUESTS[kit.slug]} />
+              <KitRequestPanel kitName={kit.title} resource={KIT_REQUESTS[kit.slug]} />
               {/* The First CV Workshop has its own page. */}
               {isInternal(kit.url) && (
                 <Link

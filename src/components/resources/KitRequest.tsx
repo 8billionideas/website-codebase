@@ -1,8 +1,8 @@
 import ContactRows from "@/components/enquiry/ContactRows";
 import { KIT_CONTACTS } from "@/lib/site-config";
 
-// A free kit's request block, in place of its download form while FORMS_ENABLED
-// (src/lib/site-config.ts) is false.
+// The First CV Workshop's request block on /cv-workshop, in place of its download form while
+// FORMS_ENABLED (src/lib/site-config.ts) is false. /resources has KitRequestPanel.
 export default function KitRequest({
   kitName,
   resource,
