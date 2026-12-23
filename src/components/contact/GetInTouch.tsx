@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Globe, Handshake, MessageCircle, type LucideIcon } from "lucide-react";
 import EmailCard from "@/components/contact/EmailCard";
 
@@ -14,7 +13,7 @@ const DARK_GREEN = "text-[#0E7C5A]";
 
 // /contact's opening section while FORMS_ENABLED (src/lib/site-config.ts) is false: the student photo,
 // the page heading, three benefits and the email card. Below lg everything stacks (photo, heading,
-// card, benefits); from lg the photo fills the left edge at the section's full height. Not from md:
+// card, benefits), without the photo on phones; from lg the photo fills the left edge at the section's full height. Not from md:
 // the section is so tall there that a side photo would crop the student's face.
 export default function GetInTouch() {
   return (
@@ -33,19 +32,21 @@ export default function GetInTouch() {
       </div>
 
       {/* The photo is only 392px wide, so it is served as it is. Its right edge fades from beyond her
-          face, which stays inside the crop at every width. */}
-      <div className="relative mx-6 mt-6 aspect-[4/3] max-w-[520px] overflow-hidden rounded-2xl min-[569px]:mx-auto lg:absolute lg:inset-y-0 lg:left-0 lg:m-0 lg:aspect-auto lg:w-[clamp(300px,27vw,460px)] lg:max-w-none lg:rounded-none lg:[mask-image:linear-gradient(to_right,black_80%,transparent_100%)]">
-        <Image
-          src="/images/contact/contact-hero-student.webp"
-          alt="A smiling student working on a laptop in class"
-          fill
-          preload
-          unoptimized
-          className="object-cover object-[0%_48%] lg:object-[0%_40%]"
-        />
+          face, which stays inside the crop at every width. Phones (768px and below) don't show it or
+          download it: the blank src is all they load. */}
+      <div className="relative mx-auto mt-6 aspect-[4/3] max-w-[520px] overflow-hidden rounded-2xl max-[769px]:hidden lg:absolute lg:inset-y-0 lg:left-0 lg:m-0 lg:aspect-auto lg:w-[clamp(300px,27vw,460px)] lg:max-w-none lg:rounded-none lg:[mask-image:linear-gradient(to_right,black_80%,transparent_100%)]">
+        <picture>
+          <source media="(min-width: 769px)" srcSet="/images/contact/contact-hero-student.webp" />
+          <img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="A smiling student working on a laptop in class"
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover object-[0%_48%] lg:object-[0%_40%]"
+          />
+        </picture>
       </div>
 
-      <div className="px-6 pb-section pt-10 lg:ml-[clamp(300px,27vw,460px)] lg:pl-4 lg:pr-8 lg:py-14 xl:pl-6 xl:pr-12 xl:py-16">
+      <div className="px-6 pb-section pt-10 max-[769px]:pt-section lg:ml-[clamp(300px,27vw,460px)] lg:pl-4 lg:pr-8 lg:py-14 xl:pl-6 xl:pr-12 xl:py-16">
         <div className="mx-auto max-w-[720px] lg:max-w-[1040px]">
           <div className="mx-auto max-w-[680px] text-center">
             <p className={`flex items-center justify-center gap-3 text-[12px] uppercase tracking-[0.25em] ${DARK_GREEN}`}>
