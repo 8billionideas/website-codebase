@@ -8,10 +8,12 @@ export const FORMS_ENABLED: boolean = false;
 export interface EmailContact {
   name: string;
   email: string;
+  // Shown on /contact, e.g. "/images/contact/james-shave.webp" (square). null shows the initials.
+  photo: string | null;
 }
 
-const JAMES: EmailContact = { name: "James Shave", email: "james@8billionideas.com" };
-const CAM: EmailContact = { name: "Cam Harris", email: "cam@8billionideas.com" };
+const JAMES: EmailContact = { name: "James Shave", email: "james@8billionideas.com", photo: null };
+const CAM: EmailContact = { name: "Cam Harris", email: "cam@8billionideas.com", photo: null };
 
 // Who gets the enquiries (demo, contact, quote and the other enquiry forms); also on the quote PDF.
 export const ENQUIRY_CONTACTS: EmailContact[] = [JAMES, CAM];
@@ -28,7 +30,7 @@ export const ENQUIRY_FORM_NAMES = {
 } as const;
 export type EnquiryTopic = keyof typeof ENQUIRY_FORM_NAMES;
 
-// The contact card on /contact, with the topic for its GA events (read by ContactCard).
+// The contact card on /contact, with the topic for its GA events (read by EmailCard).
 export const contactHref = (topic: EnquiryTopic) => `/contact?topic=${topic}#contact`;
 
 // Site-wide contact details and links (used by the footer). null hides an item.

@@ -61,7 +61,7 @@ export function createQuotePdf({
   assets,
 }: {
   quote: QuoteDocument;
-  contacts: EmailContact[];
+  contacts: Pick<EmailContact, "name" | "email">[];
   date: Date;
   assets: QuotePdfAssets;
 }): jsPDF {
