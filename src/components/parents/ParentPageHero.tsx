@@ -10,11 +10,11 @@ import type { ParentHeroImage } from "@/content/families";
 // as on the rest of the site – with an "Enquire now" button unless it's turned off or replaced by a primary
 // link (/families: "Explore learning options", an in-page jump), and an optional outline button beside it
 // (a link or an in-page jump).
-// With an image (/families, /families/international-gcse and /families/online-academy), from 1024px the photo fills the right 70% (62% up to 1279px) of a taller hero behind the text
-// (it fades to white on its left, multiplied into the paper, and a mask fades its left edge in so there's
-// no seam – the text sits on the faded side with no overlay; anchored right, so the desk's bottle and
-// books fall in the faded part); below 1024px it's a band under the text, cropped to the student. Each
-// image brings its own crops (object-position) for the band and the background. An illustration (image.graphic,
+// With a photo (/families), the text never sits on it (Cam, December 2026; as on /pricing and
+// /case-studies): from 1280px it fills the right of a taller hero, starting past the text's 540px column,
+// its left edge fading into the paper (multiplied, so there's no seam); below 1280px it's a band under the
+// text, cropped to the student. Each image brings its own crops (object-position) for the band and the
+// background. An illustration (image.graphic,
 // the Online Academy's eight icons) is shown whole instead – see below. image={null} gives the same
 // 640px hero with nothing on the right. aside (/families/about) puts a block of its own, such as an image
 // slot, beside the text from 1024px and below it on smaller screens.
@@ -94,9 +94,13 @@ export default function ParentPageHero({
   return (
     <section className="relative isolate overflow-hidden bg-paper">
       <Container
-        className={`relative z-10 pt-section lg:flex lg:min-h-[640px] lg:items-center lg:py-20 ${image ? "pb-8" : "pb-content"}`}
+        className={`relative z-10 pt-section ${
+          image && !image.graphic
+            ? "pb-10 xl:flex xl:min-h-[640px] xl:items-center xl:py-20"
+            : `lg:flex lg:min-h-[640px] lg:items-center lg:py-20 ${image ? "pb-8" : "pb-content"}`
+        }`}
       >
-        <div className="lg:max-w-[540px]">{content}</div>
+        <div className={image && !image.graphic ? "max-w-[640px] xl:max-w-[540px]" : "lg:max-w-[540px]"}>{content}</div>
       </Container>
       {image?.graphic ? (
         // An illustration (the Online Academy): shown whole on the right from 1024px, as tall as the hero
@@ -146,15 +150,15 @@ export default function ParentPageHero({
         </div>
       ) : (
         image && (
-          <div className="relative h-[300px] sm:h-[380px] md:h-[460px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[62%] xl:w-[70%] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]">
+          <div className="relative h-[300px] sm:h-[380px] md:h-[460px] xl:absolute xl:inset-y-0 xl:right-0 xl:left-[calc(50%+24px)] xl:h-auto xl:[mask-image:linear-gradient(to_right,transparent,black_25%)]">
             <Image
               src={image.src}
               alt={image.alt}
               fill
               preload
-              sizes="(min-width: 1280px) 70vw, (min-width: 1024px) 62vw, 100vw"
+              sizes="(min-width: 1280px) 75vw, 100vw"
               style={{ "--band": image.position.band, "--background": image.position.background } as CSSProperties}
-              className="object-cover object-(--band) mix-blend-multiply lg:object-(--background)"
+              className="object-cover object-(--band) mix-blend-multiply xl:object-(--background)"
             />
           </div>
         )

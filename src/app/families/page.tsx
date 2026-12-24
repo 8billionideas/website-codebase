@@ -9,7 +9,7 @@ import ParentSchoolsBand from "@/components/parents/ParentSchoolsBand";
 import OxfordAqaLogo from "@/components/shared/OxfordAqaLogo";
 import ParentLearningAreas from "@/components/parents/ParentLearningAreas";
 import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
-import { parentsHome } from "@/content/families";
+import { SHOW_FAMILIES_SCHOOL_LOGOS, parentsHome } from "@/content/families";
 import { aboutMission } from "@/content/about";
 
 // The mission's final phrase ("to change the world"), italic here; the full stop stays upright.
@@ -110,9 +110,9 @@ export default function ParentsPage() {
           count-up was removed, Cam, December 2026), each with its line underneath, then
           OxfordAQA set apart after a thin vertical divider – the white OxfordAQA logo, the statement and its
           line. Three columns from 1024px; below that the figures sit side by side (stacked below 640px)
-          and OxfordAQA goes under them after a thin horizontal divider. 48px at the foot, where the
-          partner-schools band's white panel rises into it. */}
-      <section className="bg-ink pt-section-tight pb-12">
+          and OxfordAQA goes under them after a thin horizontal divider. 48px at the foot when the
+          partner-schools band's white panel rises into it, the usual spacing when the band is hidden. */}
+      <section className={`bg-ink pt-section-tight ${SHOW_FAMILIES_SCHOOL_LOGOS ? "pb-12" : "pb-section-tight"}`}>
         <Container>
           <ParentSectionHeading
             eyebrow={whyUs.eyebrow}
@@ -146,8 +146,8 @@ export default function ParentsPage() {
         </Container>
       </section>
       {/* The partner-schools band: a white panel with a diagonal top edge that drops down to show every
-          logo (ParentSchoolsBand). */}
-      <ParentSchoolsBand />
+          logo (ParentSchoolsBand). Hidden while SHOW_FAMILIES_SCHOOL_LOGOS is false. */}
+      {SHOW_FAMILIES_SCHOOL_LOGOS && <ParentSchoolsBand />}
 
       {/* 07 FAQs */}
       <Faq headline={faq.heading} faqs={faq.items} tone="surface" spacing="tight" rows="soft" />

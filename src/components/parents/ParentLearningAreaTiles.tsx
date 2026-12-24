@@ -8,7 +8,7 @@ import { parentLearningAreas } from "@/content/families";
 const ICONS: Record<string, LucideIcon> = { Activity, Briefcase, Coins, Cpu, Heart, Leaf, Lightbulb, Users };
 
 // /families/online-academy: the eight learning areas as compact tiles (four across from 768px, two
-// below). Choosing a tile (click, Enter or Space) outlines and tints it and opens its panel directly
+// below; below 1024px the icon sits above the name, so "Entrepreneurship" fits on one line). Choosing a tile (click, Enter or Space) outlines and tints it and opens its panel directly
 // below the grid: the area's name, what your child does and the skills it builds most. Arrow keys move
 // between tiles (up and down by a row); the first is selected to start.
 export default function ParentLearningAreaTiles() {
@@ -53,7 +53,7 @@ export default function ParentLearningAreaTiles() {
               tabIndex={i === focused ? 0 : -1}
               onFocus={() => setFocused(i)}
               onClick={() => setSelected(i)}
-              className={`flex min-h-16 cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-left text-[15px] leading-[1.3] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper md:text-[16px] ${
+              className={`flex min-h-16 cursor-pointer flex-col items-start gap-2 rounded-xl border px-3 py-3 text-left text-[clamp(12px,3.75vw,15px)] leading-[1.3] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper lg:flex-row lg:px-4 lg:text-[16px] lg:items-center lg:gap-3 ${
                 active ? "border-accent bg-accent/[0.08] font-medium text-ink" : "border-ink/10 bg-white text-ink hover:border-accent/50"
               }`}
             >

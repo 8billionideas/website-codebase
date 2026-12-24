@@ -185,6 +185,9 @@ export const parentLearningAreas = {
   ],
 };
 
+// The partner-schools logo band on /families (ParentSchoolsBand). false: not on the page at all.
+export const SHOW_FAMILIES_SCHOOL_LOGOS: boolean = false;
+
 // /families, top to bottom (rebuilt December 2026): hero, a different approach to learning (our mission),
 // learning that works for your family, the two learning options, the eight learning areas, why families
 // choose 8billionideas, FAQs and the closing call to action. DRAFT – to be signed off (Cam's wording,
@@ -204,7 +207,7 @@ export const parentsHome = {
     image: {
       src: "/images/parents/parents-hero.webp",
       alt: "A student smiling while learning on a laptop at home, with a model wind turbine and notebooks on the desk.",
-      // Crops (CSS object-position): the band below the text under 1024px, and the background from 1024px.
+      // Crops (CSS object-position): the band below the text under 1280px, and beside the text from 1280px.
       position: { band: "74% 35%", background: "100% 55%" },
     },
   },
@@ -316,7 +319,8 @@ export const parentsHome = {
     ],
     partner: { title: "OxfordAQA’s teaching and learning partner", text: "for Global Skills Projects" },
     // The partner-schools band under the section (Cam, December 2026): a white panel that drops down to
-    // show every logo. The image is Cam's (school-logos-no-gems.webp, no GEMS schools).
+    // show every logo. Hidden while SHOW_FAMILIES_SCHOOL_LOGOS is false: the image still includes two GEMS
+    // crests ("JPS" and "JC"), which must come out before it's shown again.
     // LOGO PERMISSIONS TO BE CONFIRMED BEFORE LAUNCH (CLAUDE.md: logos need permission; Harrow is an open
     // item). Swap the path, size and alt text here to change it.
     schools: {

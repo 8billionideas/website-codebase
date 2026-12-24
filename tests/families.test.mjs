@@ -426,7 +426,10 @@ test("parent pages are their own: set images only (the /families and GCSE heroes
     assert.match(band, pattern);
   }
   sectionOrder("src/app/families/page.tsx", ["whyUs.stats", "<ParentSchoolsBand />", "<Faq"]);
-  assert.match(read("src/app/families/page.tsx"), /<section className="bg-ink pt-section-tight pb-12">/);
+  // Hidden until the GEMS crests are out of the image and the logo permissions are confirmed (December 2026).
+  assert.equal(parents.SHOW_FAMILIES_SCHOOL_LOGOS, false);
+  assert.match(read("src/app/families/page.tsx"), /\{SHOW_FAMILIES_SCHOOL_LOGOS && <ParentSchoolsBand \/>\}/);
+  assert.match(read("src/app/families/page.tsx"), /bg-ink pt-section-tight \$\{SHOW_FAMILIES_SCHOOL_LOGOS \? "pb-12" : "pb-section-tight"\}/);
   // The /families and /families/international-gcse heroes' background images, their paths, alt text and
   // crops in families.ts; the Online Academy hero has its illustration (decorative, alt "").
   const heroImages = [
