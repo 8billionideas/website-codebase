@@ -11,12 +11,9 @@ import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
 import ParentSteps from "@/components/parents/ParentSteps";
 import ParentTimeline from "@/components/parents/ParentTimeline";
 import { parentsOnlineAcademyPage } from "@/content/families";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: parentsOnlineAcademyPage.metaTitle,
-  description: parentsOnlineAcademyPage.metaDescription,
-  alternates: { canonical: "/families/online-academy" },
-};
+export const metadata: Metadata = pageMetadata("/families/online-academy");
 
 // /families/online-academy: the hero (full height, a violet shape until it has a photo), who it's for (the
 // "Why it matters" layout with a "Which sounds most like you?" picker, ParentWhoFor), how learning works

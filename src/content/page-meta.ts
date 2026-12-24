@@ -105,6 +105,38 @@ export const PAGE_META = {
     title: "Money Masters | 8billionideas",
     description: "How to play Money Masters, the card game by Zoud and 8billionideas that teaches good money habits.",
   },
+  // The families side, written for parents (docs/voice-guide.md, part B).
+  "/families": {
+    title: "Learning that prepares your child for life | 8billionideas",
+    description:
+      "Flexible learning for ages 5 to 18, including the OxfordAQA International GCSE Global Skills Projects. Tell us about your child and we’ll help you choose.",
+  },
+  "/families/international-gcse": {
+    title: "An International GCSE from home | 8billionideas",
+    description:
+      "Your child can earn the OxfordAQA International GCSE Global Skills Projects through two projects, not exams – even if their school doesn’t offer it.",
+  },
+  "/families/online-academy": {
+    title: "Online learning that fits around your family | 8billionideas",
+    description:
+      "Online learning from home that helps your child build confidence, creativity and real-world skills – wherever you live.",
+  },
+  "/families/about": {
+    title: "About us | 8billionideas for families",
+    description:
+      "Who we are, how 8billionideas started and what we believe about preparing your child for life – and what happens when you get in touch.",
+  },
+  "/families/contact": {
+    title: "Talk to us about your child’s learning | 8billionideas",
+    description:
+      "Tell us a little about your child and where you’re based. We’ll arrange a call to talk through the options and recommend the right route.",
+  },
+  // Hidden (the families 404) while SHOW_PARENT_CAMPS is false.
+  "/families/camps": {
+    title: "Holiday camps for ages 5–11 | 8billionideas",
+    description:
+      "Hands-on holiday camps for children aged 5–11, where they invent, design, build and present – building creativity, confidence and real-world skills.",
+  },
 } as const satisfies Record<string, PageMeta>;
 
 export type PagePath = keyof typeof PAGE_META;
@@ -114,10 +146,30 @@ export const NOT_FOUND_META: PageMeta = {
   description: "Sorry, we can’t find that page. Here are some good places to start instead.",
 };
 
-// The branded sharing image (logo and tagline on navy), used by every page. 1200 × 630.
-export const SHARE_IMAGE = {
+export const FAMILIES_NOT_FOUND_META: PageMeta = {
+  title: "Page not found | 8billionideas for families",
+  description: "Sorry, we can’t find that page. Here are some good places for families to start instead.",
+};
+
+// The branded sharing images, 1200 × 630: the logo and tagline on navy for the schools side, and the
+// /families heading in the families colours for every /families page.
+export interface ShareImage {
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+export const SHARE_IMAGE: ShareImage = {
   url: "/images/share/8billionideas-share.png",
   width: 1200,
   height: 630,
   alt: "8billionideas – we give every student on the planet the skills, belief and values to change the world",
+};
+
+export const FAMILIES_SHARE_IMAGE: ShareImage = {
+  url: "/images/share/8billionideas-families-share.png",
+  width: 1200,
+  height: 630,
+  alt: "8billionideas for families – an education that prepares your child for life",
 };

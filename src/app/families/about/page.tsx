@@ -9,14 +9,13 @@ import ParentPageHero from "@/components/parents/ParentPageHero";
 import ParentSectionHeading from "@/components/parents/ParentSectionHeading";
 import ParentSteps from "@/components/parents/ParentSteps";
 import { aboutImages, parentsAboutPage, SHOW_FAMILIES_TEAM } from "@/content/families";
+import { pageMetadata } from "@/lib/page-metadata";
 
 // Not indexed while the page has interim wording (the TO CONFIRM comments in parentsAboutPage). Once it's
-// settled: remove robots, and add the page to src/app/sitemap.ts.
+// settled: use pageMetadata("/families/about") on its own, and add the page to src/app/sitemap.ts.
 export const metadata: Metadata = {
-  title: parentsAboutPage.metaTitle,
-  description: parentsAboutPage.metaDescription,
+  ...pageMetadata("/families/about", { index: false }),
   alternates: { canonical: "/families/about" },
-  robots: { index: false, follow: false },
 };
 
 // /families/about, written for parents (rebuilt December 2026; it used to show /about's content), top to

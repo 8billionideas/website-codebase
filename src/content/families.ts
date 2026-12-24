@@ -320,7 +320,8 @@ export const parentsHome = {
     partner: { title: "OxfordAQA’s teaching and learning partner", text: "for Global Skills Projects" },
     // The partner-schools band under the section (Cam, December 2026): a white panel that drops down to
     // show every logo. Hidden while SHOW_FAMILIES_SCHOOL_LOGOS is false: the image still includes two GEMS
-    // crests ("JPS" and "JC"), which must come out before it's shown again.
+    // crests ("JPS" and "JC"), which must come out before it's shown again. Until then the file is in
+    // assets-private/families/ (not public/, so it has no web address) and src is null, which shows no image.
     // LOGO PERMISSIONS TO BE CONFIRMED BEFORE LAUNCH (CLAUDE.md: logos need permission; Harrow is an open
     // item). Swap the path, size and alt text here to change it.
     schools: {
@@ -328,7 +329,7 @@ export const parentsHome = {
       headingItalic: "worked with",
       caption: "A selection of the more than 350 schools we’ve worked with",
       image: {
-        src: "/images/families/school-logos.webp",
+        src: null as string | null,
         width: 2000,
         height: 1125,
         alt: "Logos of schools that have partnered with 8billionideas",
@@ -375,9 +376,6 @@ export const parentsHome = {
     cta: "Find the right path",
     interest: "not-sure" as ParentInterest,
   },
-  metaTitle: "Learning that prepares your child for life | 8billionideas for families",
-  metaDescription:
-    "8billionideas helps families access the International GCSE Global Skills Projects and flexible online learning from home, through our virtual school partners.",
 };
 
 // /families/international-gcse
@@ -574,9 +572,6 @@ export const parentsGcsePage = {
       { question: "How do we get started?", paragraphs: ["Get in touch and we’ll set up a call to talk you through the next steps."] },
     ],
   },
-  metaTitle: "The International GCSE your child can take from home | 8billionideas",
-  metaDescription:
-    "A skills-based, project-led qualification, developed and awarded by OxfordAQA – and your child’s school doesn’t need to offer it.",
 };
 
 // /families/online-academy
@@ -733,9 +728,6 @@ export const parentsOnlineAcademyPage = {
       { question: "How do we get started?", paragraphs: ["Get in touch and we’ll set up a call to talk you through everything."] },
     ],
   },
-  metaTitle: "Online learning that fits around your family | 8billionideas",
-  metaDescription:
-    "Online learning from home that helps your child build confidence, creativity and real-world skills – wherever you live.",
 };
 
 // "The people behind it" on /families/about: hidden until there's an approved note and photo.
@@ -916,9 +908,6 @@ export const parentsAboutPage = {
       },
     ],
   },
-  metaTitle: "About us | 8billionideas for families",
-  metaDescription:
-    "Who we are, how 8billionideas started and what we believe about preparing young people for life.",
 };
 
 // /families/contact
@@ -943,8 +932,6 @@ export const parentsContactPage = {
     { icon: "Zap", title: "Quick response", text: "Within one working day." },
     { icon: "Globe", title: "Global education", text: "From anywhere in the world." },
   ],
-  metaTitle: "Contact us | 8billionideas for families",
-  metaDescription: "Have a question about our programmes, online learning or anything else? We’re here to help.",
 };
 
 // The enquiry form, off while FAMILIES_ENQUIRY_FORM_ENABLED (src/lib/site-config.ts) is false: in the

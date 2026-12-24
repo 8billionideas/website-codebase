@@ -5,15 +5,12 @@ import FamiliesGetInTouch from "@/components/parents/FamiliesGetInTouch";
 import ParentPageHero from "@/components/parents/ParentPageHero";
 import { parentsContactPage } from "@/content/families";
 import { FAMILIES_ENQUIRY_FORM_ENABLED } from "@/lib/site-config";
+import { pageMetadata } from "@/lib/page-metadata";
 
 // Loaded only when it's shown.
 const ParentEnquiryForm = dynamic(() => import("@/components/parents/ParentEnquiryForm"));
 
-export const metadata: Metadata = {
-  title: parentsContactPage.metaTitle,
-  description: parentsContactPage.metaDescription,
-  alternates: { canonical: "/families/contact" },
-};
+export const metadata: Metadata = pageMetadata("/families/contact");
 
 // /families/contact, where every families enquiry button goes: "Get in touch" with the address to copy.
 // While FAMILIES_ENQUIRY_FORM_ENABLED is true it's the parent enquiry form instead (the same form as the

@@ -28,7 +28,7 @@ test("hero copy, buttons to the themes and the contact section", () => {
   assert.match(page, /<em className="text-accent">\{campsHero\.headingEnd\}<\/em>/);
   assert.match(page, /id="camp-themes"/);
   assert.match(page, /id="camps-contact"/);
-  assert.match(page, /robots: \{ index: false, follow: false \}/);
+  assert.match(page, /pageMetadata\("\/families\/camps", \{ index: false \}\)/);
 });
 
 test("every camp includes", () => {

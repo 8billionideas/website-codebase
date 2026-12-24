@@ -12,12 +12,9 @@ import ParentWhyMatters from "@/components/parents/ParentWhyMatters";
 import { gcse } from "@/content/gcse";
 import { PILLARS, type PillarName } from "@/content/curriculumMapping";
 import { parentsGcsePage } from "@/content/families";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: parentsGcsePage.metaTitle,
-  description: parentsGcsePage.metaDescription,
-  alternates: { canonical: "/families/international-gcse" },
-};
+export const metadata: Metadata = pageMetadata("/families/international-gcse");
 
 // /qualifications' project themes and example research questions (it has no theme descriptions), in
 // its order.

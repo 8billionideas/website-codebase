@@ -115,15 +115,17 @@ export default function ParentSchoolsBand() {
                 {schools.headingStart} <em className="text-accent">{schools.headingItalic}</em>
               </h2>
               <p className="mt-2 mb-7 text-[15px] leading-[1.5] text-ink/70">{schools.caption}</p>
-              <Image
-                src={schools.image.src}
-                width={schools.image.width}
-                height={schools.image.height}
-                alt={schools.image.alt}
-                loading="lazy"
-                sizes="(min-width: 1200px) 1104px, 100vw"
-                className="block h-auto w-full"
-              />
+              {schools.image.src && (
+                <Image
+                  src={schools.image.src}
+                  width={schools.image.width}
+                  height={schools.image.height}
+                  alt={schools.image.alt}
+                  loading="lazy"
+                  sizes="(min-width: 1200px) 1104px, 100vw"
+                  className="block h-auto w-full"
+                />
+              )}
             </div>
           </Container>
           {/* The visible label while collapsed (the panel's accessible name is aria-label). */}

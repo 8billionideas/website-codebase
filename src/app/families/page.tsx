@@ -11,15 +11,12 @@ import ParentLearningAreas from "@/components/parents/ParentLearningAreas";
 import ParentEnquiryBand from "@/components/parents/ParentEnquiryBand";
 import { SHOW_FAMILIES_SCHOOL_LOGOS, parentsHome } from "@/content/families";
 import { aboutMission } from "@/content/about";
+import { pageMetadata } from "@/lib/page-metadata";
 
 // The mission's final phrase ("to change the world"), italic here; the full stop stays upright.
 const missionEnd = aboutMission.headingEnd.replace(/\.$/, "");
 
-export const metadata: Metadata = {
-  title: parentsHome.metaTitle,
-  description: parentsHome.metaDescription,
-  alternates: { canonical: "/families" },
-};
+export const metadata: Metadata = pageMetadata("/families");
 
 // /families, top to bottom (rebuilt December 2026): 01 the hero (its one photo; "Explore learning
 // options" jumps to 04), 02 a different approach to learning (our mission and a short paragraph),

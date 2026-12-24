@@ -7,6 +7,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { registerHooks } from "node:module";
 import * as parents from "../src/content/families.ts";
 import * as nav from "../src/content/nav.ts";
+import { FAMILIES_NOT_FOUND_META, PAGE_META } from "../src/content/page-meta.ts";
 
 // So modules importing "@/…" load here as they do in Next.
 registerHooks({
@@ -67,7 +68,10 @@ const PARENT_COMPONENTS = [
   "src/components/parents/ParentSteps.tsx",
   "src/components/parents/ParentImageSlot.tsx",
 ];
-const parentCopy = () => JSON.stringify(parents) + parents.parentEnquiry.success("Sam");
+// With the pages' titles and descriptions (not the hidden camps page's).
+const familiesMeta = Object.entries(PAGE_META).filter(([path]) => path.startsWith("/families") && path !== "/families/camps");
+const parentCopy = () =>
+  JSON.stringify(parents) + JSON.stringify([familiesMeta.map(([, meta]) => meta), FAMILIES_NOT_FOUND_META]) + parents.parentEnquiry.success("Sam");
 
 test("the map, region pills, region routing and stored region are gone", () => {
   for (const file of [
@@ -272,17 +276,13 @@ test("SEO: the homepage, both pages and contact are indexable with their own tit
   for (const [page, canonical] of Object.entries(canonicals)) {
     const source = read(page);
     assert.doesNotMatch(source, /index: false/, page);
-    assert.match(source, new RegExp(`alternates: \\{ canonical: "${canonical.replace(/\//g, "\\/")}" \\}`), page);
-    assert.match(source, /title: parents\w+\.metaTitle,\s+description: parents\w+\.metaDescription,/, page);
+    assert.ok(source.includes(`export const metadata: Metadata = pageMetadata("${canonical}");`), page);
   }
-  const titles = [parents.parentsHome, parents.parentsGcsePage, parents.parentsOnlineAcademyPage, parents.parentsContactPage, parents.parentsAboutPage].map(
-    (page) => page.metaTitle
-  );
-  assert.equal(new Set(titles).size, 5);
+  assert.equal(familiesMeta.length, 5);
   // /families/about has its own canonical (its own content since December 2026) but stays noindex and out
   // of the sitemap until its copy is confirmed; camps stays hidden and noindex.
   assert.match(read("src/app/families/about/page.tsx"), /alternates: \{ canonical: "\/families\/about" \}/);
-  assert.match(read("src/app/families/camps/page.tsx"), /robots: \{ index: false, follow: false \}/);
+  assert.match(read("src/app/families/camps/page.tsx"), /pageMetadata\("\/families\/camps", \{ index: false \}\)/);
   const sitemap = read("src/app/sitemap.ts");
   for (const path of Object.values(canonicals)) assert.ok(sitemap.includes(`"${path}",`), path);
   assert.doesNotMatch(sitemap, /"\/families\/(about|camps)"/);
@@ -406,9 +406,10 @@ test("parent pages are their own: set images only (the /families and GCSE heroes
   // The partner-schools band under "Why families choose 8billionideas" (December 2026): its logo image,
   // flagged until the schools' permission is confirmed; collapsed it's a button that opens the panel.
   const schools = parents.parentsHome.whyUs.schools;
-  assert.equal(schools.image.src, "/images/families/school-logos.webp");
+  // Out of public/ while it has the GEMS crests, so it can't be opened by its address.
+  assert.equal(schools.image.src, null);
+  assert.ok(!exists("public/images/families/school-logos.webp") && exists("assets-private/families/school-logos.webp"));
   assert.equal(schools.image.alt, "Logos of schools that have partnered with 8billionideas");
-  assert.ok(exists("public" + schools.image.src));
   assert.equal(`${schools.headingStart} ${schools.headingItalic}`, "Schools we’ve worked with");
   assert.equal(schools.caption, "A selection of the more than 350 schools we’ve worked with");
   assert.match(read("src/content/families.ts"), /LOGO PERMISSIONS TO BE CONFIRMED BEFORE LAUNCH/);
@@ -554,8 +555,6 @@ test("eight learning areas: the logo's dots on /families, tiles that open a pane
 test("/families (rebuilt December 2026): hero, approach, for your family, learning options, learning areas, why us, FAQs, closing", () => {
   const { hero, approach, forFamilies, options, learningAreas, whyUs, faq, closing } = parents.parentsHome;
   assert.equal(hero.eyebrow, "FOR FAMILIES");
-  assert.equal(parents.parentsHome.metaTitle, "Learning that prepares your child for life | 8billionideas for families");
-  assert.equal(parents.parentsContactPage.metaTitle, "Contact us | 8billionideas for families");
   // 01 Hero: "for life" in italic, the full stop upright.
   assert.equal(`${hero.headingStart} ${hero.headingItalic}${hero.headingEnd}`, "An education that prepares your child for life.");
   assert.equal(
@@ -1089,7 +1088,7 @@ test("/families/about: its own page for parents, interim wording where a fact is
   assert.deepEqual(code(page).match(/aspect-\[\d+\/\d+\]/g), ["aspect-[4/3]", "aspect-[4/3]", "aspect-[16/7]", "aspect-[3/2]", "aspect-[4/5]"]);
   // Hidden, and not indexed, until the copy is confirmed.
   assert.equal(parents.SHOW_FAMILIES_TEAM, false);
-  assert.match(read(page), /robots: \{ index: false, follow: false \}/);
+  assert.match(read(page), /pageMetadata\("\/families\/about", \{ index: false \}\)/);
 });
 
 test("camps are hidden: out of the parent nav, /families/camps is the 404, the code kept", async () => {
@@ -1177,3 +1176,9 @@ test("Families palette (option A): plum, violet and mint in one theme block; the
   assert.doesNotMatch(pathway, /--dx|--dy|opacity: dot/);
 });
 
+test("unknown /families addresses get the families 404", () => {
+  assert.match(read("src/app/families/[...slug]/page.tsx"), /notFound\(\)/);
+  const links = [...read("src/app/families/not-found.tsx").matchAll(/href: "([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(links.length, 5);
+  for (const href of links) assert.ok(href in PAGE_META && href.startsWith("/families"), href);
+});

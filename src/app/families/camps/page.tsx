@@ -16,15 +16,14 @@ import {
   campWeek,
   type CampIncludeIcon,
 } from "@/content/camps";
+import { familiesNotFoundMetadata, pageMetadata } from "@/lib/page-metadata";
 
 // /families/camps: holiday camps for children aged 5–11 – hero, what every camp includes, the camp
 // themes (cards, not clickable), a typical week, and upcoming camps with the camps team's email. All copy and the image slots are in
 // src/content/camps.ts.
-export const metadata: Metadata = {
-  title: "Camps | 8billionideas",
-  description: campsHero.lead,
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = SHOW_PARENT_CAMPS
+  ? pageMetadata("/families/camps", { index: false })
+  : familiesNotFoundMetadata;
 
 const EYEBROW = "text-[12px] uppercase tracking-[0.25em] text-accent";
 const H2 = "text-balance text-[32px] font-light leading-[1.15] tracking-[-0.01em] text-ink md:text-[52px]";
@@ -39,7 +38,7 @@ const INCLUDE_ICONS: Record<CampIncludeIcon, LucideIcon> = {
 };
 
 export default function CampsPage() {
-  // Hidden (the site's 404) while SHOW_PARENT_CAMPS is false.
+  // Hidden (the families 404) while SHOW_PARENT_CAMPS is false.
   if (!SHOW_PARENT_CAMPS) notFound();
   return (
     <div className="bg-paper">

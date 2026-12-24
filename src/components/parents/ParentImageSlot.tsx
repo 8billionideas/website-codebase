@@ -4,10 +4,10 @@ import { DOTS as LOGO_DOTS } from "@/components/layout/Logo";
 import type { ParentImage } from "@/content/families";
 
 // An image slot with a fixed shape (/families/about; its images are aboutImages in src/content/families.ts).
-// With a src: the photo, cropped to fill the slot (position is its object-position). Without one,
-// or while awaitingConsent is true: a placeholder – a plum-to-violet gradient with the logo's dots, a small image icon and the slot's label.
-// Both fill the same box, so nothing moves when a photo goes in. ratio and any width or rounding come from
-// the caller (rounded-xl matches the /families cards).
+// With a src: the photo, cropped to fill the slot (position is its object-position). Without one, or while
+// awaitingConsent is true: a placeholder – a plum-to-violet gradient with the logo's dots, a small image
+// icon and the slot's label. Both fill the same box, so nothing moves when a photo goes in. ratio and any
+// width or rounding come from the caller (rounded-xl matches the /families cards).
 export default function ParentImageSlot({
   image,
   ratio,
