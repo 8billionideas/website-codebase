@@ -136,7 +136,7 @@ export default function PillarCarousel() {
         <h2 className="mx-auto mt-eyebrow max-w-3xl text-balance text-display text-ink">
           {headingLine1}
           <br />
-          <em className="text-accent">{headingLine2}</em>
+          <em className="text-accent-deep">{headingLine2}</em>
         </h2>
         <p className="mx-auto mt-lead max-w-[760px] text-body-lg text-muted">{withCriticalCurriculum(subheading)}</p>
       </div>
@@ -211,7 +211,7 @@ export default function PillarCarousel() {
         <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-16 md:px-14 lg:pb-12">
           {/* LEFT — text */}
           <div>
-            <p className="text-caption font-normal text-accent">
+            <p className="text-caption font-normal text-accent-deep">
               {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
             </p>
             {/* Long names ("Entrepreneurship") are ~8.4× the font size wide, so

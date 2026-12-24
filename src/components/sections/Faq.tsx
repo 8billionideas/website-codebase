@@ -88,7 +88,7 @@ export default function Faq({
                 : "w-full py-4"
             }`}
           >
-            <span className="text-[15px] font-normal text-ink transition-colors group-hover:text-accent lg:text-[16px]">
+            <span className="text-[15px] font-normal text-ink transition-colors group-hover:text-accent-deep lg:text-[16px]">
               {faq.question}
             </span>
             <Plus

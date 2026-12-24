@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const EYEBROW = "text-[12px] uppercase tracking-[0.25em] text-accent";
+const EYEBROW = "text-[12px] uppercase tracking-[0.25em] text-accent-deep";
 const H2 = "mt-eyebrow text-balance text-[32px] font-light leading-[1.15] tracking-[-0.01em] text-ink md:text-[52px]";
 
 function VideoCard({ video }: { video: MoneyMastersVideo }) {
@@ -129,7 +129,7 @@ export default function MoneyMastersPage() {
           <h2 className={H2}>
             Watch the rules,
             <br />
-            <em className="text-accent">then play</em>
+            <em className="text-accent-deep">then play</em>
           </h2>
           <div className="mt-content grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-8">
             {moneyMastersVideos.map((video) => (

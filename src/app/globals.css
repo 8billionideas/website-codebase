@@ -9,8 +9,9 @@
      Usage rules (see contrast check):
      - accent (green) is the primary/CTA color — used for buttons and other
        filled elements. It is FILL-ONLY:
-         1. Never use accent as standalone text or link color (accent-on-paper
-            and accent-on-surface both fail WCAG AA, ~1.8-1.9:1).
+         1. Never use accent as text on a light background (accent-on-paper
+            and accent-on-surface both fail WCAG AA, ~1.8-1.9:1). Green text there
+            is accent-deep (below); accent text is for ink and navy backgrounds only.
          2. Any solid accent fill must pair with ink text — never white.
             White-on-accent fails WCAG AA (~2:1); ink-on-accent passes (~8:1).
 
@@ -40,6 +41,10 @@
   --color-action-hover: #ffffff;
   --color-on-action-hover: var(--color-ink);
   --color-secondary: var(--color-ink);
+  /* Green TEXT on light backgrounds only (never fills, buttons or shapes): 5.1:1 on paper,
+     at least 4.6:1 on surface and the mint tints. The same colour as accent-strong, so it's violet
+     on the parent side too. */
+  --color-accent-deep: var(--color-accent-strong);
   --color-ink: #16213d;
   --color-paper: #fffdfa;
   --color-surface: #f4f2ef;
@@ -179,6 +184,7 @@ html:has([data-theme="parents"]) .bg-ink .text-accent {
   --color-switch: var(--color-switch);
   --color-switch-hover: var(--color-switch-hover);
   --color-on-switch-hover: var(--color-on-switch-hover);
+  --color-accent-deep: var(--color-accent-deep);
   --color-ink: var(--color-ink);
   --color-paper: var(--color-paper);
   --color-surface: var(--color-surface);

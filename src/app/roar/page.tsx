@@ -4,11 +4,11 @@ import Container from "@/components/layout/Container";
 import Logo from "@/components/layout/Logo";
 import Button from "@/components/ui/Button";
 import CriticalCurriculumName from "@/components/shared/CriticalCurriculumName";
+import RoarVideo from "@/components/roar/RoarVideo";
 import RoarSignUpForm from "@/components/roar/RoarSignUpForm";
 import ContactBlock from "@/components/enquiry/ContactBlock";
 import { FORMS_ENABLED } from "@/lib/site-config";
 import {
-  LIONS_ROAR_URL,
   ROAR_FAQ_URL,
   roar8billionideas,
   roarFaq,
@@ -190,15 +190,7 @@ export default function RoarPage() {
           <p className={`mt-lead ${BODY} text-white/80`}>{roarTestimonials.line}</p>
           <div className="mt-content grid grid-cols-1 gap-6 md:grid-cols-2">
             {roarTestimonials.videos.map((video) => (
-              <iframe
-                key={video.id}
-                src={`https://player.vimeo.com/video/${video.id}?h=${video.hash}&dnt=1`}
-                title={video.title}
-                loading="lazy"
-                allow="fullscreen; picture-in-picture"
-                allowFullScreen
-                className="block aspect-video w-full rounded-xl border-0 bg-black"
-              />
+              <RoarVideo key={video.id} video={video} />
             ))}
           </div>
         </Container>
@@ -221,16 +213,7 @@ export default function RoarPage() {
             </div>
             <p className={`mt-lead ${BODY} text-ink/75`}>{roarLions.body}</p>
             <p className={`mt-4 ${BODY} text-ink/75`}>
-              {roarLions.linkLead}{" "}
-              <a
-                href={LIONS_ROAR_URL}
-                {...NEW_TAB}
-                className="font-medium text-ink underline decoration-ink/30 underline-offset-2 hover:decoration-ink"
-              >
-                {roarLions.linkLabel}
-                <NewTabNote />
-              </a>
-              .
+              {roarLions.linkLead} {roarLions.siteName}.
             </p>
             <p className="mt-4 text-[16px] font-medium text-ink">{roarLions.hashtag}</p>
           </div>

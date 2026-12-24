@@ -50,7 +50,7 @@ export function RecognitionsSection() {
       <SectionH2 variant="light" className="mt-4">
         A company with
         <br />
-        <em className="text-accent">credentials.</em>
+        <em className="text-accent-deep">credentials.</em>
       </SectionH2>
       <SectionBody variant="light" className="mt-5 max-w-[640px]">
         We&apos;ve been recognised by organisations both inside and
@@ -79,7 +79,7 @@ export function GivingBackSection() {
       <SectionH2 variant="light" className="mt-4">
         We believe in giving back
         <br />
-        <em className="text-accent">for education.</em>
+        <em className="text-accent-deep">for education.</em>
       </SectionH2>
 
       <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">

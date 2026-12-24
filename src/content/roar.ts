@@ -4,7 +4,6 @@
 // quotes and apostrophes). Dates and commitments are unchanged.
 
 export const ROAR_FAQ_URL = "https://www.notion.so/8billionideas/Teacher-Space-a9ec61a10c8f4f16bb5952beca44ba44";
-export const LIONS_ROAR_URL = "https://www.lions-roar.com/";
 
 export const roarHero = {
   eyebrow: "INSPIRE CHILDREN TO THINK BIG AND DREAM BIG",
@@ -89,13 +88,14 @@ export const roarFaq = {
   cta: "FAQ page",
 };
 
-// Teacher testimonials: on the source page they're two Vimeo videos (no quote text). Shown as videos.
+// Teacher testimonials: on the source page they're two Vimeo videos (no quote text). Shown as videos,
+// each a thumbnail (from Vimeo, saved here) until it's played: see RoarVideo.
 export const roarTestimonials = {
   heading: "What teachers have said",
   line: "See more of our teacher testimonials from previous years below!",
   videos: [
-    { id: "794409662", hash: "182ad4bca5", title: "ROAR Teacher Testimonials" },
-    { id: "794401542", hash: "3b59fe5eba", title: "ROAR 2022 Montage" },
+    { id: "794409662", hash: "182ad4bca5", title: "ROAR Teacher Testimonials", thumbnail: "/images/roar/video-teacher-testimonials.webp" },
+    { id: "794401542", hash: "3b59fe5eba", title: "ROAR 2022 Montage", thumbnail: "/images/roar/video-roar-2022-montage.webp" },
   ],
 };
 
@@ -103,7 +103,8 @@ export const roarLions = {
   heading: "Who are the Lions?",
   body: "Lions are ordinary people who do extraordinary things to help others and support good causes throughout the British Isles. Globally we have more volunteers in more places than any other service club organisation, and love to help others and make things happen.",
   linkLead: "To find out more about ROAR and what Lions do, visit",
-  linkLabel: "lions-roar.com",
+  // Plain text, not a link: the address no longer opens the Lions ROAR site (December 2026).
+  siteName: "lions-roar.com",
   hashtag: "#lionsandkidzroar",
   logo: { src: "/images/roar/lions-roar-logo.webp", alt: "Lions Roar – Children Changing the World logo", width: 600, height: 600 },
 };

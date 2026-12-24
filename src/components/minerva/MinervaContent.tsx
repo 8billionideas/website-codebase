@@ -66,7 +66,10 @@ const PILLAR_ICONS: Record<string, LucideIcon> = {
   "Financial Literacy": Coins,
 };
 
-const EYEBROW = "text-[12px] uppercase tracking-[0.25em] text-accent";
+const EYEBROW_BASE = "text-[12px] uppercase tracking-[0.25em]";
+// On the navy and ink sections; EYEBROW_LIGHT is for light backgrounds.
+const EYEBROW = `${EYEBROW_BASE} text-accent`;
+const EYEBROW_LIGHT = `${EYEBROW_BASE} text-accent-deep`;
 const H2 = "text-balance text-[32px] font-light leading-[1.15] tracking-[-0.01em] md:text-[52px]";
 const NEW_TAB = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -227,7 +230,7 @@ export default function MinervaContent() {
       {/* 4. The six pillars. */}
       <section className="bg-accent/[0.06] py-section">
         <Container>
-          <p className={EYEBROW}>{minervaCurriculum.eyebrow}</p>
+          <p className={EYEBROW_LIGHT}>{minervaCurriculum.eyebrow}</p>
           <h2 className={`mt-eyebrow ${H2} text-ink`}>{minervaCurriculum.heading}</h2>
           <p className="mt-lead max-w-[720px] text-[18px] leading-[1.6] text-ink/70">{minervaCurriculum.intro}</p>
           <ul className="mt-content grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
@@ -324,11 +327,11 @@ export default function MinervaContent() {
       {/* 7. At a glance. */}
       <section className="bg-accent/[0.06] py-section">
         <Container>
-          <p className={EYEBROW}>{minervaGlance.eyebrow}</p>
+          <p className={EYEBROW_LIGHT}>{minervaGlance.eyebrow}</p>
           <h2 className={`mt-eyebrow ${H2} text-ink`}>
             {minervaGlance.headingLine1}
             <br />
-            <em className="text-accent">{minervaGlance.headingLine2}</em>
+            <em className="text-accent-deep">{minervaGlance.headingLine2}</em>
           </h2>
           <ul className="mt-content grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-2 lg:grid-cols-3">
             {minervaGlance.items.map((item) => (

@@ -1,5 +1,5 @@
 import { jsPDF } from "jspdf";
-import type { QuoteDocument } from "@/lib/pricing";
+import type { QuoteDocument, QuoteDocumentRow } from "@/lib/pricing";
 import type { EmailContact } from "@/lib/site-config";
 
 // Draws the quote PDF: one A4 page, in points. Loaded only when "Download your quote (PDF)" is
@@ -87,48 +87,79 @@ export function createQuotePdf({
     doc.setDrawColor(RULE).setLineWidth(0.75).line(PAGE.margin, y, RIGHT, y);
   };
 
-  // Top: logo, title and date.
-  drawSvg(doc, assets.logoSvg, PAGE.margin, PAGE.margin, 164);
-  let y = 168;
-  text("Your quote", PAGE.margin, y, 34, { weight: "light" });
-  y += 24;
-  text(date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), PAGE.margin, y, 11, { color: MUTED });
-
-  // Middle: the selection, then the totals.
-  y += 42;
-  for (const section of quote.sections) {
-    text(section.title, PAGE.margin, y, 13, { weight: "medium" });
-    y += 12;
-    rule(y);
-    for (const [label, value] of section.rows) {
-      y += 21;
-      text(label, PAGE.margin, y, 11, { color: MUTED });
-      text(value, RIGHT, y, 11, { align: "right" });
-    }
-    y += 34;
-  }
-  if (quote.discount) {
-    text(quote.discount[0], PAGE.margin, y, 11, { color: MUTED });
-    text(quote.discount[1], RIGHT, y, 11, { align: "right" });
-    y += 22;
-  }
-  rule(y - 8);
-  y += 22;
-  text("Total per year", PAGE.margin, y, 15, { weight: "medium" });
-  text(quote.totalPerYear, RIGHT, y, 24, { weight: "medium", align: "right" });
-  y += 25;
-  text("Total per month (billed annually)", PAGE.margin, y, 11, { color: MUTED });
-  text(quote.totalPerMonth, RIGHT, y, 13, { align: "right" });
-  y += 34;
-  text("This is an estimate. We'll confirm everything in your final quote.", PAGE.margin, y, 10.5, { color: MUTED });
-
-  // Bottom: the contact panel.
+  // Bottom: the contact panel, whose height sets the room left for the quote.
   const panelHeight = 74 + contacts.length * 20 + 24;
   const panelTop = PAGE.height - PAGE.margin - panelHeight;
+
+  // Top: logo, title and date. Middle: the selection, then the totals. `scale` shrinks the gaps between
+  // lines (never the text), so a long quote still fits above the panel. Returns the last baseline;
+  // draw: false only measures.
+  const layout = (scale: number, draw: boolean) => {
+    const gap = (points: number) => points * scale;
+    const write: typeof text = (...args) => draw && text(...args);
+    const line = (at: number) => draw && rule(at);
+    let y = 93 + gap(75);
+    write("Your quote", PAGE.margin, y, 34, { weight: "light" });
+    y += 24;
+    write(date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), PAGE.margin, y, 11, { color: MUTED });
+    const row = ({ label, value, note }: QuoteDocumentRow) => {
+      write(label, PAGE.margin, y, 11, { color: MUTED });
+      write(value, RIGHT, y, 11, { align: "right" });
+      if (note) {
+        y += 12;
+        write(note, PAGE.margin, y, 8.5, { color: MUTED });
+      }
+    };
+    y += gap(42);
+    for (const section of quote.sections) {
+      write(section.title, PAGE.margin, y, 13, { weight: "medium" });
+      y += gap(12);
+      line(y);
+      for (const item of section.rows) {
+        y += gap(21);
+        row(item);
+      }
+      y += gap(34);
+    }
+    if (quote.discount) {
+      row(quote.discount);
+      y += gap(22);
+    }
+    line(y - gap(8));
+    y += gap(16);
+    const total = (label: string, value: string) => {
+      write(label, PAGE.margin, y, 11, { color: MUTED });
+      write(value, RIGHT, y, 11, { align: "right" });
+      y += gap(21);
+    };
+    total("Total per year", quote.totalPerYear);
+    total("Total per month (billed annually)", quote.totalPerMonth);
+    if (quote.oneOffExtras) total("One-off extras", quote.oneOffExtras);
+    // Partly fixed, so the large figure always clears the row above.
+    y += 8 + gap(6);
+    write("Total for the first year", PAGE.margin, y, 15, { weight: "medium" });
+    write(quote.totalFirstYear, RIGHT, y, 24, { weight: "medium", align: "right" });
+    y += gap(12);
+    doc.setFont("Poppins-regular", "normal").setFontSize(9);
+    for (const note of quote.notes) {
+      for (const part of doc.splitTextToSize(note, RIGHT - PAGE.margin) as string[]) {
+        y += 13;
+        write(part, PAGE.margin, y, 9, { color: MUTED });
+      }
+    }
+    return y;
+  };
+
+  drawSvg(doc, assets.logoSvg, PAGE.margin, PAGE.margin, 164);
+  // The largest scale that ends 20pt above the panel (line gaps grow evenly with it).
+  const full = layout(1, false);
+  const fixed = layout(0, false);
+  layout(Math.min(1, (panelTop - 20 - fixed) / (full - fixed)), true);
+
   doc.setFillColor(MINT);
   doc.roundedRect(PAGE.margin, panelTop, RIGHT - PAGE.margin, panelHeight, 12, 12, "F");
   const left = PAGE.margin + 24;
-  y = panelTop + 34;
+  let y = panelTop + 34;
   text("Questions or ready to go ahead? Get in touch:", left, y, 13, { weight: "medium" });
   y += 8;
   for (const { name, email } of contacts) {

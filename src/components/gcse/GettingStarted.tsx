@@ -11,11 +11,11 @@ export default function GettingStarted() {
   return (
     <section className="bg-paper py-section">
       <Container>
-        <p className="text-[12px] uppercase tracking-[0.25em] text-accent">{eyebrow}</p>
+        <p className="text-[12px] uppercase tracking-[0.25em] text-accent-deep">{eyebrow}</p>
         <h2 className="mt-eyebrow text-balance text-[36px] font-light leading-[1.1] tracking-[-0.01em] text-ink md:text-[56px]">
           {headingLine1}
           <br />
-          <em className="text-accent">{headingLine2}</em>
+          <em className="text-accent-deep">{headingLine2}</em>
         </h2>
         <p className="mt-lead max-w-[880px] text-[18px] leading-[1.6] text-ink/70">{intro}</p>
 

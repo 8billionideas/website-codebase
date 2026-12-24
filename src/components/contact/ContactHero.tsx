@@ -32,9 +32,9 @@ export default function ContactHero() {
       {/* Centred on purpose, for this page. */}
       <div className="relative z-10 flex min-h-[340px] flex-col items-center px-6 pt-16 pb-12 text-center md:min-h-[440px] md:px-12 md:pt-28 md:pb-16">
         <div className="max-w-[680px]">
-          <p className="text-[12px] uppercase tracking-[0.25em] text-accent">CONTACT US</p>
+          <p className="text-[12px] uppercase tracking-[0.25em] text-accent-deep">CONTACT US</p>
           <h1 className="mt-4 text-[44px] font-light leading-[1.05] tracking-[-0.01em] text-ink md:text-[72px]">
-            Get in <em className="text-accent">touch</em>
+            Get in <em className="text-accent-deep">touch</em>
           </h1>
           <p className="mt-5 text-[18px] leading-[1.6] text-ink/75">
             Whether you have a question, want to talk about a partnership or simply need to speak to someone from

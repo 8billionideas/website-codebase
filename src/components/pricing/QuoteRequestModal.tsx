@@ -8,8 +8,13 @@ import { HUBSPOT_QUOTE_FORM_ID, isQuoteFormConfigured, submitHubspotForm } from 
 import {
   ADD_ON_QUANTITY_MAX,
   ADD_ON_QUANTITY_MIN,
+  BOTH_DISCOUNT,
+  BOTH_DISCOUNT_NOTE,
+  EXTRAS_CREDIT,
+  EXTRAS_CREDIT_NOTE,
   LIVE_EXPERIENCE_GROUPS,
   QUOTE_ADD_ONS,
+  PENDING_REVIEW_NOTE,
   PRICING_ESTIMATE_NOTE,
   addOnCost,
   formatMoney,
@@ -394,9 +399,6 @@ function SummaryCard({
 }
 
 const ONLY_ONE_BENEFIT = "Only one of these discounts can be used on this order.";
-const PENDING_REVIEW_NOTE = "We'll confirm your discounts in your quote.";
-const BOTH_DISCOUNT = "Discount for choosing both";
-const BOTH_DISCOUNT_NOTE = "Applied once your GCSE students are confirmed.";
 
 // A benefit amount: "−£150", or struck through when the anti-stacking rule drops it.
 function BenefitAmount({ amount, dropped }: { amount: number; dropped: boolean }) {
@@ -441,9 +443,9 @@ function QuoteTotals({ q, live = false }: { q: QuoteBreakdown; live?: boolean })
         {q.services.map((a) => row(a.label, formatMoney(a.cost), undefined, a.id))}
         {sc.earned > 0 &&
           row(
-            "Credit towards extras",
+            EXTRAS_CREDIT,
             <BenefitAmount amount={sc.earned} dropped={sc.dropped} />,
-            sc.dropped ? ONLY_ONE_BENEFIT : "Comes with your Critical Curriculum. Use it within 6 months of starting."
+            sc.dropped ? ONLY_ONE_BENEFIT : EXTRAS_CREDIT_NOTE
           )}
       </dl>
       <dl className="mt-3 space-y-1.5 border-t border-ink/10 pt-3 text-[15px] leading-[1.4]">
@@ -979,12 +981,8 @@ export default function QuoteRequestModal({
                   headingRef={headingRef}
                   className="mt-6"
                 >
-                  {/* The calculator's own selection and totals: the PDF doesn't include extras. */}
-                  <QuotePdfButton
-                    quote={priceQuote({ cc: selection.cc, gcse: selection.gcse })}
-                    product={selection.product}
-                    className="mt-6 w-full"
-                  />
+                  {/* The same breakdown step 1 shows, extras included, so the PDF can't differ from it. */}
+                  <QuotePdfButton quote={q} product={selection.product} className="mt-6 w-full" />
                 </ContactBlock>
               )}
             </div>

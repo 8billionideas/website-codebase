@@ -630,22 +630,42 @@ export function quoteBreakdownLines(q: QuoteBreakdown, submittedAt: string, vali
   return lines;
 }
 
+// The quote's wording, shared by the pop-up (QuoteRequestModal) and the PDF.
+export const BOTH_DISCOUNT = "Discount for choosing both";
+export const BOTH_DISCOUNT_NOTE = "Applied once your GCSE students are confirmed.";
+export const EXTRAS_CREDIT = "Credit towards extras";
+export const EXTRAS_CREDIT_NOTE = "Comes with your Critical Curriculum. Use it within 6 months of starting.";
+export const PENDING_REVIEW_NOTE = "We'll confirm your discounts in your quote.";
+
 // ---- The quote PDF ("Download your quote (PDF)" on /pricing; drawn by src/lib/quote-pdf.ts).
+export interface QuoteDocumentRow {
+  label: string;
+  value: string;
+  note?: string; // small print under the row
+}
+
 export interface QuoteDocumentSection {
   title: string;
-  rows: [label: string, value: string][];
+  rows: QuoteDocumentRow[];
 }
 
 export interface QuoteDocument {
   sections: QuoteDocumentSection[];
   // The combined benefit's line, when it applies.
-  discount: [label: string, value: string] | null;
+  discount: QuoteDocumentRow | null;
   totalPerYear: string;
   totalPerMonth: string;
+  // null without extras.
+  oneOffExtras: string | null;
+  totalFirstYear: string;
+  // The small print under the totals, as in the pop-up.
+  notes: string[];
 }
 
-// The calculator's selection and totals as the PDF shows them. null until the quote is ready (the
-// Critical Curriculum's five-programme minimum), so no PDF can be made below it.
+// A quote as the PDF shows it. Give it the pop-up's own breakdown (priceQuote with the extras), so the
+// two can't show different figures. null until the quote is ready (the Critical Curriculum's
+// five-programme minimum), so no PDF can be made below it. A discount the anti-stacking rule dropped
+// is left out: it isn't in the totals.
 export function quoteDocument(q: QuoteBreakdown): QuoteDocument | null {
   if (!q.quoteReady) return null;
   const sections: QuoteDocumentSection[] = [];
@@ -653,10 +673,10 @@ export function quoteDocument(q: QuoteBreakdown): QuoteDocument | null {
     sections.push({
       title: "Critical Curriculum",
       rows: [
-        ["Year groups", String(q.cc.yearGroups)],
-        ["Pillars", String(q.cc.pillars)],
-        ["Programmes", String(q.cc.units)],
-        ["Price", `${formatMoney(q.cc.charge)} / year`],
+        { label: "Year groups", value: String(q.cc.yearGroups) },
+        { label: "Pillars", value: String(q.cc.pillars) },
+        { label: "Programmes", value: String(q.cc.units) },
+        { label: "Price", value: `${formatMoney(q.cc.charge)} / year` },
       ],
     });
   }
@@ -664,17 +684,30 @@ export function quoteDocument(q: QuoteBreakdown): QuoteDocument | null {
     sections.push({
       title: "OxfordAQA International GCSE Global Skills Projects",
       rows: [
-        ["Students", q.gcse.students.toLocaleString("en-GB")],
-        ["Price per student", formatMoney(q.gcse.rate)],
-        ["Price", `${formatMoney(q.gcse.fee)} / year`],
+        { label: "Students", value: q.gcse.students.toLocaleString("en-GB") },
+        { label: "Price per student", value: formatMoney(q.gcse.rate) },
+        { label: "Price", value: `${formatMoney(q.gcse.fee)} / year` },
       ],
     });
   }
+  if (q.services.length) {
+    const rows: QuoteDocumentRow[] = q.services.map((s) => ({ label: s.label, value: formatMoney(s.cost) }));
+    if (q.serviceCredit.applied > 0) {
+      rows.push({ label: EXTRAS_CREDIT, value: `−${formatMoney(q.serviceCredit.applied)}`, note: EXTRAS_CREDIT_NOTE });
+    }
+    sections.push({ title: "One-off extras", rows });
+  }
   return {
     sections,
-    discount: q.crossProduct.applied > 0 ? ["Discount for choosing both", `−${formatMoney(q.crossProduct.applied)}`] : null,
+    discount:
+      q.crossProduct.applied > 0
+        ? { label: BOTH_DISCOUNT, value: `−${formatMoney(q.crossProduct.applied)}`, note: BOTH_DISCOUNT_NOTE }
+        : null,
     totalPerYear: formatMoney(q.annualRecurring),
     totalPerMonth: formatMoney(q.monthlyRecurring),
+    oneOffExtras: q.services.length ? formatMoney(q.oneOff) : null,
+    totalFirstYear: formatMoney(q.year1Total),
+    notes: [...(q.pendingCombinationReview ? [PENDING_REVIEW_NOTE] : []), PRICING_ESTIMATE_NOTE],
   };
 }
 

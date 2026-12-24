@@ -9,9 +9,6 @@ export const CV_WORKSHOP_IMAGE: { src: string; width: number; height: number } |
   height: 900,
 };
 
-// Confirm this figure is current.
-export const SHOW_CAREER_LEADERS_STAT = true;
-
 export const cvWorkshopResource = {
   type: "FREE VIDEO WORKSHOP",
   title: "First CV Workshop",
@@ -36,8 +33,7 @@ export const cvWorkshopHero = {
   // Non-breaking spaces keep "first CV" and "your free" together when the lines wrap.
   headingLine2: "create their first\u00a0CV",
   body: "Get a free video workshop, plus the accompanying activity book, to show your students how to create their first CV.",
-  cta: "Download for free",
-  stat: "More than 2,150 Career Leaders use our content",
+  cta: "Request the free workshop",
 };
 
 export const cvWorkshopDoneForYou = {
@@ -56,9 +52,10 @@ export const cvWorkshopHandsOn = {
 
 export const cvWorkshopDownload = {
   headingLine1: "Download your\u00a0free",
+  // Shown instead of headingLine1 and line while the form is off (FORMS_ENABLED in src/lib/site-config.ts).
+  emailHeadingLine1: "Request your\u00a0free",
   headingLine2: "CV workshop",
   line: "Get your students excited for the world of work! Fill in the form to receive the download link straight to your inbox.",
-  // Shown instead of line while the form is off (FORMS_ENABLED in src/lib/site-config.ts).
   emailLine: "Get your students excited for the world of work!",
   optInLead: "Want to hear from us?",
   submit: "Download now",

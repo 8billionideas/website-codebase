@@ -24,7 +24,7 @@ export default function OurStorySection() {
         <h2 className="mt-eyebrow max-w-[1100px] text-balance text-[32px] font-light leading-[1.15] tracking-[-0.01em] text-ink md:text-[52px]">
           We started because we thought education
           <br />
-          <em className="text-accent">could do more</em>
+          <em className="text-accent-deep">could do more</em>
         </h2>
       </Container>
 
@@ -60,7 +60,7 @@ export default function OurStorySection() {
                 )}
                 <div className="text-left">
                   {!chapter.image && <span aria-hidden="true" className="mb-6 block h-0.5 w-12 bg-accent" />}
-                  <p className="text-[12px] uppercase tracking-[0.25em] text-accent">
+                  <p className={`text-[12px] uppercase tracking-[0.25em] ${dark ? "text-accent" : "text-accent-deep"}`}>
                     {chapter.number} · {chapter.label}
                   </p>
                   <h3

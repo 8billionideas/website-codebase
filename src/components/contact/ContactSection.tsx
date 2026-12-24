@@ -79,7 +79,7 @@ const ERROR_TEXT = "mt-1.5 text-[13px] text-[#B42318]";
 function Label({ htmlFor, children }: { htmlFor?: string; children: ReactNode }) {
   return (
     <label htmlFor={htmlFor} className="block text-[15px] font-medium text-ink">
-      {children} <span className="text-accent" aria-hidden="true">*</span>
+      {children} <span className="text-accent-deep" aria-hidden="true">*</span>
     </label>
   );
 }

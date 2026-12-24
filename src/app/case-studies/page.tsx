@@ -24,36 +24,15 @@ export default function CaseStudiesPage() {
 
   return (
     <div className="bg-paper">
-      {/* Hero — full-width background image */}
-      <section className="relative flex min-h-[520px] items-center overflow-hidden md:min-h-[600px]">
-        <Image
-          src="/images/case-studies/hero.webp"
-          alt="Secondary students walking into school on a sunny morning"
-          fill
-          priority
-          sizes="100vw"
-          quality={85}
-          className="object-cover object-[75%_center] lg:object-right"
-        />
-        <div
-          className="absolute inset-0 lg:hidden"
-          style={{ backgroundColor: "rgba(255,253,250,0.8)" }}
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 hidden lg:block"
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(255,253,250,0.95) 0%, rgba(255,253,250,0.85) 35%, rgba(255,253,250,0) 65%)",
-          }}
-          aria-hidden="true"
-        />
+      {/* Hero. The photo never sits behind the text: below 1280px it's a band under it, and from 1280px
+          it fills the right of the hero, its left edge fading into the paper (as on /resources). */}
+      <section className="relative overflow-hidden xl:flex xl:min-h-[600px] xl:items-center">
         <Container className="relative z-10 w-full py-16 md:py-20">
           <Eyebrow variant="light">CASE STUDIES</Eyebrow>
           <h1 className="mt-4 max-w-[620px] text-balance text-[36px] font-light leading-[1.1] tracking-[-0.01em] text-ink md:text-[56px]">
             See how schools are bringing
             <br />
-            <em className="text-accent">future skills to life</em>
+            <em className="text-accent-deep">future skills to life</em>
           </h1>
           <p className="mt-6 max-w-[620px] text-[18px] leading-[1.6] text-ink/75">
             From single programmes to whole-school partnerships, here&apos;s how
@@ -61,9 +40,22 @@ export default function CaseStudiesPage() {
             8billionideas.
           </p>
           <p className="mt-5 text-[13px] uppercase tracking-[0.2em] text-muted">
-            350+ schools · Over 1 million students · Award-winning programmes
+            350+ schools · More than 1 million students <span className="xl:hidden">· </span>
+            <br className="hidden xl:inline" />
+            Award-winning programmes
           </p>
         </Container>
+        <div className="relative aspect-[3/2] w-full md:aspect-[2/1] xl:absolute xl:inset-y-0 xl:right-0 xl:left-[calc(50%+64px)] xl:aspect-auto xl:w-auto xl:[mask-image:linear-gradient(to_right,transparent_0%,black_25%)]">
+          <Image
+            src="/images/case-studies/hero.webp"
+            alt="Secondary students walking into school on a sunny morning"
+            fill
+            priority
+            sizes="(min-width: 1280px) 50vw, 100vw"
+            quality={85}
+            className="object-cover object-right"
+          />
+        </div>
       </section>
 
       {/* Case study rows — image and text alternate sides on desktop, in the data file's order
@@ -117,7 +109,7 @@ export default function CaseStudiesPage() {
                     <p className="mt-1 text-[14px] text-muted">{study.location}</p>
                   )}
                   {study.headlineFact && (
-                    <p className="mt-3 text-[15px] font-medium text-accent">{study.headlineFact}</p>
+                    <p className="mt-3 text-[15px] font-medium text-accent-deep">{study.headlineFact}</p>
                   )}
                   <p className="mt-3 max-w-[520px] text-[17px] leading-[1.6] text-ink/75">
                     {study.summary}
@@ -146,7 +138,7 @@ export default function CaseStudiesPage() {
               <SectionH2 variant="light" className="mt-eyebrow">
                 In their
                 <br />
-                <em className="text-accent">own words</em>
+                <em className="text-accent-deep">own words</em>
               </SectionH2>
             }
             testimonials={testimonials}

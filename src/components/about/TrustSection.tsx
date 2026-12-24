@@ -107,7 +107,7 @@ export default function TrustSection() {
           >
             {COPY.headingStart}
             <br />
-            <em className="text-accent">{COPY.headingItalic}</em>
+            <em className="text-accent-deep">{COPY.headingItalic}</em>
           </h2>
           <p className="mt-lead max-w-[720px] text-[18px] leading-[1.6] text-ink/70">{COPY.lead}</p>
 

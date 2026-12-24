@@ -18,39 +18,30 @@ export default function PricingPage() {
 
   return (
     <div className="bg-paper">
-      <section className="relative isolate flex min-h-[460px] items-center overflow-hidden bg-paper lg:min-h-[520px]">
-        <Image
-          src={hero.image.src}
-          alt={hero.image.alt}
-          fill
-          preload
-          sizes="100vw"
-          className="object-cover object-[80%_center] mix-blend-multiply lg:object-right"
-        />
-        <div
-          className="absolute inset-0 lg:hidden"
-          style={{ backgroundColor: "rgba(255,253,250,0.85)" }}
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 hidden lg:block"
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(255,253,250,0.95) 0%, rgba(255,253,250,0.85) 35%, rgba(255,253,250,0) 60%)",
-          }}
-          aria-hidden="true"
-        />
+      {/* The photo never sits behind the text: below 1280px it's a band under it, and from 1280px it fills
+          the right of the hero, its left edge fading into the paper (as on /resources). */}
+      <section className="relative isolate overflow-hidden bg-paper xl:flex xl:min-h-[520px] xl:items-center">
         <Container className="relative z-10 w-full py-16 md:py-20 lg:py-24">
           <div className="max-w-[600px] text-left">
-            <p className="text-[12px] uppercase tracking-[0.25em] text-accent">{hero.eyebrow}</p>
+            <p className="text-[12px] uppercase tracking-[0.25em] text-accent-deep">{hero.eyebrow}</p>
             <h1 className="mt-4 text-[36px] font-light leading-[1.1] tracking-[-0.01em] text-ink text-balance md:text-[56px]">
               {hero.headlineLead}
               <br />
-              <em className="text-accent">{hero.headlineEmphasis}</em>
+              <em className="text-accent-deep">{hero.headlineEmphasis}</em>
             </h1>
             <p className="mt-6 max-w-[560px] text-[18px] leading-[1.6] text-ink/75">{hero.intro}</p>
           </div>
         </Container>
+        <div className="relative aspect-[3/2] w-full mix-blend-multiply md:aspect-[2/1] xl:absolute xl:inset-y-0 xl:right-0 xl:left-[calc(50%+40px)] xl:aspect-auto xl:w-auto xl:[mask-image:linear-gradient(to_right,transparent_0%,black_25%)]">
+          <Image
+            src={hero.image.src}
+            alt={hero.image.alt}
+            fill
+            preload
+            sizes="(min-width: 1280px) 50vw, 100vw"
+            className="object-cover object-right"
+          />
+        </div>
       </section>
 
       <Container className="pb-22 md:pb-32">

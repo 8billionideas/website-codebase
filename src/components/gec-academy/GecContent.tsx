@@ -50,7 +50,7 @@ function Heading({ before, em, className = "" }: { before: string; em: string; c
     <h2 className={`${H2} ${className}`}>
       {before.trim()}
       <br />
-      <em className="text-accent">{em}</em>
+      <em className="text-accent-deep">{em}</em>
     </h2>
   );
 }
@@ -98,7 +98,7 @@ export default function GecContent() {
             <h1 className="mt-eyebrow text-balance text-[36px] font-light leading-[1.1] tracking-[-0.01em] text-ink md:text-[56px]">
               {gecHero.headingLine1}
               <br />
-              <em className="text-accent">{gecHero.headingLine2}</em>
+              <em className="text-accent-deep">{gecHero.headingLine2}</em>
             </h1>
             <p className={`${LEDE} max-w-[600px] text-ink/75`}>{gecHero.lede}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -132,7 +132,7 @@ export default function GecContent() {
           <p className="max-w-[980px] text-balance text-[28px] font-light leading-[1.25] tracking-[-0.01em] text-ink md:text-[44px] lg:text-[52px]">
             {gecStatement.map((part) =>
               part.em ? (
-                <em key={part.text} className="text-accent">
+                <em key={part.text} className="text-accent-deep">
                   {part.text}
                 </em>
               ) : (
@@ -218,7 +218,7 @@ export default function GecContent() {
         <Container>
           <div className="mx-auto max-w-[720px] text-center">
             <h2 className="text-balance text-[38px] font-light leading-[1.1] tracking-[-0.01em] text-ink md:text-[60px]">
-              {gecCta.headingBefore.trim()} <em className="text-accent">{gecCta.headingEm}</em>
+              {gecCta.headingBefore.trim()} <em className="text-accent-deep">{gecCta.headingEm}</em>
             </h2>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Button href={GEC_CLOSING_URL} {...NEW_TAB} arrow className="w-full sm:w-auto">

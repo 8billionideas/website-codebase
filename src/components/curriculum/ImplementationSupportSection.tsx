@@ -100,7 +100,7 @@ export default function ImplementationSupportSection() {
             <br />
             the curriculum work
             <br />
-            <em className="text-accent">in your school</em>
+            <em className="text-accent-deep">in your school</em>
           </h2>
           <p className="mt-lead text-[18px] leading-[1.6] text-ink/70">
             From implementation through to ongoing delivery, your Partnership Manager

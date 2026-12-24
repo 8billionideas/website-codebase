@@ -13,6 +13,10 @@ export const FAMILIES_CONTACT_HREF = "/families/contact";
 // Who families email.
 export const FAMILIES_EMAIL = "onlineacademy@8billionideas.com";
 
+// The unfinished placeholder pages: /courses, /critical-curriculum, /delivery-support and /find-out-more.
+// false: they return the site's 404 and stay out of the sitemap.
+export const SHOW_UNFINISHED_PAGES: boolean = false;
+
 export interface EmailContact {
   name: string;
   email: string;
