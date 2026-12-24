@@ -14,17 +14,13 @@ import {
   publishedRoles,
   safeguardingNote,
 } from "@/content/careers";
+import { pageMetadata } from "@/lib/page-metadata";
 
 // Careers: open roles in Dubai and the freelance pool (each card opens a pop-out with the full
 // description and how to apply; see RoleList), the full details as PDFs and the safeguarding note. All content (and each role's
 // published flag) is in src/content/careers.ts. Linked from the footer (Company). Ends with the
 // footer (no demo band; see layout.tsx).
-export const metadata: Metadata = {
-  title: "Careers | 8billionideas",
-  description:
-    "Join the 8billionideas team. See our open roles in Dubai and join our freelance pool of facilitators for schools across the UAE.",
-  alternates: { canonical: "/careers" },
-};
+export const metadata: Metadata = pageMetadata("/careers");
 
 const H2 = "text-balance text-[32px] font-light leading-[1.15] tracking-[-0.01em] text-ink md:text-[52px]";
 const EYEBROW = "text-[12px] uppercase tracking-[0.25em] text-accent-deep";

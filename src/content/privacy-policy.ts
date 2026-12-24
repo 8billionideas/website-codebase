@@ -1,5 +1,7 @@
-// /privacy-policy: the privacy notice, word for word as supplied (only the formatting – lists,
-// paragraphs, subheadings, links – is ours). Don't reword, correct or remove anything here.
+// DRAFT – needs sign-off before it goes live. /privacy-policy: the privacy notice, updated on
+// 24 December 2026 to match what the website really uses (Vercel, Google Analytics after consent, Vimeo
+// and YouTube on Play, Typeform links, enquiries by email). Everything else is word for word as supplied
+// in 2023: don't reword it. Re-check this page whenever the site starts or stops using a service.
 // Inline text is a string, or an array of strings and links. Links starting "/" open in
 // the same tab; full URLs open in a new one.
 
@@ -25,7 +27,7 @@ export const privacyPolicy = {
   title: "Privacy Policy",
   company: "8billionideas Ltd",
   contentsLabel: "Contents",
-  issued: "Issued: 1 May 2023",
+  issued: "Last updated: 24 December 2026",
 };
 
 export const policySections: PolicySection[] = [
@@ -48,13 +50,8 @@ export const policySections: PolicySection[] = [
     blocks: [
       {
         type: "p",
-        content: [
-          "We may have personal information about you which you have given us; which we collect from your device; and, possibly, which we obtain from other sources. Much depends on your relationship with us. We do not provide incentives to individuals to provide us with personal information. When you visit our website, cookies and similar technologies may be used by our online data partners or vendors to associate these activities with other personal information they or others have about you, including by association with your email. We (or service providers on our behalf) may then send communications and marketing to these email. You may opt out of receiving this advertising by visiting ",
-          { text: "https://app.retention.com/optout", href: "https://app.retention.com/optout" },
-          ". You also have the option to opt out of the collection of your personal data in compliance with GDPR. To exercise this option, please visit ",
-          { text: "https://www.rb2b.com/rb2b-gdpr-opt-out", href: "https://www.rb2b.com/rb2b-gdpr-opt-out" },
-          ".",
-        ],
+        content:
+          "We may have personal information about you which you have given us; which we collect from your device; and, possibly, which we obtain from other sources. Much depends on your relationship with us. We do not provide incentives to individuals to provide us with personal information.",
       },
       { type: "h3", text: "Categories of individuals whose personal information we may process" },
       { type: "p", content: "We process personal information of the following categories of individuals:" },
@@ -79,11 +76,21 @@ export const policySections: PolicySection[] = [
         content:
           "Contact information such as name, address, email address and/or mobile number. We do not collect or process any financial information other than for payment of certain of our vendors and partners. We do not collect the financial information of any customers, or visitors to our website.",
       },
+      {
+        type: "p",
+        content:
+          "Our website does not have its own enquiry forms. When you make an enquiry, ask for a quote or request a free resource, you email named members of our team (currently James Shave and Cam Harris). We receive your name, your email address and anything else you choose to include in your message.",
+      },
+      {
+        type: "p",
+        content:
+          "Some of our partner pages link to a registration form hosted by Typeform. If you choose to open and complete one, Typeform collects the information you enter and passes it to us.",
+      },
       { type: "h3", text: "Personal information we collect from your device" },
       {
         type: "p",
         content: [
-          "We use Google Analytics which collects information when you visit our website or use our Platform. You can find more information about Google Analytics ",
+          "We use Google Analytics (GA4) on our website only if you click Accept on our cookie banner. If you click Reject, or do not make a choice, it does not load. We also use Google Analytics on our Platform. You can find more information about Google Analytics ",
           { text: "here", href: "https://policies.google.com/technologies/partner-sites" },
           ". In essence, Google Analytics enables us to analyse how you and others interact with our website and the Platform. The information we collect may include:",
         ],
@@ -98,6 +105,16 @@ export const policySections: PolicySection[] = [
           "the timezone setting;",
           "geolocation information.",
         ],
+      },
+      {
+        type: "p",
+        content:
+          "Our website is hosted by Vercel. Like any website host, Vercel processes your IP address and basic details about your browser and device in order to show you our pages and keep the website secure.",
+      },
+      {
+        type: "p",
+        content:
+          "Some of our pages include videos hosted by Vimeo or YouTube (which is owned by Google). Nothing is loaded from Vimeo or YouTube until you press Play. When you do, they receive your IP address and details about your browser and device, and may store information in your browser. We use YouTube’s privacy-enhanced mode and Vimeo’s “do not track” setting.",
       },
     ],
   },
@@ -179,8 +196,10 @@ export const policySections: PolicySection[] = [
             content:
               "our service providers, suppliers, partners and subcontractors where this is necessary to provide our services to you. These include:",
             items: [
-              "web analytics companies (Google Analytics, Hubspot, Hotjar);",
-              "web-hosting and web development service providers (Webflow, Hubspot)",
+              "web analytics companies (Google Analytics – on our website, only if you click Accept on our cookie banner);",
+              "web-hosting providers (Vercel);",
+              "video hosting providers (Vimeo and YouTube – only if you press Play on a video);",
+              "online form providers (Typeform – only if you complete one of our registration forms);",
               "automated marketing vendors (Hubspot);",
               "payment processors (Stripe, Xero, Airwallex);",
               "cloud based hosting and communications providers (GSuite & AWS); and",
@@ -201,7 +220,7 @@ export const policySections: PolicySection[] = [
       {
         type: "p",
         content:
-          "We only transfer your personal information to countries outside of the European Economic Area (EEA) when it is necessary (for example where it is stored on servers based in a non-EEA country) and only if your personal information will benefit from the same protection as in the UK or EEA. All EEA countries (the EU, Norway, Iceland and Liechtenstein) provide an adequate level of data protection allowing free transfer of personal information from the UK to any of those countries. We protect your personal information which we transfer out of the EEA to the USA for web analytics purposes; payment processing; cloud based hosting and communication services; and online advertising. We are in the process of ensuring that each organisation to which personal information is transferred has entered into a contract with us which incorporates the European Commission's Model Clauses.",
+          "We only transfer your personal information to countries outside of the European Economic Area (EEA) when it is necessary (for example where it is stored on servers based in a non-EEA country) and only if your personal information will benefit from the same protection as in the UK or EEA. All EEA countries (the EU, Norway, Iceland and Liechtenstein) provide an adequate level of data protection allowing free transfer of personal information from the UK to any of those countries. We protect your personal information which we transfer out of the EEA to the USA for web analytics purposes; web hosting; video hosting; online forms; payment processing; cloud based hosting and communication services; and online advertising. We are in the process of ensuring that each organisation to which personal information is transferred has entered into a contract with us which incorporates the European Commission's Model Clauses.",
       },
     ],
   },
@@ -297,7 +316,7 @@ export const policySections: PolicySection[] = [
 ];
 
 // DRAFT – needs sign-off. The Cookies section, written from an audit of what the site actually sets
-// (production build, November 2026: /, /resources with a kit pop-up open, /roar, /cv-workshop,
+// (production build, November 2026, with the videos re-checked in December 2026: /, /resources with a kit pop-up open, /roar, /cv-workshop,
 // /minerva and /gec-academy, before any choice, after Accept and after Reject). Only list what is
 // really set; re-audit before changing it.
 export interface CookieRow {
@@ -313,7 +332,7 @@ export const cookiesSection = {
   heading: "Cookies",
   shortAnswer: "(Short answer: only what we need, and analytics only if you say yes)",
   intro:
-    "A small number of essential items are always on: they remember your cookie choice and, if you use it, whether you prefer to see Years or Grades. These are kept in your browser’s storage rather than as cookies. Analytics cookies (Google Analytics) are only set if you click Accept on our cookie banner. The videos on our ROAR page are hosted by Vimeo, which sets its own security cookies when they load. You can change your choice at any time via “Cookie settings” in the footer.",
+    "A small number of essential items are always on: they remember your cookie choice and, if you use it, whether you prefer to see Years or Grades. These are kept in your browser’s storage rather than as cookies. Analytics cookies (Google Analytics) are only set if you click Accept on our cookie banner. Our videos are hosted by Vimeo (on our ROAR page) and YouTube (on our Minerva and GEC Academy pages). Nothing is loaded from them until you press Play, when they may set their own cookies or store information in your browser. You can change your choice at any time via “Cookie settings” in the footer.",
   columns: ["Cookie name", "Provider", "Purpose", "How long it lasts", "Type"],
   rows: [
     {
@@ -363,6 +382,13 @@ export const cookiesSection = {
       provider: "Vimeo (via Cloudflare)",
       purpose: "Set by Vimeo’s security service when you play a video on our ROAR page.",
       duration: "Until you close your browser",
+      type: "Other",
+    },
+    {
+      name: "yt-icons-last-purged, yt-player-caption-persistence, ytidb::LAST_RESULT_ENTRY_KEY",
+      provider: "YouTube (browser storage)",
+      purpose: "Stored by YouTube’s video player when you play a video on our Minerva or GEC Academy pages.",
+      duration: "Until you clear your browser’s storage",
       type: "Other",
     },
   ] as CookieRow[],

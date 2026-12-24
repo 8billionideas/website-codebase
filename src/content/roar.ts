@@ -102,9 +102,6 @@ export const roarTestimonials = {
 export const roarLions = {
   heading: "Who are the Lions?",
   body: "Lions are ordinary people who do extraordinary things to help others and support good causes throughout the British Isles. Globally we have more volunteers in more places than any other service club organisation, and love to help others and make things happen.",
-  linkLead: "To find out more about ROAR and what Lions do, visit",
-  // Plain text, not a link: the address no longer opens the Lions ROAR site (December 2026).
-  siteName: "lions-roar.com",
   hashtag: "#lionsandkidzroar",
   logo: { src: "/images/roar/lions-roar-logo.webp", alt: "Lions Roar – Children Changing the World logo", width: 600, height: 600 },
 };

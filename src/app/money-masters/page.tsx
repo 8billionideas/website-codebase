@@ -18,15 +18,12 @@ import {
   moneyMastersVideos,
   type MoneyMastersVideo,
 } from "@/content/money-masters";
+import { pageMetadata } from "@/lib/page-metadata";
 
 // Money Masters (with Zoud): how to play, the rulebooks and the school surveys. Linked from the
 // Money Masters section on /resources; not in the main navigation and not indexed. Ends with the
 // footer (no "Book a demonstration" band; see layout.tsx).
-export const metadata: Metadata = {
-  title: "Money Masters | 8billionideas",
-  description: "How to play Money Masters, the card game by Zoud and 8billionideas that teaches good money habits.",
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = pageMetadata("/money-masters", { index: false });
 
 const EYEBROW = "text-[12px] uppercase tracking-[0.25em] text-accent-deep";
 const H2 = "mt-eyebrow text-balance text-[32px] font-light leading-[1.15] tracking-[-0.01em] text-ink md:text-[52px]";

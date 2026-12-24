@@ -5,13 +5,9 @@ import Container from "@/components/layout/Container";
 import OurStorySection from "@/components/about/OurStorySection";
 import TrustSection from "@/components/about/TrustSection";
 import WorkWithUsSection from "@/components/about/WorkWithUsSection";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "About Us | 8billionideas",
-  description:
-    "Our mission is to give every student on the planet the skills and belief to change the world.",
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = pageMetadata("/about");
 
 
 // hero-v2 (1942×809, soft focus, already faded to white on the left). The earlier hero is kept.

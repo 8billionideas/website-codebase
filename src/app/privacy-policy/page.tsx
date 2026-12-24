@@ -10,15 +10,12 @@ import {
   type PolicyListItem,
   type Rich,
 } from "@/content/privacy-policy";
+import { pageMetadata } from "@/lib/page-metadata";
 
 // Privacy and cookies notice: a narrow, left-aligned reading column with a contents list of anchor
 // links. Copy lives in src/content/privacy-policy.ts. No robots override, so it follows the
 // site-wide setting (indexable once the site is).
-export const metadata: Metadata = {
-  title: "Privacy Policy | 8billionideas",
-  description: "How 8billionideas collects, uses and protects your personal information, and how we use cookies.",
-  alternates: { canonical: "/privacy-policy" },
-};
+export const metadata: Metadata = pageMetadata("/privacy-policy");
 
 const LINK =
   "font-medium underline underline-offset-2 hover:text-ink/70 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";

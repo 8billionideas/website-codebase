@@ -92,6 +92,8 @@ export default function Faq({
           id={panelId}
           role="region"
           aria-labelledby={`faq-question-${index}`}
+          // A closed answer is hidden from screen readers, and its links can't be tabbed to.
+          inert={!open}
           className={`grid transition-[grid-template-rows] duration-[250ms] ease-out ${
             open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
           }`}

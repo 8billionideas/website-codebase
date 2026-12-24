@@ -27,7 +27,9 @@
   --color-ink: #16213d;
   --color-paper: #fffdfa;
   --color-surface: #f4f2ef;
-  --color-muted: #6b7280;
+  /* Small grey text on light backgrounds: at least 5.4:1 on white, paper, surface and the light tints.
+     The faded ink text classes use it too (see the end of this file). */
+  --color-muted: #5a6173;
 
   /* Spacing scale (Website Review 02, G01). Section padding and the gaps inside a section's
      intro, by breakpoint: mobile / tablet (768px+) / desktop (1024px+). Used through the
@@ -168,5 +170,17 @@ body {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Grey text (December 2026): ink at 45%, 55% and 60% was only 2.7:1 to 4.3:1 on our light
+   backgrounds, below the 4.5:1 that WCAG AA asks for. These classes now all use the one muted token,
+   so change the grey there, not here. Hover and focus colours still win (they're more specific). */
+@layer utilities {
+  .text-ink\/45,
+  .text-ink\/55,
+  .text-ink\/60,
+  .placeholder\:text-ink\/45::placeholder {
+    color: var(--color-muted);
   }
 }

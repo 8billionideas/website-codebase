@@ -7,6 +7,8 @@ import Container from "@/components/layout/Container";
 import { Eyebrow } from "@/components/home/SectionHeading";
 import CaseStudyCard from "@/components/shared/CaseStudyCard";
 import { caseStudies, getCaseStudyBySlug, type CaseStudy } from "@/lib/case-studies";
+import { pageMetadata } from "@/lib/page-metadata";
+import type { PagePath } from "@/content/page-meta";
 
 export function generateStaticParams() {
   return caseStudies.map((study) => ({ slug: study.slug }));
@@ -21,11 +23,8 @@ export async function generateMetadata({
   const study = getCaseStudyBySlug(slug);
   if (!study) return {};
 
-  return {
-    title: `${study.name} | Case Studies | 8billionideas`,
-    description: study.summary,
-    alternates: { canonical: `/case-studies/${study.slug}` },
-  };
+  // Each study has its own entry in src/content/page-meta.ts.
+  return pageMetadata(`/case-studies/${study.slug}` as PagePath);
 }
 
 const KEY_FACTS: { label: string; value: (study: CaseStudy) => string | null }[] = [
