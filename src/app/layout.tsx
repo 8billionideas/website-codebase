@@ -11,6 +11,8 @@ import CookieBanner from "@/components/analytics/CookieBanner";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import { ANALYTICS_ENABLED, CONSENT_DEFAULT_SCRIPT } from "@/lib/analytics";
 import { SITE_URL } from "@/lib/site-config";
+import { sharingTags } from "@/lib/page-metadata";
+import { PAGE_META } from "@/content/page-meta";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -21,12 +23,13 @@ const poppins = Poppins({
   display: "swap",
 });
 
-// Indexable by default; /minerva, /money-masters, /gec-academy and /families/about set their own noindex. Each page
-// sets its canonical path (relative to metadataBase).
+// Indexable by default; /minerva, /money-masters, /gec-academy and /families/about set their own noindex.
+// Each page's title, description, canonical path and sharing tags come from src/content/page-meta.ts,
+// through pageMetadata(). The homepage's are the fallback for a page without its own.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "8billionideas",
-  description: "8billionideas website",
+  ...PAGE_META["/"],
+  ...sharingTags(PAGE_META["/"]),
 };
 
 // Locks the site to its designed light theme. "only light" also stops browsers

@@ -5,13 +5,9 @@ import PricingCalculator from "@/components/pricing/PricingCalculator";
 import WhatsIncluded from "@/components/pricing/WhatsIncluded";
 import Faq from "@/components/sections/Faq";
 import { pricing } from "@/content/pricing";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Pricing | 8billionideas",
-  description:
-    "Indicative pricing for the Critical Curriculum and the OxfordAQA International GCSE Global Skills Projects.",
-  alternates: { canonical: "/pricing" },
-};
+export const metadata: Metadata = pageMetadata("/pricing");
 
 export default function PricingPage() {
   const { hero } = pricing;

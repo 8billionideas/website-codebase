@@ -318,8 +318,8 @@ test("footer and links: no Minerva or GEC anywhere; no partner pages on the pare
     ...PARENT_COMPONENTS,
   ];
   for (const file of files) assert.doesNotMatch(code(file), /"\/minerva"|"\/gec-academy"|href=["{][^"}]*(minerva|gec-academy)/, file);
-  assert.match(read("src/app/minerva/page.tsx"), /robots: \{ index: false, follow: false \}/);
-  assert.match(read("src/app/gec-academy/page.tsx"), /robots: GEC_PAGE_INDEXABLE \? undefined : \{ index: false, follow: false \}/);
+  assert.match(read("src/app/minerva/page.tsx"), /pageMetadata\("\/minerva", \{ index: false \}\)/);
+  assert.match(read("src/app/gec-academy/page.tsx"), /pageMetadata\("\/gec-academy", \{ index: GEC_PAGE_INDEXABLE \}\)/);
   assert.equal(read("src/content/gec-academy.ts").includes("export const GEC_PAGE_INDEXABLE = false;"), true);
   assert.doesNotMatch(read("src/app/sitemap.ts"), /"\/(minerva|gec-academy)"/);
 });

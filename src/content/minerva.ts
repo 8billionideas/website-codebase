@@ -25,9 +25,14 @@ export const minervaLogo = {
 };
 
 // The source's two YouTube videos (embedded here with standard controls, no autoplay).
+// thumbnail: our own copy of the video's YouTube thumbnail, so nothing is requested before Play.
 export const minervaVideos = {
-  hero: { id: "GlrG-RKVlkQ", title: "Minerva × 8billionideas" },
-  partnership: { id: "tRugaViQccA", title: "Minerva Virtual Academy and 8billionideas" },
+  hero: { id: "GlrG-RKVlkQ", title: "Minerva × 8billionideas", thumbnail: "/images/minerva/video-hero.webp" },
+  partnership: {
+    id: "tRugaViQccA",
+    title: "Minerva Virtual Academy and 8billionideas",
+    thumbnail: "/images/minerva/video-partnership.webp",
+  },
 };
 
 export const minervaHero = {

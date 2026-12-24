@@ -14,13 +14,9 @@ import DemoTrigger from "@/components/demo/DemoTrigger";
 import QuoteBand from "@/components/shared/QuoteBand";
 import PlatformBand from "@/components/shared/PlatformBand";
 import { withCriticalCurriculum } from "@/components/shared/CriticalCurriculumName";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "OxfordAQA International GCSE Global Skills Projects | 8billionideas",
-  description:
-    "A real qualification built on real projects, developed with OxfordAQA and delivered by 8billionideas.",
-  alternates: { canonical: "/qualifications" },
-};
+export const metadata: Metadata = pageMetadata("/qualifications");
 
 
 function RequestDemoButton({ className = "" }: { className?: string }) {

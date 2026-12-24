@@ -36,9 +36,9 @@ interface FaqProps {
   tone?: "surface" | "paper";
   // "tight" uses the compact section spacing (the parent pages).
   spacing?: "section" | "tight";
-  // "soft" (the /families homepage): roomier rows, a light background on the question row on hover, a
-  // wider gap between the columns, and a closed answer hidden from screen readers and the tab order
-  // (visibility follows the height transition). "lines" (default) is the original.
+  // "soft" (the /families homepage): roomier rows, a light background on the question row on hover and a
+  // wider gap between the columns. "lines" (default) is the original. Either way a closed answer is
+  // hidden from screen readers and the tab order.
   rows?: "lines" | "soft";
 }
 
@@ -105,6 +105,8 @@ export default function Faq({
           id={panelId}
           role="region"
           aria-labelledby={`faq-question-${index}`}
+          // A closed answer is hidden from screen readers, and its links can't be tabbed to.
+          inert={!open}
           className={`grid ease-out ${
             soft
               ? `transition-[grid-template-rows,visibility] duration-300 motion-reduce:transition-none ${open ? "visible" : "invisible"}`

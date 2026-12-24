@@ -50,20 +50,28 @@ const OLD_SITE_REDIRECTS: [source: string, destination: string][] = [
 ];
 
 const nextConfig: NextConfig = {
+  // src/proxy.ts removes trailing slashes, together with capital letters, so an address needs only one
+  // redirect.
+  skipTrailingSlashRedirect: true,
   async redirects() {
     // NOC and EPQ have been removed — GCSE is the only qualification page.
     // /nocn and /epq never existed as routes in this repo, but are included
     // defensively in case any old external links used those spellings.
+    // These rules ignore capital letters and a trailing slash, and run before src/proxy.ts. Send each
+    // one straight to a real page's address (never to another redirect).
     return [
       // The pages' earlier addresses (renamed to match the navigation). Query strings carry over;
       // browsers keep any #anchor.
       { source: "/curriculum-mapping", destination: "/curriculum", permanent: true },
-      { source: "/curriculum-mapping/:path*", destination: "/curriculum/:path*", permanent: true },
+      { source: "/curriculum-mapping/:path*", destination: "/curriculum", permanent: true },
       { source: "/gcse", destination: "/qualifications", permanent: true },
-      { source: "/gcse/:path*", destination: "/qualifications/:path*", permanent: true },
+      { source: "/gcse/:path*", destination: "/qualifications", permanent: true },
       { source: "/noc", destination: "/qualifications", permanent: true },
       { source: "/nocn", destination: "/qualifications", permanent: true },
       { source: "/epq", destination: "/qualifications", permanent: true },
+      // Common guesses for two pages.
+      { source: "/contact-us", destination: "/contact", permanent: true },
+      { source: "/about-us", destination: "/about", permanent: true },
       // Blog and Community were placeholder pages; retired in favour of /about.
       { source: "/community", destination: "/about", permanent: true },
       { source: "/blog", destination: "/about", permanent: true },

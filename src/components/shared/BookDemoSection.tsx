@@ -5,12 +5,13 @@ import DemoTrigger from "@/components/demo/DemoTrigger";
 import { bookDemo } from "@/content/bookDemo";
 
 // Site-wide closing section, rendered once in the root layout after every page.
-// From 768px the band is exactly the photo's natural 2048:685 shape. The 440px minimum
-// only applies below 1280px (the photo's natural height there is shorter than the content
-// needs), so the photo is never enlarged from 1280px up.
+// From 1280px the band is exactly the photo's natural 2048:685 shape, so the photo is never
+// enlarged. From 768px to 1279px that shape is shorter than the content needs, so the band has a
+// 440px minimum height instead. Never set both at once: WebKit (Safari) turns a minimum height plus
+// an aspect ratio into a 1,316px wide band, which made iPads scroll sideways.
 export default function BookDemoSection() {
   return (
-    <section className="relative isolate flex flex-col overflow-hidden bg-ink md:aspect-[2048/685] md:min-h-[440px] md:flex-row md:items-center md:justify-center xl:min-h-0">
+    <section className="relative isolate flex flex-col overflow-hidden bg-ink md:min-h-[440px] md:flex-row md:items-center md:justify-center xl:aspect-[2048/685] xl:min-h-0">
       <Container className="relative z-10 w-full py-12">
         <div className="mx-auto max-w-[640px] text-center">
           <p className="text-[12px] uppercase tracking-[0.25em] text-white/75">{bookDemo.eyebrow}</p>

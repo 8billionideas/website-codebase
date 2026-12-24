@@ -7,13 +7,9 @@ import LessonPlatformShowcase from "@/components/curriculum/LessonPlatformShowca
 import LessonExplorer from "@/components/curriculum/LessonExplorer";
 import StudentProgressionShowcase from "@/components/curriculum/StudentProgressionShowcase";
 import { LESSON_EXPLORER_ID } from "@/lib/lesson-explorer-link";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Our Curriculum | 8billionideas",
-  description:
-    "See how our eight pillars connect to the subjects you already teach, and how schools fit 8billionideas into their timetable.",
-  alternates: { canonical: "/curriculum" },
-};
+export const metadata: Metadata = pageMetadata("/curriculum");
 
 export default function CurriculumMappingPage() {
   return (

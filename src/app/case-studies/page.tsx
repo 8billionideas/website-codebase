@@ -7,11 +7,9 @@ import Container from "@/components/layout/Container";
 import CaseStudyTestimonials from "@/components/shared/CaseStudyTestimonials";
 import { caseStudies } from "@/lib/case-studies";
 import { home } from "@/content/home";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Case Studies | 8billionideas",
-  alternates: { canonical: "/case-studies" },
-};
+export const metadata: Metadata = pageMetadata("/case-studies");
 
 // Matches Container's own side inset (mx-auto max-w-[75rem] + md:px-12)
 // exactly, so a full-bleed row's text column lines up with every other

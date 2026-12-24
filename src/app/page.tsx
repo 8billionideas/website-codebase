@@ -8,11 +8,9 @@ import SkillsFramework from "@/components/sections/SkillsFramework";
 import Progression from "@/components/sections/Progression";
 import HowLearningWorks from "@/components/sections/HowLearningWorks";
 import Faq from "@/components/sections/Faq";
+import { pageMetadata } from "@/lib/page-metadata";
 
-// Title and description come from the root layout.
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMetadata("/");
 
 export default function Home() {
   return (

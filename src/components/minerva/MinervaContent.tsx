@@ -24,6 +24,7 @@ import Button from "@/components/ui/Button";
 import Faq from "@/components/sections/Faq";
 import QuoteBand from "@/components/shared/QuoteBand";
 import CopyCodeButton from "@/components/minerva/CopyCodeButton";
+import YouTubeVideo from "@/components/shared/YouTubeVideo";
 import {
   MINERVA_EMAIL,
   MINERVA_REGISTRATION_URL,
@@ -75,20 +76,6 @@ const NEW_TAB = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 function NewTabNote() {
   return <span className="sr-only"> (opens in a new tab)</span>;
-}
-
-// A YouTube video (privacy-enhanced domain, standard controls, loaded lazily).
-function YouTube({ id, title, className }: { id: string; title: string; className: string }) {
-  return (
-    <iframe
-      src={`https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1`}
-      title={title}
-      loading="lazy"
-      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowFullScreen
-      className={`block w-full border-0 bg-ink ${className}`}
-    />
-  );
 }
 
 function IconBadge({ icon: Icon, dark = false }: { icon: LucideIcon; dark?: boolean }) {
@@ -193,9 +180,9 @@ export default function MinervaContent() {
               </Button>
             </div>
           </div>
-          <YouTube
-            id={minervaVideos.hero.id}
-            title={minervaVideos.hero.title}
+          <YouTubeVideo
+            {...minervaVideos.hero}
+            sizes="320px"
             className="mx-auto aspect-[9/16] max-w-[320px] rounded-2xl"
           />
         </Container>
@@ -216,9 +203,9 @@ export default function MinervaContent() {
               </li>
             ))}
           </ul>
-          <YouTube
-            id={minervaVideos.partnership.id}
-            title={minervaVideos.partnership.title}
+          <YouTubeVideo
+            {...minervaVideos.partnership}
+            sizes="(min-width: 1056px) 960px, 100vw"
             className="mx-auto mt-content aspect-video max-w-[960px] rounded-2xl"
           />
           <p className="mt-content text-pretty text-[18px] leading-[1.6] text-ink md:text-[21px]">

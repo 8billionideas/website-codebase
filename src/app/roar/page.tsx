@@ -21,16 +21,12 @@ import {
   roarTestimonials,
   roarWhy,
 } from "@/content/roar";
+import { pageMetadata } from "@/lib/page-metadata";
 
 // ROAR 2026 with Lions Clubs: rebuilt from page.8billionideas.com/roar-2026 in the site's design
 // system, with its HubSpot sign-up form (#sign-up). Linked from the footer's Partnerships column.
 // Ends with the footer (no demo band; see layout.tsx).
-export const metadata: Metadata = {
-  title: "ROAR 2026 with Lions Clubs | 8billionideas",
-  description:
-    "ROAR is a free PSHE competition supported by Lions Clubs and delivered by 8billionideas, challenging students to create a World Changing Idea.",
-  alternates: { canonical: "/roar" },
-};
+export const metadata: Metadata = pageMetadata("/roar");
 
 const H2 = "text-balance text-[32px] font-light leading-[1.15] tracking-[-0.01em] md:text-[52px]";
 const BODY = "text-[18px] leading-[1.6]";
@@ -212,9 +208,6 @@ export default function RoarPage() {
               />
             </div>
             <p className={`mt-lead ${BODY} text-ink/75`}>{roarLions.body}</p>
-            <p className={`mt-4 ${BODY} text-ink/75`}>
-              {roarLions.linkLead} {roarLions.siteName}.
-            </p>
             <p className="mt-4 text-[16px] font-medium text-ink">{roarLions.hashtag}</p>
           </div>
           <div>

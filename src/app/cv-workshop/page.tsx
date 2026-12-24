@@ -14,14 +14,11 @@ import {
   cvWorkshopHero,
   cvWorkshopResource,
 } from "@/content/cv-workshop";
+import { pageMetadata } from "@/lib/page-metadata";
 
 // First CV Workshop landing page, with the download form (#download). Linked from its row on
 // /resources and the footer. Ends with the footer (no demo band; see layout.tsx).
-export const metadata: Metadata = {
-  title: "Free CV workshop for students | 8billionideas",
-  description: "A free video workshop and printable activity book to help your students create their first CV.",
-  alternates: { canonical: "/cv-workshop" },
-};
+export const metadata: Metadata = pageMetadata("/cv-workshop");
 
 const H2 = "text-balance text-[32px] font-light leading-[1.15] tracking-[-0.01em] md:text-[52px]";
 const BODY = "text-[18px] leading-[1.6]";

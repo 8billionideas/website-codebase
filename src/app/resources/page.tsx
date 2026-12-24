@@ -10,13 +10,9 @@ import MoneyMastersRequestTrigger from "@/components/money-masters/MoneyMastersR
 import KitSection from "@/components/resources/KitSection";
 import { FORMS_ENABLED } from "@/lib/site-config";
 import { CV_WORKSHOP_IMAGE, cvWorkshopResource } from "@/content/cv-workshop";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Resources | 8billionideas",
-  description:
-    "Free kits and a weekly newsletter to help schools bring future-focused learning into the classroom.",
-  alternates: { canonical: "/resources" },
-};
+export const metadata: Metadata = pageMetadata("/resources");
 
 // The kits, then Money Masters (the card game) and the First CV Workshop (each with its own page), all
 // in the same format. Money Masters is left out while SHOW_MONEY_MASTERS is false (its "Request

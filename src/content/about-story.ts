@@ -50,11 +50,10 @@ export const aboutStory: StoryChapter[] = [
       "The more we spoke to our schools, the more we realised we were only scratching the surface. They were telling us they needed more, and that we needed to start younger too. Why wait until secondary school to build confidence, creativity and all these other skills? Why not start right at the beginning and keep building on them as students grow up?",
       "So that’s exactly what we started doing. We went from a handful of entrepreneurship experiences to building lessons across careers, wellbeing and beyond, all the way from Year 1 to Year 13. It was a pretty big undertaking for our team, but the schools believed in it, we believed in it, and suddenly we were building something much bigger than we’d ever delivered before.",
     ],
-    image: {
-      src: "/images/about/story/03-team-selfie.webp",
-      alt: "A member of the 8billionideas team taking a selfie with school staff in a corridor",
-      position: "center 30%",
-    },
+    // Hidden, December 2026 (a lanyard in the photo may name another school group). The file is kept:
+    // public/images/about/story/03-team-selfie.webp (alt: "A member of the 8billionideas team taking a
+    // selfie with school staff in a corridor", position: "center 30%").
+    image: null,
   },
   {
     number: "04",
