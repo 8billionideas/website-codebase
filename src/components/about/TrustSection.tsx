@@ -98,7 +98,7 @@ export default function TrustSection() {
           >
             We&apos;re proud of the trust
             <br />
-            <em className="text-accent">schools place in us</em>
+            <em className="text-accent-deep">schools place in us</em>
           </h2>
           <p className="mt-lead max-w-[720px] text-[18px] leading-[1.6] text-ink/70">
             Schools don&apos;t choose partners lightly, and we&apos;ve never taken that trust for granted. Every

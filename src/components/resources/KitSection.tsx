@@ -218,7 +218,7 @@ export default function KitSection({
         <h2 className="mt-5 text-balance text-[32px] font-light leading-[1.15] tracking-[-0.01em] text-ink md:text-[52px]">
           {/* If it needs two lines, it breaks before the accent. */}
           <span className="inline-block">{titleStart.trim()}</span>{" "}
-          <em className="inline-block text-accent">{kit.titleEnd}</em>
+          <em className="inline-block text-accent-deep">{kit.titleEnd}</em>
         </h2>
         {kit.description && <p className="mt-5 text-[16px] leading-[1.65] text-ink/75">{kit.description}</p>}
 

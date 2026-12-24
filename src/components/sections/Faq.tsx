@@ -75,7 +75,7 @@ export default function Faq({
             aria-controls={panelId}
             className="group flex w-full items-center justify-between gap-6 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
           >
-            <span className="text-[15px] font-normal text-ink transition-colors group-hover:text-accent lg:text-[16px]">
+            <span className="text-[15px] font-normal text-ink transition-colors group-hover:text-accent-deep lg:text-[16px]">
               {faq.question}
             </span>
             <Plus

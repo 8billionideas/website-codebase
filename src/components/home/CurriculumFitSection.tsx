@@ -28,7 +28,7 @@ export default function CurriculumFitSection() {
                     left "you" on a line of its own). */}
                 Fits into the
                 <br className="hidden md:inline" /> curriculum you
-                <br className="hidden md:inline" /> <em className="text-accent">already teach.</em>
+                <br className="hidden md:inline" /> <em className="text-accent-deep">already teach.</em>
               </SectionH2>
               <SectionBody variant="light" className="mt-lead">
                 {body}

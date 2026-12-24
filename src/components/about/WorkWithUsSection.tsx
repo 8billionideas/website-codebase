@@ -12,7 +12,7 @@ export default function WorkWithUsSection() {
         <h2 className="mt-eyebrow text-balance text-[32px] font-light leading-[1.15] tracking-[-0.01em] text-ink md:text-[52px]">
           We want working with us
           <br />
-          <em className="text-accent">to feel easy</em>
+          <em className="text-accent-deep">to feel easy</em>
         </h2>
         <p className="mt-lead max-w-[760px] text-[18px] leading-[1.6] text-ink/70">
           We know schools have enough complexity already, so we try to be the opposite of that. We stay close,
@@ -23,7 +23,7 @@ export default function WorkWithUsSection() {
         <ul className="mt-content grid list-none grid-cols-1 divide-y divide-ink/12 p-0 md:grid-cols-3 md:divide-x md:divide-y-0">
           {workWithUsRows.map((row) => (
             <li key={row.number} className="py-6 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0">
-              <p className="text-[32px] font-light leading-none text-accent">{row.number}</p>
+              <p className="text-[32px] font-light leading-none text-accent-deep">{row.number}</p>
               <h3 className="mt-4 text-[22px] font-normal leading-[1.3] text-ink">{row.title}</h3>
               <p className="mt-3 text-[17px] leading-[1.7] text-ink/75">{row.text}</p>
               <p className="mt-4 text-[13px] leading-[1.5] text-ink/55">{row.tags.join(" · ")}</p>
@@ -36,7 +36,7 @@ export default function WorkWithUsSection() {
       <Container className="mt-12 text-center md:mt-[72px]">
         <p className="mx-auto max-w-[1000px] text-balance text-[24px] font-light leading-[1.3] tracking-[-0.01em] text-ink md:text-[32px] xl:text-[36px]">
           <span className="md:block">We want schools to feel like we’re</span>{" "}
-          <em className="text-accent md:block">part of their team</em>
+          <em className="text-accent-deep md:block">part of their team</em>
         </p>
         <div className="mx-auto mt-6 h-0.5 w-12 bg-accent" aria-hidden="true" />
       </Container>

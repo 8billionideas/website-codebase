@@ -651,7 +651,7 @@ export default function PricingCalculator() {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[58fr_42fr] lg:items-start lg:gap-12">
         {/* LEFT — controls */}
         <div>
-          <p className="text-[12px] uppercase tracking-[0.25em] text-accent">
+          <p className="text-[12px] uppercase tracking-[0.25em] text-accent-deep">
             THE CRITICAL CURRICULUM
           </p>
           <h2 className="mt-4 text-[34px] font-light leading-[1.1] tracking-[-0.01em] text-ink md:text-[56px]">

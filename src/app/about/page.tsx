@@ -89,7 +89,7 @@ export default function AboutPage() {
         />
         <Container className="relative z-10 w-full py-14 md:py-20 xl:py-24">
           <div className="max-w-[560px] text-left">
-            <p className="text-[12px] uppercase tracking-[0.25em] text-accent">ABOUT 8BILLIONIDEAS</p>
+            <p className="text-[12px] uppercase tracking-[0.25em] text-accent-deep">ABOUT 8BILLIONIDEAS</p>
             <h1 className="mt-4 text-balance text-[32px] font-light leading-[1.15] tracking-[-0.01em] text-ink md:text-[48px]">
               We believe education should prepare students for the world they&apos;re actually going into
             </h1>
@@ -129,11 +129,11 @@ export default function AboutPage() {
       {/* 3. Why we care */}
       <section className="bg-paper py-section">
         <Container>
-          <p className="text-[12px] uppercase tracking-[0.25em] text-accent">WHY WE CARE</p>
+          <p className="text-[12px] uppercase tracking-[0.25em] text-accent-deep">WHY WE CARE</p>
           <h2 className="mt-eyebrow max-w-[1000px] text-balance text-[32px] font-light leading-[1.15] tracking-[-0.01em] text-ink md:text-[52px]">
             We care about the parts of education
             <br />
-            <em className="text-accent">that are hardest to measure</em>
+            <em className="text-accent-deep">that are hardest to measure</em>
           </h2>
 
           {/* Two equal columns with a centred hairline between them from md. */}
@@ -171,7 +171,7 @@ export default function AboutPage() {
           {/* 1000px max so each half fits on one line at 36px (985px / 920px); 32px on tablet. */}
           <p className="mx-auto max-w-[1000px] text-balance text-[24px] font-light leading-[1.3] tracking-[-0.01em] text-ink md:text-[32px] xl:text-[36px]">
             <span className="md:block">We want students to leave school not just knowing more</span>{" "}
-            <em className="text-accent md:block">but believing they can do more with what they know</em>
+            <em className="text-accent-deep md:block">but believing they can do more with what they know</em>
           </p>
           <div className="mx-auto mt-6 h-0.5 w-12 bg-accent" aria-hidden="true" />
         </Container>

@@ -25,7 +25,7 @@ const LINK =
 const BODY = "text-[17px] leading-[1.7] text-ink";
 const H2 = "scroll-mt-24 text-balance text-[26px] font-light leading-[1.2] tracking-[-0.01em] text-ink md:text-[32px]";
 // The "(Short answer: …)" line under each heading.
-const SHORT_ANSWER = "mt-2 text-[18px] italic leading-[1.5] text-accent";
+const SHORT_ANSWER = "mt-2 text-[18px] italic leading-[1.5] text-accent-deep";
 
 function InlineText({ content }: { content: Rich }) {
   const parts: Inline[] = typeof content === "string" ? [content] : content;

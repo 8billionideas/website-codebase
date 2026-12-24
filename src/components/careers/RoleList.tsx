@@ -92,7 +92,7 @@ export default function RoleList({
           <div className="min-h-0 overflow-y-auto overscroll-contain px-6 pt-8 pb-8 sm:px-10 sm:pt-10 sm:pb-10">
             <div className="pr-10">
               {number !== null && (
-                <p className="text-[14px] font-medium tracking-[0.1em] text-accent" aria-hidden="true">
+                <p className="text-[14px] font-medium tracking-[0.1em] text-accent-deep" aria-hidden="true">
                   {roleNumber(number)}
                 </p>
               )}

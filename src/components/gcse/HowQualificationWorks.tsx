@@ -23,12 +23,12 @@ export default function HowQualificationWorks() {
   return (
     <section className="bg-paper py-section">
       <Container>
-        <p className="text-[12px] uppercase tracking-[0.25em] text-accent">{eyebrow}</p>
+        <p className="text-[12px] uppercase tracking-[0.25em] text-accent-deep">{eyebrow}</p>
         <h2 className="mt-eyebrow text-balance text-[36px] font-light leading-[1.1] tracking-[-0.01em] text-ink md:text-[56px]">
           {line1Start}
           <br className="hidden lg:inline" /> {line1End}
           <br className="lg:hidden" />{" "}
-          <em className="text-accent">
+          <em className="text-accent-deep">
             {line2Start}
             <br className="hidden lg:inline" /> {line2End}
           </em>
@@ -60,7 +60,7 @@ export default function HowQualificationWorks() {
                       <Fragment key={step}>
                         <span className="whitespace-nowrap">
                           {step}
-                          {i < column.steps.length - 1 && <span className="text-accent"> →</span>}
+                          {i < column.steps.length - 1 && <span className="text-accent-deep"> →</span>}
                         </span>
                         {i < column.steps.length - 1 && " "}
                       </Fragment>

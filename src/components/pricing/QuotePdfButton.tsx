@@ -20,8 +20,8 @@ async function loadBase64(path: string) {
   return btoa(binary);
 }
 
-// "Download your quote (PDF)": the calculator's selection and totals as a one-page PDF, made in the
-// browser. Shown at the end of the pricing page's "Let's talk" card. Disabled until the quote is ready (the five-programme minimum), as the quote request is.
+// "Download your quote (PDF)": the pop-up's own quote (programmes, extras and totals) as a one-page PDF,
+// made in the browser. Shown at the end of the pricing page's "Let's talk" card. Disabled until the quote is ready (the five-programme minimum), as the quote request is.
 export default function QuotePdfButton({
   quote,
   product,
@@ -54,7 +54,7 @@ export default function QuotePdfButton({
         assets: { logoSvg, fonts: { light, regular, medium } },
       });
       await doc.save(quoteFileName(date), { returnPromise: true });
-      trackEvent("quote_download", { value: quote.annualRecurring / 100, currency: "GBP", product });
+      trackEvent("quote_download", { value: quote.year1Total / 100, currency: "GBP", product });
       setStatus("idle");
     } catch {
       setStatus("error");

@@ -5,6 +5,10 @@ import { KITS } from "@/lib/resources";
 // /contact, and the free kits are requested by email. true: every form comes back as it was.
 export const FORMS_ENABLED: boolean = false;
 
+// The unfinished placeholder pages: /courses, /critical-curriculum, /delivery-support and /find-out-more.
+// false: they return the site's 404 and stay out of the sitemap.
+export const SHOW_UNFINISHED_PAGES: boolean = false;
+
 export interface EmailContact {
   name: string;
   email: string;

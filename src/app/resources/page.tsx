@@ -78,11 +78,11 @@ export default function ResourcesPage() {
               text column is 720px wide there) / "for the skills students" / "need now". Smaller
               screens wrap naturally. */}
           <div className="max-w-[600px] text-left lg:max-w-[720px]">
-            <p className="text-[12px] uppercase tracking-[0.25em] text-accent">RESOURCES</p>
+            <p className="text-[12px] uppercase tracking-[0.25em] text-accent-deep">RESOURCES</p>
             <h1 className="mt-eyebrow text-balance text-[36px] font-light leading-[1.1] tracking-[-0.01em] text-ink md:text-[56px]">
               Free classroom resources
               <br />
-              <em className="text-accent">
+              <em className="text-accent-deep">
                 for the skills students
                 <br className="hidden lg:inline" /> need now
               </em>

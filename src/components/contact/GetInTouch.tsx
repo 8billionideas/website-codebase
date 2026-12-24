@@ -55,7 +55,7 @@ export default function GetInTouch() {
               <span className="h-px w-8 bg-accent" aria-hidden="true" />
             </p>
             <h1 className="mt-eyebrow text-[44px] font-light leading-[1.05] tracking-[-0.01em] text-ink lg:text-[64px]">
-              Get in <em className="text-accent">touch</em>
+              Get in <em className="text-accent-deep">touch</em>
             </h1>
             <p className="mt-lead text-[17px] leading-[1.6] text-ink/75">
               Whether you have a question, want to talk about working together or simply need to speak to someone from

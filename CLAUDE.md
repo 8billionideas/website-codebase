@@ -50,9 +50,9 @@ Next.js (App Router), TypeScript, Tailwind v4 (tokens in the @theme block of src
 ## Design system
 
 - **Poppins only.** No other fonts, including no serif.
-- Tokens: accent-green #21D199, violet #6840FC, ink #16213D, paper #FFFDFA.
+- Tokens: accent-green #21D199, accent-deep #0E7C5A (green text on light backgrounds only), violet #6840FC, ink #16213D, paper #FFFDFA.
 - Weights: headings 300, body and labels 400, buttons 500. Nothing thinner than 300.
-- Heading pattern: Poppins 300, final phrase in **italic accent-green**, text-wrap: balance.
+- Heading pattern: Poppins 300, final phrase in **italic accent-green** (accent-deep on light backgrounds), text-wrap: balance.
 - Eyebrows: 12px, uppercase, letter-spacing 0.25em.
 - All button-style CTAs use the shared **Button** component (src/components/ui/Button.tsx; DemoTrigger with appearance="button" for demo CTAs): green with ink text, a white hover with a thin border and shadow. Inline text links are not buttons. (White on green fails contrast, so button text is always ink.)
 - The logo is the shared Logo component (public/images/logo.svg source). Use variant 'light' on light backgrounds (navy wordmark #16234C) and 'dark' on dark backgrounds (white wordmark). The dots are always #26C794. The favicon uses the dot mark only.

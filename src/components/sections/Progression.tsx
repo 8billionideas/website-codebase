@@ -89,11 +89,11 @@ export default function Progression() {
   return (
     <section className="bg-paper py-section">
       <Container>
-        <p className="text-[12px] uppercase tracking-[0.25em] text-accent">{copy.eyebrow}</p>
+        <p className="text-[12px] uppercase tracking-[0.25em] text-accent-deep">{copy.eyebrow}</p>
         <h2 className="mt-eyebrow text-balance text-[32px] font-light leading-[1.15] tracking-[-0.01em] text-ink md:text-[52px]">
           {/* Forced break after "building" from md; below md it wraps naturally. */}
           {copy.headingLine1}
-          <br className="hidden md:inline" /> {copy.headingLine2Lead} <em className="text-accent">{copy.headingLine2}</em>
+          <br className="hidden md:inline" /> {copy.headingLine2Lead} <em className="text-accent-deep">{copy.headingLine2}</em>
         </h2>
         <p className="mt-lead max-w-[760px] text-[18px] leading-[1.6] text-ink/70">{copy.intro}</p>
 

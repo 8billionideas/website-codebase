@@ -35,7 +35,7 @@ const RoleCard = forwardRef<HTMLButtonElement, { role: CareerRole; number: numbe
         ].join(" ")}
       >
         {number !== null && (
-          <p className="text-[14px] font-medium tracking-[0.1em] text-accent" aria-hidden="true">
+          <p className="text-[14px] font-medium tracking-[0.1em] text-accent-deep" aria-hidden="true">
             {roleNumber(number)}
           </p>
         )}
@@ -54,7 +54,7 @@ const RoleCard = forwardRef<HTMLButtonElement, { role: CareerRole; number: numbe
         <RoleTags tags={role.tags} />
         <p className="mt-5 text-[16px] leading-[1.6] text-ink/75">{role.summary}</p>
         <p className="mt-auto pt-6" aria-hidden="true">
-          <span className="inline-flex items-center gap-1.5 text-[15px] font-medium text-accent">
+          <span className="inline-flex items-center gap-1.5 text-[15px] font-medium text-accent-deep">
             {roleCardLink}
             <ArrowRight
               className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none"

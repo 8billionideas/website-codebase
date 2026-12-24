@@ -9,11 +9,20 @@ import { KIT_CONTACTS } from "@/lib/site-config";
 
 const { email } = KIT_CONTACTS[0];
 
-// A free kit's request block on /resources, in place of its download form while FORMS_ENABLED
+// A free kit's request block on /resources and /cv-workshop, in place of its download form while FORMS_ENABLED
 // (src/lib/site-config.ts) is false: a mint panel with the address as text and a Copy button (never a
 // mailto link). Stacked up to 768px. Above that the address and button sit under the text, or under the
-// whole panel where it is too narrow. /cv-workshop has its own version, KitRequest.
-export default function KitRequestPanel({ kitName, resource }: { kitName: string; resource: string }) {
+// whole panel where it is too narrow.
+export default function KitRequestPanel({
+  kitName,
+  resource,
+  formName = "resource_download",
+}: {
+  kitName: string;
+  // The GA event values, as the kit's download form sent them.
+  resource: string;
+  formName?: string;
+}) {
   const page = usePathname();
   const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState("");
@@ -23,7 +32,7 @@ export default function KitRequestPanel({ kitName, resource }: { kitName: string
 
   async function copy() {
     trackEvent("copy_email", {
-      form_name: "resource_download",
+      form_name: formName,
       resource,
       resource_name: kitName,
       contact: email.split("@")[0],

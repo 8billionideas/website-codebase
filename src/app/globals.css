@@ -9,8 +9,9 @@
      Usage rules (see contrast check):
      - accent (green) is the primary/CTA color — used for buttons and other
        filled elements. It is FILL-ONLY:
-         1. Never use accent as standalone text or link color (accent-on-paper
-            and accent-on-surface both fail WCAG AA, ~1.8-1.9:1).
+         1. Never use accent as text on a light background (accent-on-paper
+            and accent-on-surface both fail WCAG AA, ~1.8-1.9:1). Green text there
+            is accent-deep (below); accent text is for ink and navy backgrounds only.
          2. Any solid accent fill must pair with ink text — never white.
             White-on-accent fails WCAG AA (~2:1); ink-on-accent passes (~8:1).
 
@@ -20,6 +21,9 @@
        text, a link color, or white-on-fill. */
   --color-brand: #6840fc;
   --color-accent: #21d199;
+  /* Green TEXT on light backgrounds only (never fills, buttons or shapes): 5.1:1 on paper,
+     at least 4.6:1 on surface and the mint tints. */
+  --color-accent-deep: #0e7c5a;
   --color-ink: #16213d;
   --color-paper: #fffdfa;
   --color-surface: #f4f2ef;
@@ -59,6 +63,7 @@
 @theme inline {
   --color-brand: var(--color-brand);
   --color-accent: var(--color-accent);
+  --color-accent-deep: var(--color-accent-deep);
   --color-ink: var(--color-ink);
   --color-paper: var(--color-paper);
   --color-surface: var(--color-surface);

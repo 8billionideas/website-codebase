@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 const H2 = "text-balance text-[32px] font-light leading-[1.15] tracking-[-0.01em] text-ink md:text-[52px]";
-const EYEBROW = "text-[12px] uppercase tracking-[0.25em] text-accent";
+const EYEBROW = "text-[12px] uppercase tracking-[0.25em] text-accent-deep";
 const BODY = "text-[18px] leading-[1.6]";
 
 export default function CareersPage() {
@@ -55,7 +55,7 @@ export default function CareersPage() {
           <div className="max-w-[560px]">
             <p className={EYEBROW}>{careersHero.eyebrow}</p>
             <h1 className="mt-eyebrow text-balance text-[40px] font-light leading-[1.1] tracking-[-0.01em] text-ink md:text-[56px]">
-              {careersHero.headingStart} <em className="text-accent">{careersHero.headingEnd}</em>
+              {careersHero.headingStart} <em className="text-accent-deep">{careersHero.headingEnd}</em>
             </h1>
             <p className="mt-lead text-[20px] leading-[1.5] text-ink">{careersHero.lead}</p>
             <p className={`mt-4 ${BODY} text-ink/75`}>{careersHero.body}</p>

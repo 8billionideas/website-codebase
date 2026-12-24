@@ -3,12 +3,11 @@ import type { Metadata } from "next";
 import Container from "@/components/layout/Container";
 import Button from "@/components/ui/Button";
 import CvWorkshopForm from "@/components/cv-workshop/CvWorkshopForm";
-import KitRequest from "@/components/resources/KitRequest";
+import KitRequestPanel from "@/components/resources/KitRequestPanel";
 import { CV_WORKSHOP_RESOURCE_NAME } from "@/lib/hubspot";
 import { FORMS_ENABLED } from "@/lib/site-config";
 import {
   CV_WORKSHOP_IMAGE,
-  SHOW_CAREER_LEADERS_STAT,
   cvWorkshopDoneForYou,
   cvWorkshopDownload,
   cvWorkshopHandsOn,
@@ -36,7 +35,7 @@ function LessonImage() {
       href="#download"
       className="relative block aspect-video w-full overflow-hidden rounded-2xl shadow-[0_8px_24px_rgba(22,33,61,0.12)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-paper"
     >
-      <span className="sr-only">{FORMS_ENABLED ? "Go to the download form" : "Go to the download section"}</span>
+      <span className="sr-only">{FORMS_ENABLED ? "Go to the download form" : "Go to the request section"}</span>
       <Image
         src={CV_WORKSHOP_IMAGE.src}
         alt={cvWorkshopResource.alt}
@@ -58,11 +57,11 @@ export default function CvWorkshopPage() {
       <section className="bg-paper py-section">
         <Container className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
           <div>
-            <p className="text-[12px] uppercase tracking-[0.25em] text-accent">{cvWorkshopHero.eyebrow}</p>
+            <p className="text-[12px] uppercase tracking-[0.25em] text-accent-deep">{cvWorkshopHero.eyebrow}</p>
             <h1 className="mt-eyebrow text-balance text-[36px] font-light leading-[1.1] tracking-[-0.01em] text-ink md:text-[56px] lg:text-[48px] xl:text-[56px]">
               {cvWorkshopHero.headingLine1}
               <br />
-              <em className="text-accent">{cvWorkshopHero.headingLine2}</em>
+              <em className="text-accent-deep">{cvWorkshopHero.headingLine2}</em>
             </h1>
             <p className={`mt-lead max-w-[560px] ${BODY} text-ink/75`}>{cvWorkshopHero.body}</p>
             <div className="mt-8">
@@ -70,7 +69,6 @@ export default function CvWorkshopPage() {
                 {cvWorkshopHero.cta}
               </Button>
             </div>
-            {SHOW_CAREER_LEADERS_STAT && <p className="mt-4 text-[14px] text-ink/65">{cvWorkshopHero.stat}</p>}
           </div>
           <LessonImage />
         </Container>
@@ -114,7 +112,7 @@ export default function CvWorkshopPage() {
         <Container className="grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,520px)] xl:items-center xl:gap-16">
           <div>
             <h2 className={H2}>
-              {cvWorkshopDownload.headingLine1}
+              {FORMS_ENABLED ? cvWorkshopDownload.headingLine1 : cvWorkshopDownload.emailHeadingLine1}
               <br />
               <em className="text-accent">{cvWorkshopDownload.headingLine2}</em>
             </h2>
@@ -125,12 +123,10 @@ export default function CvWorkshopPage() {
           {FORMS_ENABLED ? (
             <CvWorkshopForm />
           ) : (
-            <KitRequest
-              kitName={cvWorkshopResource.title}
-              formName={CV_WORKSHOP_RESOURCE_NAME}
-              resource="cv_workshop"
-              className="w-full max-w-[560px] rounded-2xl bg-white p-7 text-ink md:p-10"
-            />
+            // The panel's mint is see-through, so on this ink section it sits on paper, as on /resources.
+            <div className="w-full max-w-[560px] rounded-3xl bg-paper">
+              <KitRequestPanel kitName={cvWorkshopResource.title} formName={CV_WORKSHOP_RESOURCE_NAME} resource="cv_workshop" />
+            </div>
           )}
         </Container>
       </section>
